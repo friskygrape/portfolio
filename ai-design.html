@@ -6,6 +6,8 @@
   <title>AI x Design · Deron Li</title>
   <link rel="stylesheet" href="css/site.css">
   <link rel="stylesheet" href="css/brand.css">
+  <link rel="stylesheet" href="css/type.css">
+  <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="css/nav.css">
@@ -36,6 +38,7 @@
       --nv-body: var(--body);
       --nv-mute: var(--ash);
       --nv-line: var(--line);
+      --r-inner: 4px;   /* corners nested inside an 8px (--r) card: frames, visuals, icon boxes (Deron, 2026-11-28: no over-rounding) */
       --nv-line-soft: var(--well);
       --nv-row: var(--ground);
       --nv-dark: var(--night);
@@ -176,6 +179,8 @@
     .nv-btn {
       display: inline-flex;
       align-items: center;
+      justify-content: center;
+      min-width: var(--btn-min);
       gap: 12px;
       height: 56px;
       padding: 0 24px;
@@ -197,21 +202,13 @@
 
     /* The hero's one call to action: the tertiary link, the same text style as the homepage's "View case study" (18px, 600), the label in ink with the down arrow beneath it,
        pointing to the first section. The arrow is the accent and drops a little on hover. */
-    .nv-down { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 12px; color: var(--ink); font-family: var(--font-text); font-size: var(--t-body); font-weight: 600; line-height: 1.5; text-decoration: none; transition: color 0.3s var(--soft); }
+    .nv-down { display: inline-flex; flex-direction: column; align-items: center; gap: 8px; padding: 8px 12px; color: var(--ink); font-family: var(--font-text); font-size: var(--t-ui-link); font-weight: 600; line-height: 1.5; text-decoration: none; transition: color 0.3s var(--soft); }
     .nv-down .arrow { width: 24px; height: 24px; color: var(--accent); transition: transform 0.4s var(--out); }
     .nv-down:hover { color: var(--accent); }
     .nv-down:hover .arrow { transform: translateY(6px); }
     @media (prefers-reduced-motion: reduce) { .nv-down:hover .arrow { transform: none; } }
 
-    /* Text styles: the site.css classes on this page take the redesign weights, leading and
-       tracking (sizes stay on the site.css scale). Same roles as the homepage. */
-    .display { font-size: var(--t-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; }      /* display: the homepage size and style (--t-display, css/brand.css) */
-    .h1      { font-weight: 600; line-height: 1.15; letter-spacing: -0.025em; }     /* section heading, as .h-section */
-    .h3      { font-weight: 600; line-height: 1.25; letter-spacing: -0.015em; }     /* small title */
-    .lead    { line-height: 1.4; }
-    .label   { font-family: var(--font-text); font-size: var(--text-label); font-weight: 500; line-height: 1.5; }
-    .nv-btn.label { font-weight: 600; }
-    .tag     { font-family: var(--font-text); font-weight: 500; }
+    /* Text: the type roles in css/type.css. */
 
     .nv-hero .nv-badge { animation: nv-up 0.7s var(--nv-ease) 0.1s backwards; }
     .nv-hero .nv-title { animation: nv-up 0.8s var(--nv-ease) 0.2s backwards; }
@@ -274,7 +271,7 @@
     .nv-intro { max-width: 776px; margin: 16px auto 0;   /* matches the tool row width */ color: var(--nv-body); text-wrap: pretty; }
     .nv-h2 {
       margin: 0;
-      color: var(--nv-ink);   /* type: .h1 */
+      color: var(--nv-ink);   /* type: .heading */
     }
     .nv-lede {
       margin: 16px auto 0;
@@ -295,8 +292,8 @@
       display: flex;
       flex-direction: column;
       padding: 28px;
-      border: 1px solid var(--nv-line);
-      border-radius: 12px;
+      border: 1px solid transparent;   /* no visible border on the white cards (Deron, 2026-11-28, trial); kept transparent so the size doesn't change */
+      border-radius: var(--r);
       background: var(--nv-card);
       color: var(--nv-body);
       overflow: hidden;
@@ -327,12 +324,12 @@
       width: 28px;
       height: 28px;
       border: 1px solid var(--nv-line);
-      border-radius: 8px;
+      border-radius: var(--r-inner);
       color: var(--nv-ink);
     }
     .nv-card--dark .nv-ico { border-color: var(--nv-dark-line); color: var(--white); }
     .nv-ico svg { width: 15px; height: 15px; stroke-width: 1.75; }
-    .nv-card-meta { margin: 0; color: var(--nv-mute); }   /* the stage name is the card heading */
+    .nv-card-meta { margin: 0; }   /* the stage name is the card heading; the Label role colour, --body, as everywhere else (Deron, 2026-11-28; was --ash) */
     .nv-card--dark .nv-card-meta { color: rgba(255, 255, 255, 0.45); }
 
     .nv-visual {
@@ -344,7 +341,7 @@
       min-height: 220px;
       margin: 24px 0 28px;
       background: radial-gradient(color-mix(in srgb, var(--nv-line) 80%, transparent) 1px, transparent 1px) 0 0 / 14px 14px;
-      border-radius: 12px;
+      border-radius: var(--r-inner);
     }
     .nv-card--dark .nv-visual { background-image: radial-gradient(rgba(255,255,255,0.06) 1px, transparent 1px); }
 
@@ -356,7 +353,7 @@
     .nv-card-text {
       margin: 0;   /* sits straight under the visual now the title lives top right */
     }
-    .nv-card-text .nv-tool-name { color: var(--nv-ink); font-weight: var(--weight-bold); }   /* inline emphasis: 700, near-black (styleguide) */
+    .nv-card-text .nv-tool-name { color: var(--nv-ink); }   /* bold words: the body role's semibold, in ink */
     .nv-card--dark .nv-card-text .nv-tool-name { color: var(--white); }
 
     .nv-tags { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 16px; }
@@ -396,7 +393,7 @@
     .nv-frame {
       width: 100%;
       border: 1px solid var(--nv-line);
-      border-radius: 12px;
+      border-radius: var(--r-inner);
       overflow: hidden;
       background: var(--nv-card);
     }
@@ -455,13 +452,15 @@
       --pr-travel: 72px;
     }
     @media (max-width: 768px) { #process .pr-card { --pr-travel: 40px; } }
+    /* My AI Workflow cards with no outlines inside either (Deron, 2026-11-28, trial): no icon box or frame outline. The dot grid stays. */
+    #process .pr-card .nv-ico, #process .pr-card .nv-frame { border-color: transparent; }
 
     /* App Store style screenshot strip */
     .nv-visual--strip { display: block; min-height: 0; background: none; }
     .nv-strip {
       overflow-x: auto;
       border: 1px solid var(--nv-dark-line);
-      border-radius: 12px;
+      border-radius: var(--r-inner);
       scrollbar-width: thin;
       scrollbar-color: rgba(255,255,255,0.25) transparent;
     }
@@ -489,7 +488,7 @@
       gap: 10px;
       padding: 10px 12px;
       border: 1px solid var(--nv-line);
-      border-radius: 10px;
+      border-radius: var(--r-inner);
       background: var(--nv-card);
       color: var(--nv-ink);
       font-weight: var(--weight-medium);
@@ -520,7 +519,7 @@
     .nv-doc {
       width: min(360px, 100%);
       border: 1px solid var(--nv-line);
-      border-radius: 12px;
+      border-radius: var(--r-inner);
       background: var(--nv-card);
       overflow: hidden;
     }
@@ -536,7 +535,7 @@
       gap: 10px;
       margin: 0 -8px;
       padding: 8px;
-      border-radius: 8px;
+      border-radius: var(--r-inner);
       background: var(--nv-row);
     }
     .nv-improve img { width: 16px; height: 16px; }
@@ -552,11 +551,11 @@
       gap: 6px;
       padding: 10px;
       border: 1px solid var(--nv-line);
-      border-radius: 10px;
+      border-radius: var(--r-inner);
       background: var(--nv-card);
     }
     .nv-wire--on { border-color: var(--nv-ink); }
-    .nv-wire-block { border-radius: 5px; background: var(--nv-row); }
+    .nv-wire-block { border-radius: var(--r-inner); background: var(--nv-row); }
     .nv-arrow { width: 20px; height: 20px; color: var(--nv-mute); flex-shrink: 0; }
     .nv-chips { position: absolute; top: 12px; left: 12px; display: flex; gap: 6px; flex-wrap: wrap; }
     .nv-chips img { width: 16px; height: 16px; }
@@ -569,7 +568,7 @@
       max-width: 340px;
       padding: 16px 18px;
       border: 1px solid var(--nv-line);
-      border-radius: 12px;
+      border-radius: var(--r-inner);
       background: var(--nv-card);
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: var(--text-body);
@@ -592,7 +591,7 @@
       flex-direction: column;
       gap: 7px;
     }
-    .nv-phone-cta { margin-top: auto; height: 24px; border-radius: 7px; background: var(--nv-ink); }
+    .nv-phone-cta { margin-top: auto; height: 24px; border-radius: var(--r-inner); background: var(--nv-ink); }
     .nv-phone .nv-pill { position: absolute; top: -14px; right: -36px; }
     .nv-tap {
       position: absolute;
@@ -668,7 +667,7 @@
     .nv-cta {
       margin-top: 140px;
       padding: 96px 40px;
-      border-radius: 12px;
+      border-radius: var(--r);
       background: radial-gradient(80% 70% at 50% 0%, #3A3330, var(--nv-dark) 70%);
       text-align: center;
     }
@@ -710,7 +709,7 @@
       position: relative;
       margin-top: 140px;
       padding: 56px 0 0;
-      border-radius: 12px 12px 0 0;
+      border-radius: var(--r) var(--r) 0 0;
       background: var(--nv-card);
       overflow: hidden;
     }
@@ -783,14 +782,14 @@
       .nv-section { padding-top: 96px; }
       main { padding-bottom: 96px; }
       .nv-head { margin-bottom: 36px; }
-      .nv-card { padding: 20px; border-radius: 12px; }
+      .nv-card { padding: 20px; border-radius: var(--r); }
       .nv-strip img { width: 260%; max-width: none; }
       .nv-proto { flex-direction: column; gap: 24px; }
       .nv-code { max-width: 100%; width: 100%; }
       .nv-phone .nv-pill { right: -60px; }
-      .nv-cta { padding: 64px 20px; border-radius: 12px; margin-top: 96px; }
+      .nv-cta { padding: 64px 20px; border-radius: var(--r); margin-top: 96px; }
       .nv-quote { font-size: var(--text-h2); }
-      .nv-footer { margin-top: 96px; border-radius: 12px 12px 0 0; }
+      .nv-footer { margin-top: 96px; border-radius: var(--r) var(--r) 0 0; }
       .nv-footer-top { flex-direction: column; }
       .nv-wordmark { height: 140px; }
       .nv-wordmark img { width: 900px; }
@@ -848,7 +847,7 @@
        The strokes and cursors use the card palette (coral, pink, forest, sky, navy, rust, mustard). */
     .nv-hero {
       --hv-bg: #E2DCD1;  --hv-bg-2: #E5DFD4; --hv-edge: #DDD6CA;   /* warm beige */
-      --hv-ink: var(--nv-ink);            /* headline, ink #121212 */
+      --hv-ink: var(--nv-ink);            /* headline, ink #212121 */
       --hv-body: var(--nv-body);          /* sub line, body #55554F */
       --hv-line: var(--nv-body);
       --hv-you: #2A3590;                  /* navy "You" tag, white text 10.4:1 */
@@ -890,8 +889,9 @@
     .hs-cur path { fill: var(--hs-c); stroke: var(--white); stroke-width: 1.5px; stroke-linejoin: round; }
     .hs-tag {
       position: absolute; left: 12px; top: 20px;
-      padding: 4px 8px; border-radius: 2px 8px 8px 8px;
+      padding: 4px 8px; border-radius: 2px var(--r-inner) var(--r-inner) var(--r-inner);
       background: var(--hs-c); color: var(--white);
+      font-family: var(--font-text); font-size: var(--t-ui); font-weight: 500; line-height: 1.2;   /* component: the hero's cursor name chips */
       white-space: nowrap;
     }
     .hs-cur--deron  { --hs-c: var(--hv-you); }
@@ -928,7 +928,7 @@
     .e-case {
       display: grid; grid-template-columns: 500px minmax(0, 1fr); column-gap: 40px; align-items: center;
       min-width: 0; color: var(--nv-body);
-      padding: 28px; border: 1px solid var(--nv-line); border-radius: 12px; background: var(--nv-card);
+      padding: 28px; border: 1px solid transparent; border-radius: var(--r); background: var(--nv-card);   /* no outline, like the process cards (Deron, 2026-11-28, trial) */
     }
     .e-case--elm { grid-template-columns: minmax(0, 1fr) 500px; }
     /* The whole card is the link: it lifts on hover and settles a little when pressed. Uses `translate`,
@@ -944,7 +944,7 @@
     /* Lightbox: the full Kept promo, 1080p with sound. It only loads and plays when the visitor presses play. */
     .nv-lightbox { margin: auto; width: min(1120px, calc(100vw - 48px)); max-width: none; max-height: none; padding: 0; border: 0; background: transparent; overflow: visible; }
     .nv-lightbox::backdrop { background: rgba(18, 18, 18, 0.82); }
-    .nv-lightbox video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; background: #000; }
+    .nv-lightbox video { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: var(--r); background: #000; }
     .nv-lb-close {
       position: absolute; right: 0; bottom: calc(100% + 12px); display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; border: 1px solid rgba(255, 255, 255, 0.28); border-radius: 999px; background: transparent; color: var(--white); cursor: pointer;
@@ -956,8 +956,12 @@
 
     /* Media windows */
     /* Both projects share one window: 16:9, same border and fill */
-    .e-film, .e-shot { aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; border: 1px solid var(--nv-line); background: var(--ground); }
+    .e-film, .e-shot { aspect-ratio: 16 / 9; border-radius: var(--r-inner); overflow: hidden; border: 1px solid transparent; background: var(--ground); }   /* no outline (Deron, 2026-11-28, trial) */
     .e-vid { display: block; width: 100%; height: 100%; object-fit: cover; }
+    /* The motion card plays its films one after another, Kept then My Little Assistant, crossfading between them (Deron, 2026-11-28) */
+    .e-reel { position: relative; }
+    .e-reel video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 0.5s var(--nv-ease); }
+    .e-reel video.is-on { opacity: 1; }
     /* A wider image sits matted and centred in the window, shown whole. A 16:9 image fills it edge to edge. */
     .e-shot { display: grid; place-items: center; padding: 20px; line-height: 0; }
     .e-img { display: block; width: 100%; height: 100%; object-fit: contain; }
@@ -966,7 +970,7 @@
     .e-cap { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
     .e-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
     .e-title {
-      margin: 0; color: var(--nv-ink); text-wrap: balance;   /* type: .h3 */
+      margin: 0; color: var(--nv-ink); text-wrap: pretty;   /* type: .item-title */
     }
     .e-text { margin: 12px 0 0; }
     /* tags and the link flow as one wrapped line set */
@@ -1018,8 +1022,8 @@
     <canvas class="hs-layer hs-paint" aria-hidden="true"></canvas>
     <canvas class="hs-layer hs-pix" aria-hidden="true"></canvas>
     <div class="nv-grain" aria-hidden="true"></div>
-    <div class="hs-cur hs-cur--deron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 2.5v18l5.2-5 9.6-.5z"/></svg><span class="hs-tag tag">You</span></div>
-    <div class="hs-cur hs-cur--claude" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 2.5v18l5.2-5 9.6-.5z"/></svg><span class="hs-tag tag">Claude</span></div>
+    <div class="hs-cur hs-cur--deron" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 2.5v18l5.2-5 9.6-.5z"/></svg><span class="hs-tag">You</span></div>
+    <div class="hs-cur hs-cur--claude" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3.5 2.5v18l5.2-5 9.6-.5z"/></svg><span class="hs-tag">Claude</span></div>
 
     <div class="nv-wrap nv-hero-inner">
       <h1 class="nv-title display" id="nv-title">AI x Design</h1>
@@ -1035,18 +1039,18 @@
   <section class="nv-section ev" id="showcase">
     <div class="nv-wrap">
     <div class="nv-head nv-in">
-      <h2 class="nv-h2 h1">My Side Projects</h2>
-      <p class="nv-intro body-lg">I have always believed the best way to learn is by building. Here are a few side projects I have been tinkering with, and the AI tools I used to build them.</p>
+      <h2 class="nv-h2 heading">My Side Projects</h2>
+      <p class="nv-intro body">I have always believed the best way to learn is by building. Here are a few side projects I have been tinkering with, and the AI tools I used to build them.</p>
       <div class="nv-tools" role="group" aria-label="Tools I use" data-stickers="images/ai/tools/sticker/">
         <div class="tt-stage">
           <ul class="tt-row">
-            <li class="tt-item" style="--i:0"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/claude-code.svg" alt="" width="48" height="48" decoding="async" style="left:8.50%;top:8.48%;width:82.91%;height:82.91%"></span><span class="tt-name tag">Claude Code</span></li>
-            <li class="tt-item" style="--i:1"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/cursor.svg" alt="" width="48" height="48" decoding="async" style="left:14.48%;top:14.65%;width:70.94%;height:70.94%"></span><span class="tt-name tag">Cursor</span></li>
-            <li class="tt-item" style="--i:2"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/google-gemini.svg" alt="" width="48" height="48" decoding="async" style="left:9.67%;top:9.67%;width:80.68%;height:80.68%"></span><span class="tt-name tag">Gemini</span></li>
-            <li class="tt-item" style="--i:3"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/github.svg" alt="" width="48" height="48" decoding="async" style="left:15.72%;top:16.09%;width:68.55%;height:68.55%"></span><span class="tt-name tag">GitHub</span></li>
-            <li class="tt-item" style="--i:4"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/figma.svg" alt="" width="48" height="48" decoding="async" style="left:12.35%;top:12.40%;width:75.40%;height:75.40%"></span><span class="tt-name tag">Figma</span></li>
-            <li class="tt-item" style="--i:5"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/framer.svg" alt="" width="48" height="48" decoding="async" style="left:13.57%;top:13.87%;width:72.77%;height:72.77%"></span><span class="tt-name tag">Framer</span></li>
-            <li class="tt-item" style="--i:6"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/elevenlabs.svg" alt="" width="48" height="48" decoding="async" style="left:16.72%;top:16.70%;width:66.56%;height:66.56%"></span><span class="tt-name tag">ElevenLabs</span></li>
+            <li class="tt-item" style="--i:0"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/claude-code.svg" alt="" width="48" height="48" decoding="async" style="left:8.50%;top:8.48%;width:82.91%;height:82.91%"></span><span class="tt-name caption">Claude Code</span></li>
+            <li class="tt-item" style="--i:1"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/cursor.svg" alt="" width="48" height="48" decoding="async" style="left:14.48%;top:14.65%;width:70.94%;height:70.94%"></span><span class="tt-name caption">Cursor</span></li>
+            <li class="tt-item" style="--i:2"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/google-gemini.svg" alt="" width="48" height="48" decoding="async" style="left:9.67%;top:9.67%;width:80.68%;height:80.68%"></span><span class="tt-name caption">Gemini</span></li>
+            <li class="tt-item" style="--i:3"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/github.svg" alt="" width="48" height="48" decoding="async" style="left:15.72%;top:16.09%;width:68.55%;height:68.55%"></span><span class="tt-name caption">GitHub</span></li>
+            <li class="tt-item" style="--i:4"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/figma.svg" alt="" width="48" height="48" decoding="async" style="left:12.35%;top:12.40%;width:75.40%;height:75.40%"></span><span class="tt-name caption">Figma</span></li>
+            <li class="tt-item" style="--i:5"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/framer.svg" alt="" width="48" height="48" decoding="async" style="left:13.57%;top:13.87%;width:72.77%;height:72.77%"></span><span class="tt-name caption">Framer</span></li>
+            <li class="tt-item" style="--i:6"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/elevenlabs.svg" alt="" width="48" height="48" decoding="async" style="left:16.72%;top:16.70%;width:66.56%;height:66.56%"></span><span class="tt-name caption">ElevenLabs</span></li>
           </ul>
         </div>
       </div>
@@ -1055,13 +1059,13 @@
     <div class="e-grid">
       <article class="e-case e-case--ag">
         <a class="e-hit" href="motion-design.html" aria-label="Open Motion Design Subagents &amp; Skills"></a>
-        <div class="e-film"><video class="js-loop-video e-vid" muted loop playsinline preload="metadata" poster="images/ai/kept-promo-poster.webp" aria-label="A promo for Kept, a fictional finance app: a 3D phone, rendered in Blender by the Brand and Motion Design Agent, focuses on its net worth, cash flow and savings goal tiles"><source src="images/ai/kept-promo.webm" type="video/webm"><source src="images/ai/kept-promo.mp4" type="video/mp4"></video></div>
-        <div class="e-cap"><h3 class="e-title h3">Motion Design Subagents &amp; Skills</h3><div class="e-copy"><p class="e-text body">I love motion design and the subtle details that bring an interface to life. To bridge the gap, I started developing custom subagents and skills for Claude Code to automate motion work that would otherwise take days or weeks to build manually.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag tag">Claude Code</span><span class="nv-tag tag">Blender</span><span class="nv-tag tag">Remotion</span><span class="nv-tag tag">ElevenLabs</span></div></div></div></div>
+        <div class="e-film"><div class="e-vid e-reel" data-reel><video class="is-on" muted playsinline preload="metadata" poster="images/ai/kept-promo-poster.webp" aria-label="A promo for Kept, a fictional finance app: a 3D phone, rendered in Blender by the Brand and Motion Design Agent, focuses on its net worth, cash flow and savings goal tiles"><source src="images/ai/kept-promo-short.webm" type="video/webm"><source src="images/ai/kept-promo-short.mp4" type="video/mp4"></video><video muted playsinline preload="none" poster="images/ai/my-little-assistant-poster.jpg" aria-label="A preview of My Little Assistant, a cozy 3D film about Claude Code helping with my design process"><source src="images/ai/my-little-assistant.webm" type="video/webm"><source src="images/ai/my-little-assistant.mp4" type="video/mp4"></video></div></div>
+        <div class="e-cap"><h3 class="e-title item-title">Motion Design Subagents &amp; Skills</h3><div class="e-copy"><p class="e-text body">I love motion design and the subtle details that bring an interface to life. To bridge the gap, I started developing custom subagents and skills for Claude Code to automate motion work that would otherwise take days or weeks to build manually.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Blender</span><span class="nv-tag label">Remotion</span><span class="nv-tag label">ElevenLabs</span></div></div></div></div>
       </article>
       <article class="e-case e-case--elm">
         <a class="e-hit" href="https://friskygrape.github.io/extra-life-mart/" target="_blank" rel="noopener" aria-label="Play Extra Life Mart in a new tab"></a>
         <div class="e-film"><video class="js-loop-video e-vid" muted loop playsinline preload="none" poster="images/ai/extra-life-mart-poster.webp" aria-label="Extra Life Mart gameplay: open the shop, fill a customer's order, sell from the shelves, count back change, buy a new snack licence and order stock for tomorrow"><source src="images/ai/extra-life-mart.webm" type="video/webm"><source src="images/ai/extra-life-mart.mp4" type="video/mp4"></video></div>
-        <div class="e-cap"><div class="e-head"><h3 class="e-title h3">Extra Life Mart</h3><span class="nv-pill tag">In progress</span></div><div class="e-copy"><p class="e-text body">Frustrated by mobile app stores packed with aggressive ads and monetization loops, I wanted to build something pure: a cozy, free browser game where you play a beachfront shop owner managing inventory, stocking shelves, and serving customers.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag tag">Claude Code</span><span class="nv-tag tag">Google Gemini</span><span class="nv-tag tag">Phaser</span><span class="nv-tag tag">TypeScript</span></div></div></div></div>
+        <div class="e-cap"><div class="e-head"><h3 class="e-title item-title">Extra Life Mart</h3><span class="nv-pill label">In progress</span></div><div class="e-copy"><p class="e-text body">Frustrated by mobile app stores packed with aggressive ads and monetization loops, I wanted to build something pure: a cozy, free browser game where you play a beachfront shop owner managing inventory, stocking shelves, and serving customers.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Google Gemini</span><span class="nv-tag label">Phaser</span><span class="nv-tag label">TypeScript</span></div></div></div></div>
       </article>
     </div>
   </section>
@@ -1069,7 +1073,7 @@
   <!-- ════════ Process ════════ -->
   <section class="nv-section nv-wrap" id="process">
     <div class="nv-head nv-in">
-      <h2 class="nv-h2 h1">My AI Workflow</h2>
+      <h2 class="nv-h2 heading">My AI Workflow</h2>
     </div>
 
     <div class="nv-bento">
@@ -1077,11 +1081,11 @@
       <!-- Research -->
       <article class="nv-card nv-span-3 pr-card">
         <div class="nv-card-top">
-          <span class="nv-card-label tag">
+          <span class="nv-card-label label">
             <span class="nv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
             01
           </span>
-          <h3 class="nv-card-meta tag">Research</h3>
+          <h3 class="nv-card-meta label">Research</h3>
         </div>
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/research-poster.webp"><source src="images/ai/process/research.webm" type="video/webm"><source src="images/ai/process/research.mp4" type="video/mp4"></video></div>
@@ -1092,11 +1096,11 @@
       <!-- Planning & Validation -->
       <article class="nv-card nv-span-2 pr-card">
         <div class="nv-card-top">
-          <span class="nv-card-label tag">
+          <span class="nv-card-label label">
             <span class="nv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="6" y1="3" x2="6" y2="15"/><circle cx="18" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M18 9a9 9 0 0 1-9 9"/></svg></span>
             02
           </span>
-          <h3 class="nv-card-meta tag">Planning &amp; Validation</h3>
+          <h3 class="nv-card-meta label">Planning &amp; Validation</h3>
         </div>
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/planning-poster.webp"><source src="images/ai/process/planning.webm" type="video/webm"><source src="images/ai/process/planning.mp4" type="video/mp4"></video></div>
@@ -1107,11 +1111,11 @@
       <!-- Writing -->
       <article class="nv-card nv-span-2 pr-card">
         <div class="nv-card-top">
-          <span class="nv-card-label tag">
+          <span class="nv-card-label label">
             <span class="nv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
             03
           </span>
-          <h3 class="nv-card-meta tag">Writing</h3>
+          <h3 class="nv-card-meta label">Writing</h3>
         </div>
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/writing-poster.webp"><source src="images/ai/process/writing.webm" type="video/webm"><source src="images/ai/process/writing.mp4" type="video/mp4"></video></div>
@@ -1122,11 +1126,11 @@
       <!-- Concepts/Wireframes -->
       <article class="nv-card nv-span-3 pr-card">
         <div class="nv-card-top">
-          <span class="nv-card-label tag">
+          <span class="nv-card-label label">
             <span class="nv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></span>
             04
           </span>
-          <h3 class="nv-card-meta tag">Concepts/Wireframes</h3>
+          <h3 class="nv-card-meta label">Concepts/Wireframes</h3>
         </div>
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/wireframes-poster.webp"><source src="images/ai/process/wireframes.webm" type="video/webm"><source src="images/ai/process/wireframes.mp4" type="video/mp4"></video></div>
@@ -1137,11 +1141,11 @@
       <!-- Prototyping -->
       <article class="nv-card nv-span-3 pr-card">
         <div class="nv-card-top">
-          <span class="nv-card-label tag">
+          <span class="nv-card-label label">
             <span class="nv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 3 7.07 16.97 2.51-7.39 7.39-2.51L3 3z"/><path d="m13 13 6 6"/></svg></span>
             05
           </span>
-          <h3 class="nv-card-meta tag">Prototyping</h3>
+          <h3 class="nv-card-meta label">Prototyping</h3>
         </div>
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/prototyping-poster.webp"><source src="images/ai/process/prototyping.webm" type="video/webm"><source src="images/ai/process/prototyping.mp4" type="video/mp4"></video></div>
@@ -1152,11 +1156,11 @@
       <!-- Data & Analytics -->
       <article class="nv-card nv-span-2 pr-card">
         <div class="nv-card-top">
-          <span class="nv-card-label tag">
+          <span class="nv-card-label label">
             <span class="nv-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></span>
             06
           </span>
-          <h3 class="nv-card-meta tag">Data &amp; Analytics</h3>
+          <h3 class="nv-card-meta label">Data &amp; Analytics</h3>
         </div>
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/data-poster.webp"><source src="images/ai/process/data.webm" type="video/webm"><source src="images/ai/process/data.mp4" type="video/mp4"></video></div>
@@ -2441,6 +2445,28 @@
   addEventListener('resize', () => { measure(); queue(); }, { passive: true });
   new ResizeObserver(() => { measure(); queue(); }).observe(document.body);
   measure(); active = true; update();
+})();
+</script>
+<script>
+/* Reels: a card with several films plays them in turn and loops back to the first, only while it's in view.
+   Reduced motion: the first film's poster, nothing plays. */
+(() => {
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  document.querySelectorAll("[data-reel]").forEach((reel) => {
+    const vs = [...reel.querySelectorAll("video")];
+    let i = 0;
+    vs.forEach((v, k) => v.addEventListener("ended", () => {
+      if (k !== i) return;
+      i = (i + 1) % vs.length;
+      const next = vs[i];
+      if (next.preload === "none") { next.preload = "auto"; next.load(); }
+      next.currentTime = 0; next.play().catch(() => {});
+      vs.forEach((x, j) => x.classList.toggle("is-on", j === i));
+    }));
+    /* fetch the next film while the first one plays, so the switch is seamless */
+    vs[0].addEventListener("playing", () => vs.slice(1).forEach((v) => { if (v.preload === "none") { v.preload = "auto"; v.load(); } }), { once: true });
+    new IntersectionObserver(([e]) => { if (e.isIntersecting) vs[i].play().catch(() => {}); else vs[i].pause(); }, { threshold: 0.25 }).observe(reel);
+  });
 })();
 </script>
 <script>
