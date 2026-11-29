@@ -52,6 +52,17 @@
   set(new URLSearchParams(location.search).get('v') === 'a' ? 'a' : 'b', false);   /* B (extends) on every page for now (Deron, 2026-11-27); ?v=a still shows A */
 })();
 
+/* Carousel slides: fetch every slide's image as the carousel nears the screen, so a swipe never lands on a blank slide
+   (lazy images off to the side of a scroller otherwise wait until they're scrolled into it). */
+if ('IntersectionObserver' in window) {
+  const near = new IntersectionObserver(es => es.forEach(e => {
+    if (!e.isIntersecting) return;
+    near.unobserve(e.target);
+    e.target.querySelectorAll('img[loading="lazy"]').forEach(img => { img.loading = 'eager'; });
+  }), { rootMargin: '0px 0px 1200px 0px' });
+  document.querySelectorAll('[data-carousel]').forEach(c => near.observe(c));
+}
+
 /* Carousel: scroll-snap track, arrows and a count. */
 document.querySelectorAll('[data-carousel]').forEach(c => {
   const track = c.querySelector('.carousel-track');
@@ -170,6 +181,9 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
       '0123456789'.split('').forEach(dg => { nums.forEach(sp => { sp.textContent = sp.dataset.to.replace(/\d/g, dg); }); const w = r.getBoundingClientRect().width; if (w > best) { best = w; wide = dg; } });
       nums.forEach(sp => { sp.textContent = sp.dataset.to.replace(/\d/g, wide); });
       st.style.minWidth = Math.ceil(r.getBoundingClientRect().width) + 'px';
+      /* each number counts inside a fixed box as wide as its widest value, right-aligned, so the text beside it ($, M, +, %)
+         stays put while the digits change; the box is released when the count lands (2026-11-28: Discounts layout shift) */
+      nums.forEach(sp => { if (sp.dataset.done) return; sp.style.display = 'inline-block'; sp.style.textAlign = 'right'; sp.style.width = ''; sp.style.width = Math.ceil(sp.getBoundingClientRect().width) + 'px'; });
       /* and its tallest height: on phones a before → after stat can wrap partway through the count (Optik's 200 → 2,500+),
          which pushed everything below down mid-count. Reserving the final height keeps the page still. */
       st.style.minHeight = '';
@@ -198,7 +212,7 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
       const t = Math.min(1, Math.max(0, (now - t0 - delay) / 1200));   /* same length as the stat's fade and rise */
       const v = (to * ease(t)).toFixed(dec);
       sp.textContent = comma ? Number(v).toLocaleString('en-CA', { minimumFractionDigits: dec }) : v;
-      if (t < 1) requestAnimationFrame(tick); else sp.textContent = raw;
+      if (t < 1) requestAnimationFrame(tick); else { sp.textContent = raw; sp.dataset.done = '1'; sp.style.display = sp.style.textAlign = sp.style.width = ''; }
     };
     requestAnimationFrame(tick);
   };
