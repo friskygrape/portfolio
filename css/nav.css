@@ -33,7 +33,7 @@ nav.nav { view-transition-name: site-nav; }
 ::view-transition-group(site-nav) { animation-duration: 0s; }
 
 nav.nav {
-  --nav-ink: #121212;
+  --nav-ink: #212121;
   --nav-body: #55554F;
   --nav-line: #D4D4D0;
   --nav-accent: #4D00C0;

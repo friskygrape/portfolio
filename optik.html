@@ -7,8 +7,8 @@
   <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/nav-glass.css">
-  <link rel="stylesheet" href="css/type-v2.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/case-study-v2.css">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -21,34 +21,20 @@
     gtag('js', new Date());
     gtag('config', 'G-8R2R3N4KR2');
   </script>
+  <script>document.documentElement.classList.add('is-b');   /* carousels extend (set before paint) */
+    /* text and charts start hidden when they will animate in, so a refresh never flashes them; a safety net shows everything if the script fails */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('dv-pre', 'rv-pre'); setTimeout(() => document.documentElement.classList.remove('rv-pre'), 3000); }</script>
 </head>
 <body>
 
-<div class="variant" role="group" aria-label="Prototype variant">
-  <span>Carousel</span>
-  <button type="button" data-v="a" aria-pressed="true">A Contained</button>
-  <button type="button" data-v="b" aria-pressed="false">B Extends</button>
-</div>
 
-<nav class="pill pill-nav" aria-label="Main">
-  <a class="pill-logo" href="index.html">Deron Li</a>
-  <div class="pill-links"><a href="index.html">Home</a><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="index.html">Deron Li</a>
+    <div class="nav-links label"><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+  </div>
 </nav>
 
-<nav class="pill toc" aria-label="Sections">
-  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span data-toc-current><span><span class="toc-num">01</span>Summary</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-  <ol class="toc-list" id="toc-list">
-    <li><a href="#summary"><span><span class="toc-num">01</span>Summary</span></a></li>
-    <li><a href="#context"><span><span class="toc-num">02</span>Context</span></a></li>
-    <li><a href="#problem"><span><span class="toc-num">03</span>Problem</span></a></li>
-    <li><a href="#research"><span><span class="toc-num">04</span>Research</span></a></li>
-    <li><a href="#validation"><span><span class="toc-num">05</span>Validation</span></a></li>
-    <li><a href="#solution"><span><span class="toc-num">06</span>Solution</span></a></li>
-    <li><a href="#impact"><span><span class="toc-num">07</span>Impact</span></a></li>
-    <li><a href="#opportunity"><span><span class="toc-num">08</span>Opportunity</span></a></li>
-    <li><a href="#reflection"><span><span class="toc-num">09</span>Reflection</span></a></li>
-  </ol>
-</nav>
 
 <main>
 
@@ -69,37 +55,29 @@
     </div>
   </aside>
 
-  <header class="band band--ground band--hero" id="top">
+  <!-- ═══ 01 Summary: title, summary, meta and the cover image, one section (Deron, 2026-11-25) ═══ -->
+  <header class="band band--sheet band--hero" id="summary">
     <div class="wrap">
       <div class="text">
-        <h1 class="display">Growing Optik TV Daily Orders from 200 to 2,500+</h1>
-        <div class="meta">
-          <div><p class="label">My Role</p><p class="body">Lead Product Designer</p></div>
-          <div><p class="label">Team</p><p class="body">Product Owner<br>Content Writer<br>Development<br>QA</p></div>
-          <div><p class="label">Timeline</p><p class="body">April – Oct 2019<br>Aug – Dec 2020</p></div>
-          <div><p class="label">Areas</p><p class="body">TV Subscription<br>Mobile<br>Self-Service</p></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ═══ 01 Summary ═══ -->
-  <section class="band band--sheet" id="summary">
-    <div class="wrap">
-      <div class="text">
-        <p class="eyebrow label"><span class="num">01</span><span class="name">Summary</span></p>
+        <h1 class="page-title">Growing Optik TV Daily Orders from 200 to 2,500+</h1>
         <p class="body">I designed a native mobile experience to replace a failing web portal causing negative app feedback and support calls. Conducted research to identify customer pain points and multiple rounds of user testing to validate designs. This grew daily orders from <strong>200 to 2,500+</strong> and made mobile the primary channel. The success of this project led to me becoming the lead designer for TV products (Optik TV &amp; Pik TV) in the My TELUS App.</p>
+        <div class="meta">
+          <div><p class="caption-title">My Role</p><p class="caption">Lead Product Designer</p></div>
+          <div><p class="caption-title">Team</p><p class="caption">Product Owner, Content Writer, Dev, QA</p></div>
+          <div><p class="caption-title">Timeline</p><p class="caption">April – Oct 2019, Aug – Dec 2020</p></div>
+          <div><p class="caption-title">Areas</p><p class="caption">TV Subscription, Mobile, Self-Service</p></div>
+        </div>
       </div>
       <figure class="visual shot"><img src="images/homepage/optik.png" alt="TELUS Optik TV" /></figure>
     </div>
-  </section>
+  </header>
 
   <!-- ═══ 02 Context ═══ -->
   <section class="band band--ground" id="context">
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">02</span><span class="name">Context</span></p>
-        <h2 class="title">Optik TV Allows Customers to Customize and Swap Channel Bundles Within Their TV Subscription</h2>
+        <h2 class="heading">Optik TV Allows Customers to Customize and Swap Channel Bundles within Their TV Subscription</h2>
         <p class="body">Optik TV is a customizable TV subscription built around theme packs (curated channel bundles) and premium selections (Netflix, HBO, etc.). Customers pick a base plan, then build their lineup from there.</p>
         <p class="body">You can swap content of equal value at any time without changing your monthly bill or add additional content at a cost. A built-in Rightsizing feature automatically bundles channels into cheaper packs or adjusts your plan tier so you always get the best deal.</p>
       </div>
@@ -112,13 +90,11 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">03</span><span class="name">Problem</span></p>
-        <h2 class="title">A Failing Web Portal</h2>
+        <h2 class="heading">A Failing Web Portal</h2>
         <p class="body">The existing web portal for managing Optik TV subscriptions was a dying legacy platform. Customers experienced confusing workflows when editing their subscriptions and encountered submission errors that forced them to call support to complete their orders. The My TELUS App linked out to this experience, and customers complained the app wasn't working properly, negatively affecting the app's reputation.</p>
-      </div>
-      <figure class="visual chat" aria-label="Typical support chats about the old portal"><p class="body bubble bubble--agent">Hi there! How can I help you today?</p><p class="body bubble bubble--customer">I keep getting an error message to call Optik TV support</p><p class="body bubble bubble--customer">Why can't I just browse the categories I want to see?</p><p class="body bubble bubble--customer">Why did my plan just change?!</p></figure>
-      <div class="subblock">
         <p class="body">This created an opportunity to redesign the experience as a native feature within the My TELUS App, providing customers with a modern, reliable platform for Optik TV management.</p>
       </div>
+      <figure class="visual chat" aria-label="Typical support chats about the old portal"><p class="body bubble bubble--agent">Hi there! How can I help you today?</p><p class="body bubble bubble--customer">I keep getting an error message to call Optik TV support</p><p class="body bubble bubble--customer">Why can't I just browse the categories I want to see?</p><p class="body bubble bubble--customer">Why did my plan just change?!</p></figure>
     </div>
   </section>
 
@@ -127,13 +103,13 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">04</span><span class="name">Research</span></p>
-        <h2 class="title">Uncovering the Customer's Frustrations</h2>
+        <h2 class="heading">Uncovering the Customer's Frustrations</h2>
         <p class="body">We analyzed support calls, interviewed agents and found three consistent pain points:</p>
       </div>
-      <ul class="grid grid--3" role="list"><li class="item"><h4 class="sub">Rigid Order Flow</h4><p class="body">Managing theme packs, premiums, then channels in a fixed order felt more annoying than helpful.</p></li><li class="item"><h4 class="sub">Unexplained Swaps</h4><p class="body">Rightsizing messages like "We swapped Theme Pack A for Theme Pack B" gave customers no context as to why.</p></li><li class="item"><h4 class="sub">Dead-End Error Messages</h4><p class="body">Backend failures pushed users to "Please Contact Support" with no context on what went wrong or what to do next.</p></li></ul>
+      <ul class="grid grid--num" role="list"><li class="item"><h4 class="item-title">Rigid Order Flow</h4><p class="body">Managing theme packs, premiums, then channels in a fixed order felt more annoying than helpful.</p></li><li class="item"><h4 class="item-title">Unexplained Swaps</h4><p class="body">Rightsizing messages like "We swapped Theme Pack A for Theme Pack B" gave customers no context as to why.</p></li><li class="item"><h4 class="item-title">Dead-End Error Messages</h4><p class="body">Backend failures pushed users to "Please Contact Support" with no context on what went wrong or what to do next.</p></li></ul>
       <figure class="visual shot"><img src="images/optik/researchflow.png" alt="Research flow" loading="lazy" /></figure>
       <div class="subblock">
-        <h3 class="sub">Mapping Customer's Thoughts</h3>
+        <h3 class="subheading">Mapping Customer's Thoughts</h3>
       </div>
       <figure class="visual shot"><img src="images/optik/customers.png" alt="Customer journey mapping" loading="lazy" /></figure>
     </div>
@@ -144,12 +120,12 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">05</span><span class="name">Validation</span></p>
-        <h2 class="title">Validating Our Designs with User Testing</h2>
+        <h2 class="heading">Validating Our Designs with User Testing</h2>
         <p class="body">We validated our initial designs with a mix of <strong>10 existing Optik customers and non-Optik users</strong>. They were asked to complete various tasks, from understanding their current plan, making changes to their current subscription and confirming their changes.</p>
       </div>
       <figure class="visual shot"><img src="images/optik/optikappflow.webp" alt="Optik app flow" loading="lazy" /></figure>
       <div class="subblock">
-        <h3 class="sub">Testing Summary</h3>
+        <h3 class="subheading">Testing Summary</h3>
       </div>
       <ul class="list" role="list"><li class="body">Users understood their plan and monthly costs immediately</li><li class="body">Theme pack and premium cards required more time to interact with compared to the channel list. We made the add and remove actions more prominent to improve clarity</li><li class="body">Rightsizing notifications initially surprised non-Optik users, but they understood the change and reasoning after reading the new messaging</li></ul>
     </div>
@@ -160,26 +136,39 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">06</span><span class="name">Solution</span></p>
-        <h2 class="title">Rolling Out the New Designs</h2>
+        <h2 class="heading">Rolling Out the New Designs</h2>
       </div>
       <div class="subblock">
-        <h3 class="sub">View Your Subscription</h3>
+        <h3 class="subheading">View Your Subscription</h3>
         <p class="body">I designed a native subscription view directly within the My TELUS App, allowing customers to view their current plan, monthly price, full channel line-up, and individual channel details without being redirected to the web portal.</p>
       </div>
       <figure class="visual shot"><img src="images/optik/viewsubscription.png" alt="View subscription screen" loading="lazy" /></figure>
       <div class="subblock">
-        <h3 class="sub">Manage Your Line-up</h3>
+        <h3 class="subheading">Manage Your Line-Up</h3>
         <p class="body">To address the restrictive guided flow, customers can now browse all content and modify their line-up freely in any order they choose. Content can be swapped for equal value items or added as paid add-ons with clear pricing updates, giving customers control rather than forcing them through a rigid sequence.</p>
       </div>
-      <figure class="visual shot"><img src="images/optik/manage1.png" alt="Manage lineup screen" loading="lazy" /></figure>
-      <figure class="visual shot"><img src="images/optik/addremove.png" alt="Add and remove actions" loading="lazy" /></figure>
+      <div class="visual carousel" data-carousel style="--ratio: 2568 / 1400">
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>02</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Manage your line-up">
+          <figure class="slide"><div class="shot"><img src="images/optik/manage1.png" alt="Manage lineup screen" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Manage Line-up Screen</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/optik/addremove.png" alt="Add and remove actions" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Add and Remove Actions</p></figcaption></figure>
+        </div>
+      </div>
       <div class="subblock">
-        <h3 class="sub">Cart and Checkout</h3>
+        <h3 class="subheading">Cart and Checkout</h3>
         <p class="body">I added a persistent cart that tracks changes and displays the updated monthly price throughout the session. Customers can review all changes before submitting their order, providing transparency.</p>
       </div>
       <figure class="visual shot"><img src="images/optik/cart.png" alt="Cart and checkout" loading="lazy" /></figure>
       <div class="subblock">
-        <h3 class="sub">Rightsizing</h3>
+        <h3 class="subheading">Rightsizing</h3>
         <p class="body">To address customer confusion around automatic plan changes, I redesigned the messaging to provide clear context explaining why changes occurred and confirming customers receive the best price.</p>
         <p class="body">During design, we also discovered the system wasn't downsizing plans to save money as advertised. Working with engineering, we fixed backend errors that prevented proper rightsizing, significantly reducing error messages customers encountered.</p>
       </div>
@@ -192,10 +181,11 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">07</span><span class="name">Impact</span></p>
-        <h2 class="title">Growing Optik TV Daily Orders from 200 to 2,500+</h2>
+        <h2 class="heading">Growing Optik TV Daily Orders from 200 to 2,500+</h2>
         <p class="body">Before the native experience, the web portal averaged around <strong>200 orders a day</strong>. Daily mobile orders from the new experience grew from around <strong>200 at launch</strong> to <strong>500+ within weeks</strong>, eventually reaching <strong>2,500+</strong> during the 2020 lockdowns. Mobile quickly became the primary channel for managing Optik TV, with support agents recommending customers use the My TELUS App instead of the web portal to manage their subscriptions.</p>
         <p class="body">The success of this project led to me becoming the <strong>lead designer for TV products</strong> across the app, which included Pik TV and a second iteration of Optik TV in summer 2020.</p>
       </div>
+      <figure class="stat-band stat-band--two stat-band--left"><ul class="dv-chans" role="list"><li class="dv-chan"><div class="dv-chan-head"><p class="label">Daily Orders</p></div><p class="stat stat--range">200&nbsp;→ <span class="nw">2,500+</span></p></li></ul></figure>
     </div>
   </section>
 
@@ -204,29 +194,36 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">08</span><span class="name">Opportunity</span></p>
-        <h2 class="title">Opportunity for a Second Iteration</h2>
+        <h2 class="heading">Opportunity for a Second Iteration</h2>
         <p class="body">After launch we got a chance to go back and improve the product in <strong>August 2020</strong>. A round of external research and customer feedback pointed to gaps that went beyond basic functionality.</p>
       </div>
-      <div class="grid grid--2"><div class="item"><h3 class="sub">What We Heard</h3><ul class="list" role="list"><li class="body">Hard to discover new or trending content</li><li class="body">Unclear which content was already owned vs. available to add</li><li class="body">Difficult to track changes made within a single session</li><li class="body">No indication of when updates would actually show up on the TV</li></ul></div><div class="item"><h3 class="sub">How We Approached It</h3><ul class="list" role="list"><li class="body"><strong>Spotlight Section</strong> - A curated area for featured and trending content, paired with universal search and genre filtering so the full catalogue felt easy to explore</li><li class="body"><strong>Tracker Widget</strong> - A persistent tracker showing how many items you own in each category. Tapping on it opens your current line-up</li><li class="body"><strong>Dynamic Cart</strong> - A cart that only logs changes in this session with price updates, so customers always know what they were committing to</li><li class="body"><strong>Setting Expectations</strong> - A confirmation informing customers when their TV changes will take effect</li></ul></div></div>
+      <div class="changes"><div class="changes-head" aria-hidden="true"><h3 class="item-title">What We Heard</h3><h3 class="item-title">How We Approached It</h3></div><ul class="changes-rows" role="list"><li><p class="body">Hard to discover new or trending content</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">How we approached it: </span><strong>Spotlight Section</strong> - A curated area for featured and trending content, paired with universal search and genre filtering so the full catalogue felt easy to explore</p></li><li><p class="body">Unclear which content was already owned vs. available to add</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">How we approached it: </span><strong>Tracker Widget</strong> - A persistent tracker showing how many items you own in each category. Tapping on it opens your current line-up</p></li><li><p class="body">Difficult to track changes made within a single session</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">How we approached it: </span><strong>Dynamic Cart</strong> - A cart that only logs changes in this session with price updates, so customers always know what they were committing to</p></li><li><p class="body">No indication of when updates would actually show up on the TV</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">How we approached it: </span><strong>Setting Expectations</strong> - A confirmation informing customers when their TV changes will take effect</p></li></ul></div>
       <div class="subblock">
-        <h3 class="sub">Second Iteration Improvements</h3>
+        <h3 class="subheading">Second Iteration Improvements</h3>
       </div>
-      <div class="visual carousel" data-carousel>
-        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Second iteration improvements">
-          <figure class="slide shot"><img src="images/optik/v2discoverability.png" alt="Spotlight section for discovery" loading="lazy" /></figure>
-          <figure class="slide shot"><img src="images/optik/v2changes.png" alt="Tracker widget" loading="lazy" /></figure>
-          <figure class="slide shot"><img src="images/optik/v2checkout.png" alt="Dynamic cart and checkout" loading="lazy" /></figure>
-          <figure class="slide shot"><img src="images/optik/v2expectations.png" alt="Setting expectations confirmation" loading="lazy" /></figure>
-        </div>
+      <div class="visual carousel" data-carousel style="--ratio: 2560 / 1216">
         <div class="carousel-bar">
-          <p class="carousel-count label" aria-live="polite"><b data-cur>1</b> / <span data-total>2</span></p>
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>02</span></p>
           <div class="carousel-btns">
             <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
             <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
         </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Second iteration improvements">
+          <figure class="slide"><div class="shot"><img src="images/optik/v2discoverability.png" alt="Spotlight section for discovery" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Spotlight Section for Discovery</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/optik/v2changes.png" alt="Tracker widget" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Tracker Widget</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/optik/v2checkout.png" alt="Dynamic cart and checkout" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Dynamic Cart and Checkout</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/optik/v2expectations.png" alt="Setting expectations confirmation" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Setting Expectations Confirmation</p></figcaption></figure>
+        </div>
       </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775777686/Optik_TV_Final_kyhfu8.mp4" muted loop playsinline preload="metadata" aria-label="Second iteration walkthrough"></video></figure>
+      <div class="subblock">
+        <h3 class="subheading">Second Iteration Prototype</h3>
+      </div>
+      <figure class="visual shot"><video class="lazy-video" data-src="images/optik/optik-tv-flow.mp4" poster="images/optik/optik-tv-flow-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Second iteration walkthrough"></video></figure>
     </div>
   </section>
 
@@ -235,7 +232,7 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">09</span><span class="name">Reflection</span></p>
-        <h2 class="title">A Rare Chance to Iterate</h2>
+        <h2 class="heading">A Rare Chance to Iterate</h2>
         <p class="body">We tested the second iteration with 10 participants. Key findings showed that Optik-specific terminology still confused non-Optik customers, and several participants expected removed items to disappear immediately from the Selections page rather than remain visible. We incorporated this feedback into the final release.</p>
         <p class="body">It's uncommon to launch a major feature and get another chance to improve it within the same year. Development was still underway when I transitioned off the My TELUS App team, with the release following in spring 2021. I reached out later for results, but it was too early for meaningful data.</p>
         <p class="body">The most rewarding part was introducing motion to the Optik experience. I focused on making it purposeful, using animation to communicate what was happening in the interface rather than adding it as decoration.</p>
@@ -252,23 +249,24 @@
       <a class="more-card" href="discounts.html">
         <div class="more-img"><img src="images/homepage/discounts.png" alt="TouchBistro Advanced Discounts" loading="lazy" /></div>
         <p class="label">TouchBistro</p>
-        <p class="body">Securing a Restaurant with 10+ Locations through Advanced Discounts</p>
+        <p class="item-title">Securing a Restaurant with 12 Locations through Advanced Discounts</p>
       </a>
       <a class="more-card" href="support.html">
         <div class="more-img"><img src="images/homepage/support.png" alt="TouchBistro Agent Access" loading="lazy" /></div>
         <p class="label">TouchBistro</p>
-        <p class="body">Reducing Customer Call Times by 33% from 18 to 12 Minutes</p>
+        <p class="item-title">Reducing Customer Call Times by 33% from 18 to 12 Minutes</p>
       </a>
       <a class="more-card" href="onboarding.html">
         <div class="more-img"><img src="images/homepage/onboarding.png" alt="TELUS My App Retention" loading="lazy" /></div>
         <p class="label">TELUS</p>
-        <p class="body">Increasing the My TELUS App Retention from 40.6% to 62.6%</p>
+        <p class="item-title">Increasing the My TELUS App Retention from 40.6% to 62.6%</p>
       </a>
     </div>
   </div>
 </section>
 
-<script src="js/nav-glass.js"></script>
+<script src="js/site-nav.js" defer></script>
 <script src="js/case-study-v2.js"></script>
+<script src="js/lazy-video.js" defer></script>
 </body>
 </html>

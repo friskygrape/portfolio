@@ -7,8 +7,8 @@
   <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/nav-glass.css">
-  <link rel="stylesheet" href="css/type-v2.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/case-study-v2.css">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -21,26 +21,19 @@
     gtag('js', new Date());
     gtag('config', 'G-8R2R3N4KR2');
   </script>
+  <script>document.documentElement.classList.add('is-b');   /* carousels extend (set before paint) */
+    /* text and charts start hidden when they will animate in, so a refresh never flashes them; a safety net shows everything if the script fails */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('dv-pre', 'rv-pre'); setTimeout(() => document.documentElement.classList.remove('rv-pre'), 3000); }</script>
 </head>
 <body>
 
-<nav class="pill pill-nav" aria-label="Main">
-  <a class="pill-logo" href="index.html">Deron Li</a>
-  <div class="pill-links"><a href="index.html">Home</a><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="index.html">Deron Li</a>
+    <div class="nav-links label"><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+  </div>
 </nav>
 
-<nav class="pill toc" aria-label="Sections">
-  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span data-toc-current><span><span class="toc-num">01</span>Summary</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-  <ol class="toc-list" id="toc-list">
-    <li><a href="#summary"><span><span class="toc-num">01</span>Summary</span></a></li>
-    <li><a href="#context"><span><span class="toc-num">02</span>Context</span></a></li>
-    <li><a href="#problem"><span><span class="toc-num">03</span>Problem</span></a></li>
-    <li><a href="#research"><span><span class="toc-num">04</span>Research</span></a></li>
-    <li><a href="#solution"><span><span class="toc-num">05</span>Solution</span></a></li>
-    <li><a href="#impact"><span><span class="toc-num">06</span>Impact</span></a></li>
-    <li><a href="#reflection"><span><span class="toc-num">07</span>Reflection</span></a></li>
-  </ol>
-</nav>
 
 <main>
 
@@ -59,37 +52,29 @@
     </div>
   </aside>
 
-  <header class="band band--ground band--hero" id="top">
+  <!-- ═══ 01 Summary: title, summary, meta and the cover image, one section (Deron, 2026-11-25) ═══ -->
+  <header class="band band--sheet band--hero" id="summary">
     <div class="wrap">
       <div class="text">
-        <h1 class="display">Increasing the My TELUS App Retention from 40.6% to 62.6%</h1>
-        <div class="meta">
-          <div><p class="label">My Role</p><p class="body">Product Designer</p></div>
-          <div><p class="label">Team</p><p class="body">Product Owner<br>Developer<br>Content Writer<br>QA</p></div>
-          <div><p class="label">Timeline</p><p class="body">April – May 2020</p></div>
-          <div><p class="label">Areas</p><p class="body">Onboarding<br>Retention<br>Self-Service</p></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ═══ 01 Summary ═══ -->
-  <section class="band band--sheet" id="summary">
-    <div class="wrap">
-      <div class="text">
-        <p class="eyebrow label"><span class="num">01</span><span class="name">Summary</span></p>
+        <h1 class="page-title">Increasing the My TELUS App Retention from 40.6% to 62.6%</h1>
         <p class="body">I redesigned the onboarding experience for the My TELUS App to educate customers on self-serve capabilities and reduce call centre dependency. By introducing benefit-oriented animations highlighting high-impact features, I boosted 1-month retention from <strong>40.6% to 62.6%</strong> and grew High-Value Self-Service Activity (HVSSA) from <strong>1.9% to 3.7%</strong> within the <strong>first month</strong>.</p>
+        <div class="meta">
+          <div><p class="caption-title">My Role</p><p class="caption">Product Designer</p></div>
+          <div><p class="caption-title">Team</p><p class="caption">Product Owner, Dev, Content Writer, QA</p></div>
+          <div><p class="caption-title">Timeline</p><p class="caption">April – May 2020</p></div>
+          <div><p class="caption-title">Areas</p><p class="caption">Onboarding, Retention, Self-Service</p></div>
+        </div>
       </div>
       <figure class="visual shot"><img src="images/onboarding/onboarding_cover.png" alt="TELUS My App Retention" /></figure>
     </div>
-  </section>
+  </header>
 
   <!-- ═══ 02 Context ═══ -->
   <section class="band band--ground" id="context">
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">02</span><span class="name">Context</span></p>
-        <h2 class="title">Empowering Self-Service within The My TELUS App</h2>
+        <h2 class="heading">Empowering Self-Service within the My TELUS App</h2>
         <p class="body">The My TELUS App is the primary hub for customers to manage their accounts. Whether tracking data usage or paying bills, the goal was to empower users to handle tasks independently, shifting reliance away from support channels and toward self-service.</p>
       </div>
       <figure class="visual shot"><img src="images/onboarding/mytelusapp.png" alt="The My TELUS App home screen" loading="lazy" /></figure>
@@ -101,7 +86,7 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">03</span><span class="name">Problem</span></p>
-        <h2 class="title">High Call Volumes and Service Abandonment</h2>
+        <h2 class="heading">High Call Volumes and Service Abandonment</h2>
         <p class="body">The My TELUS services (web &amp; app) were seeing a significant drop-off in engagement, with only <strong>40% of users</strong> returning to manage their accounts after the <strong>first 90 days</strong>. This lack of retention contributed to <strong>1.5 million calls</strong> within that same window.</p>
         <p class="body">While these issues spanned all of the My TELUS services, this presented an opportunity to use the mobile app as a driver for digital adoption. By redesigning the onboarding to lead with the app's value, we could proactively increase user retention and shift behaviour toward self-service, reducing the overall need for call centre support.</p>
       </div>
@@ -113,19 +98,19 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">04</span><span class="name">Research</span></p>
-        <h2 class="title">Analyzing Call Drivers to Identify High-Impact Features</h2>
+        <h2 class="heading">Analyzing Call Drivers to Identify High-Impact Features</h2>
         <p class="body">To understand the landscape of customer frustration, I analyzed the top reasons users were calling support. This allowed us to pinpoint exactly which app features would provide the most immediate relief to both the customer and the business.</p>
       </div>
       <div class="subblock">
-        <h3 class="sub">Top Call Drivers</h3>
+        <h3 class="subheading">Top Call Drivers</h3>
       </div>
-      <ul class="grid grid--3" role="list"><li class="item"><p class="label rank">01</p><p class="label">Data Usage Inquiries</p><p class="title figure-num">147,000</p><p class="body">calls/year</p></li><li class="item"><p class="label rank">02</p><p class="label">Onboarding / Account Setup</p><p class="title figure-num">110,000</p><p class="body">calls/year</p></li><li class="item"><p class="label rank">03</p><p class="label">Billing Inquiries</p><p class="title figure-num">65,000</p><p class="body">calls/year</p></li></ul>
+      <figure class="stat-band stat-band--two stat-band--left"><ul class="dv-chans" role="list"><li class="dv-chan"><div class="dv-chan-head"><p class="label">Data Usage Inquiries</p></div><p class="stat">147,000</p><p class="body">calls/year</p></li><li class="dv-chan"><div class="dv-chan-head"><p class="label">Onboarding / Account Setup</p></div><p class="stat">110,000</p><p class="body">calls/year</p></li><li class="dv-chan"><div class="dv-chan-head"><p class="label">Billing Inquiries</p></div><p class="stat">65,000</p><p class="body">calls/year</p></li></ul></figure>
       <div class="subblock">
-        <h3 class="sub">Education Bridges the Awareness Gap</h3>
+        <h3 class="subheading">Education Bridges the Awareness Gap</h3>
         <p class="body">The data showed that customers weren't avoiding the My TELUS App. They just didn't know it could solve these specific problems. I realized that by educating users in the first few seconds, we could shift their behaviour from calling support to using the self-serve tools already in the app.</p>
       </div>
       <div class="subblock">
-        <h3 class="sub">The Existing Onboarding Experience</h3>
+        <h3 class="subheading">The Existing Onboarding Experience</h3>
         <p class="body">The original flow focused on administrative hurdles rather than value. Users had to navigate generic welcomes, dense legal text, and immediate permission prompts before reaching the dashboard. This created a barrier to entry that failed to show what the app could actually do, missing the chance to give users a reason to return.</p>
       </div>
       <figure class="visual shot"><img src="images/onboarding/currentonboarding.png" alt="Current onboarding experience" loading="lazy" /></figure>
@@ -137,14 +122,14 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">05</span><span class="name">Solution</span></p>
-        <h2 class="title">Reducing Friction and Leading with Value</h2>
+        <h2 class="heading">Reducing Friction and Leading with Value</h2>
         <p class="body">I optimized the onboarding flow by removing unnecessary friction. I eliminated the generic welcome screen and deferred permission requests like notifications until later in the journey. This created space to introduce animated benefit cards before the user landed on the homepage.</p>
       </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1776632188/Onboarding_Animation_u0pkh1.mp4" muted loop playsinline preload="metadata" aria-label="New onboarding flow"></video></figure>
+      <figure class="visual shot"><video class="lazy-video" data-src="images/onboarding/onboarding-animation.mp4" poster="images/onboarding/onboarding-animation-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="New onboarding flow"></video></figure>
       <div class="subblock">
-        <h3 class="sub">This streamlined approach focused on:</h3>
+        <h3 class="subheading">This Streamlined Approach Focused On</h3>
       </div>
-      <ul class="grid grid--3" role="list"><li class="item"><h4 class="sub">Visual Storytelling</h4><p class="body">Showing where features live in the interface rather than just describing them.</p></li><li class="item"><h4 class="sub">Purposeful Motion</h4><p class="body">Using animation to guide attention to key actions, reducing the cognitive load of learning the UI.</p></li><li class="item"><h4 class="sub">Immediate Utility</h4><p class="body">Prioritizing Data, Billing, and Support to demonstrate the app's value within the first few seconds.</p></li></ul>
+      <ul class="grid grid--num" role="list"><li class="item"><h4 class="item-title">Visual Storytelling</h4><p class="body">Showing where features live in the interface rather than just describing them.</p></li><li class="item"><h4 class="item-title">Purposeful Motion</h4><p class="body">Using animation to guide attention to key actions, reducing the cognitive load of learning the UI.</p></li><li class="item"><h4 class="item-title">Immediate Utility</h4><p class="body">Prioritizing Data, Billing, and Support to demonstrate the app's value within the first few seconds.</p></li></ul>
     </div>
   </section>
 
@@ -153,21 +138,21 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">06</span><span class="name">Impact</span></p>
-        <h2 class="title">Increased Android Retention from 40.6% to 62.6%</h2>
+        <h2 class="heading">Increased Android Retention from 40.6% to 62.6%</h2>
         <p class="body">Streamlining the flow and focusing on education led to a sustained improvement in how users stayed engaged. The data shows that users who experienced the new onboarding were significantly more likely to return and perform high-value self-service activities (HVSSA) compared to those who did not.</p>
       </div>
-      <div class="grid grid--2"><div class="item"><p class="label">Retention · 1 Month</p><div class="result-rows"><div><p class="label">Android</p><p class="sub figure-num">40.6% <span class="cs-result-arrow">→</span> 62.6%</p><p class="label lift">+22 pts</p></div><div><p class="label">iOS</p><p class="sub figure-num">53.3% <span class="cs-result-arrow">→</span> 64.4%</p><p class="label lift">+11.1 pts</p></div></div></div><div class="item"><p class="label">Self-Service Activity · 1 Month</p><div class="result-rows"><div><p class="label">Android</p><p class="sub figure-num">1.9% <span class="cs-result-arrow">→</span> 3.7%</p><p class="label lift">+1.8 pts</p></div><div><p class="label">iOS</p><p class="sub figure-num">4.6% <span class="cs-result-arrow">→</span> 6.6%</p><p class="label lift">+2 pts</p></div></div></div></div>
+      <div class="grid grid--2"><div class="item"><p class="label">Retention · 1 Month</p><div class="result-rows"><div><p class="label">Android</p><p class="item-title figure-num">40.6% <span class="cs-result-arrow">→</span> 62.6%</p><p class="label lift">+22 pts</p></div><div><p class="label">iOS</p><p class="item-title figure-num">53.3% <span class="cs-result-arrow">→</span> 64.4%</p><p class="label lift">+11.1 pts</p></div></div></div><div class="item"><p class="label">Self-Service Activity · 1 Month</p><div class="result-rows"><div><p class="label">Android</p><p class="item-title figure-num">1.9% <span class="cs-result-arrow">→</span> 3.7%</p><p class="label lift">+1.8 pts</p></div><div><p class="label">iOS</p><p class="item-title figure-num">4.6% <span class="cs-result-arrow">→</span> 6.6%</p><p class="label lift">+2 pts</p></div></div></div></div>
       <div class="subblock">
         <p class="body">The results remained consistent over a <strong>3-month period</strong>, proving that when we proactively show users how to solve their problems in-app, they are significantly more likely to choose self-service over calling support.</p>
       </div>
       <div class="subblock">
-        <h3 class="sub">Retention Over 3 Months In-App</h3>
+        <h3 class="subheading">Retention over 3 Months In-App</h3>
         <p class="body">Percentage of users in each cohort coming back within 1-3 months of launching the app for the first time.</p>
       </div>
       <div class="visual charts">
               <div class="cs-retention-chart">
                 <div class="cs-retention-meta">
-                  <h4 class="sub cs-retention-platform">Android</h4>
+                  <h4 class="item-title cs-retention-platform">Android</h4>
                   <p class="label cs-retention-visitors">32K Visitors</p>
                 </div>
                 <div class="cs-retention-legend">
@@ -179,19 +164,19 @@
                   <line class="cs-retention-grid-line" x1="0" y1="130" x2="400" y2="130"/>
                   <line class="cs-retention-grid-line" x1="0" y1="220" x2="400" y2="220"/>
 
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="30"  y="115.6" width="40" height="104.4"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="70"  y="59"    width="40" height="161.0"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="160" y="133.9" width="40" height="86.1"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="200" y="82.7"  width="40" height="137.3"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="290" y="144.4" width="40" height="75.6"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="330" y="94"    width="40" height="126"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="27"  y="115.6" width="40" height="104.4"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="73"  y="59"    width="40" height="161.0"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="157" y="133.9" width="40" height="86.1"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="203" y="82.7"  width="40" height="137.3"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="287" y="144.4" width="40" height="75.6"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="333" y="94"    width="40" height="126"/>
 
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="50"  y="106" text-anchor="middle">40.6%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="90"  y="49"  text-anchor="middle">62.6%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="180" y="124" text-anchor="middle">33.5%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="220" y="73"  text-anchor="middle">53.4%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="310" y="135" text-anchor="middle">29.4%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="350" y="84"  text-anchor="middle">49.0%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="47"  y="106" text-anchor="middle">40.6%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="93"  y="49"  text-anchor="middle">62.6%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="177" y="124" text-anchor="middle">33.5%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="223" y="73"  text-anchor="middle">53.4%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="307" y="135" text-anchor="middle">29.4%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="353" y="84"  text-anchor="middle">49.0%</text>
 
                   <text class="cs-retention-axis-label" x="70"  y="252" text-anchor="middle">1 Month</text>
                   <text class="cs-retention-axis-label" x="200" y="252" text-anchor="middle">2 Months</text>
@@ -200,7 +185,7 @@
               </div>
               <div class="cs-retention-chart">
                 <div class="cs-retention-meta">
-                  <h4 class="sub cs-retention-platform">iOS</h4>
+                  <h4 class="item-title cs-retention-platform">iOS</h4>
                   <p class="label cs-retention-visitors">107K Visitors</p>
                 </div>
                 <div class="cs-retention-legend">
@@ -212,19 +197,19 @@
                   <line class="cs-retention-grid-line" x1="0" y1="130" x2="400" y2="130"/>
                   <line class="cs-retention-grid-line" x1="0" y1="220" x2="400" y2="220"/>
 
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="30"  y="83"    width="40" height="137.0"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="70"  y="54.4"  width="40" height="165.6"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="160" y="97.6"  width="40" height="122.4"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="200" y="69.1"  width="40" height="150.9"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="290" y="104.8" width="40" height="115.2"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="330" y="76.5"  width="40" height="143.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="27"  y="83"    width="40" height="137.0"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="73"  y="54.4"  width="40" height="165.6"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="157" y="97.6"  width="40" height="122.4"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="203" y="69.1"  width="40" height="150.9"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="287" y="104.8" width="40" height="115.2"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="333" y="76.5"  width="40" height="143.5"/>
 
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="50"  y="73"   text-anchor="middle">53.3%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="90"  y="44"   text-anchor="middle">64.4%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="180" y="87.6" text-anchor="middle">47.6%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="220" y="59.1" text-anchor="middle">58.7%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="310" y="94.8" text-anchor="middle">44.8%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="350" y="66.5" text-anchor="middle">55.8%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="47"  y="73"   text-anchor="middle">53.3%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="93"  y="44"   text-anchor="middle">64.4%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="177" y="87.6" text-anchor="middle">47.6%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="223" y="59.1" text-anchor="middle">58.7%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="307" y="94.8" text-anchor="middle">44.8%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="353" y="66.5" text-anchor="middle">55.8%</text>
 
                   <text class="cs-retention-axis-label" x="70"  y="252" text-anchor="middle">1 Month</text>
                   <text class="cs-retention-axis-label" x="200" y="252" text-anchor="middle">2 Months</text>
@@ -232,13 +217,13 @@
                 </svg>
               </div></div>
       <div class="subblock">
-        <h3 class="sub">HVSSA Over 3 Months In-App</h3>
+        <h3 class="subheading">HVSSA over 3 Months In-App</h3>
         <p class="body">Percentage of users in each cohort coming back to perform High-Valued Self-Service Activities (Example: paying their bill) within 1-3 months of launching the app for the first time.</p>
       </div>
       <div class="visual charts">
               <div class="cs-retention-chart">
                 <div class="cs-retention-meta">
-                  <h4 class="sub cs-retention-platform">Android</h4>
+                  <h4 class="item-title cs-retention-platform">Android</h4>
                   <p class="label cs-retention-visitors">12K Visitors</p>
                 </div>
                 <div class="cs-retention-legend">
@@ -250,19 +235,19 @@
                   <line class="cs-retention-grid-line" x1="0" y1="130" x2="400" y2="130"/>
                   <line class="cs-retention-grid-line" x1="0" y1="220" x2="400" y2="220"/>
 
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="30"  y="172.5" width="40" height="47.5"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="70"  y="127.5" width="40" height="92.5"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="160" y="185"   width="40" height="35"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="200" y="150"   width="40" height="70"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="290" y="187.5" width="40" height="32.5"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="330" y="152.5" width="40" height="67.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="27"  y="172.5" width="40" height="47.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="73"  y="127.5" width="40" height="92.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="157" y="185"   width="40" height="35"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="203" y="150"   width="40" height="70"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="287" y="187.5" width="40" height="32.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="333" y="152.5" width="40" height="67.5"/>
 
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="50"  y="162.5" text-anchor="middle">1.9%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="90"  y="117.5" text-anchor="middle">3.7%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="180" y="175"   text-anchor="middle">1.4%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="220" y="140"   text-anchor="middle">2.8%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="310" y="177.5" text-anchor="middle">1.3%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="350" y="142.5" text-anchor="middle">2.7%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="47"  y="162.5" text-anchor="middle">1.9%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="93"  y="117.5" text-anchor="middle">3.7%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="177" y="175"   text-anchor="middle">1.4%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="223" y="140"   text-anchor="middle">2.8%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="307" y="177.5" text-anchor="middle">1.3%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="353" y="142.5" text-anchor="middle">2.7%</text>
 
                   <text class="cs-retention-axis-label" x="70"  y="252" text-anchor="middle">1 Month</text>
                   <text class="cs-retention-axis-label" x="200" y="252" text-anchor="middle">2 Months</text>
@@ -271,7 +256,7 @@
               </div>
               <div class="cs-retention-chart">
                 <div class="cs-retention-meta">
-                  <h4 class="sub cs-retention-platform">iOS</h4>
+                  <h4 class="item-title cs-retention-platform">iOS</h4>
                   <p class="label cs-retention-visitors">30K Visitors</p>
                 </div>
                 <div class="cs-retention-legend">
@@ -283,19 +268,19 @@
                   <line class="cs-retention-grid-line" x1="0" y1="130" x2="400" y2="130"/>
                   <line class="cs-retention-grid-line" x1="0" y1="220" x2="400" y2="220"/>
 
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="30"  y="105"   width="40" height="115"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="70"  y="55"    width="40" height="165"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="160" y="127.5" width="40" height="92.5"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="200" y="85"    width="40" height="135"/>
-                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="290" y="137.5" width="40" height="82.5"/>
-                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="330" y="102.5" width="40" height="117.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g1-without" x="27"  y="105"   width="40" height="115"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g1-with"    x="73"  y="55"    width="40" height="165"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g2-without" x="157" y="127.5" width="40" height="92.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g2-with"    x="203" y="85"    width="40" height="135"/>
+                  <rect class="cs-retention-bar cs-retention-bar--without cs-retention-bar--g3-without" x="287" y="137.5" width="40" height="82.5"/>
+                  <rect class="cs-retention-bar cs-retention-bar--with    cs-retention-bar--g3-with"    x="333" y="102.5" width="40" height="117.5"/>
 
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="50"  y="95"    text-anchor="middle">4.6%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="90"  y="45"    text-anchor="middle">6.6%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="180" y="117.5" text-anchor="middle">3.7%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="220" y="75"    text-anchor="middle">5.4%</text>
-                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="310" y="127.5" text-anchor="middle">3.3%</text>
-                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="350" y="92.5"  text-anchor="middle">4.7%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g1-without" x="47"  y="95"    text-anchor="middle">4.6%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g1-with"    x="93"  y="45"    text-anchor="middle">6.6%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g2-without" x="177" y="117.5" text-anchor="middle">3.7%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g2-with"    x="223" y="75"    text-anchor="middle">5.4%</text>
+                  <text class="cs-retention-label cs-retention-label--without cs-retention-label--g3-without" x="307" y="127.5" text-anchor="middle">3.3%</text>
+                  <text class="cs-retention-label cs-retention-label--with    cs-retention-label--g3-with"    x="353" y="92.5"  text-anchor="middle">4.7%</text>
 
                   <text class="cs-retention-axis-label" x="70"  y="252" text-anchor="middle">1 Month</text>
                   <text class="cs-retention-axis-label" x="200" y="252" text-anchor="middle">2 Months</text>
@@ -310,7 +295,7 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">07</span><span class="name">Reflection</span></p>
-        <h2 class="title">Education Drives Adoption</h2>
+        <h2 class="heading">Education Drives Adoption</h2>
         <p class="body">This project reinforced that onboarding isn't just about showing features. It's about demonstrating value quickly. Customers needed to understand what the app could do for them before they'd invest time exploring it.</p>
         <p class="body">The success of this project influenced how I approach onboarding in future products: focus on benefits over features, use motion purposefully to guide attention, and keep content concise to maintain engagement during those critical first interactions.</p>
       </div>
@@ -326,23 +311,24 @@
       <a class="more-card" href="discounts.html">
         <div class="more-img"><img src="images/homepage/discounts.png" alt="TouchBistro Advanced Discounts" loading="lazy" /></div>
         <p class="label">TouchBistro</p>
-        <p class="body">Securing a Restaurant with 10+ Locations through Advanced Discounts</p>
+        <p class="item-title">Securing a Restaurant with 12 Locations through Advanced Discounts</p>
       </a>
       <a class="more-card" href="support.html">
         <div class="more-img"><img src="images/homepage/support.png" alt="TouchBistro Support" loading="lazy" /></div>
         <p class="label">TouchBistro</p>
-        <p class="body">Reducing Customer Call Times by 33% from 18 to 12 Minutes</p>
+        <p class="item-title">Reducing Customer Call Times by 33% from 18 to 12 Minutes</p>
       </a>
       <a class="more-card" href="optik.html">
         <div class="more-img"><img src="images/homepage/optik.png" alt="TELUS Optik TV" loading="lazy" /></div>
         <p class="label">TELUS</p>
-        <p class="body">Growing Optik TV Daily Orders from 200 to 2,500+</p>
+        <p class="item-title">Growing Optik TV Daily Orders from 200 to 2,500+</p>
       </a>
     </div>
   </div>
 </section>
 
-<script src="js/nav-glass.js"></script>
+<script src="js/site-nav.js" defer></script>
 <script src="js/case-study-v2.js"></script>
+<script src="js/lazy-video.js" defer></script>
 </body>
 </html>

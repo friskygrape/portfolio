@@ -23,9 +23,9 @@
 .toc-indicator-layer--5 { opacity: 0;    z-index: 1; --float-travel: 10px; animation-delay: 0.56s; }
 @media (prefers-reduced-motion: reduce) { .toc-indicator-layer { animation: none; will-change: auto; transform: rotate(45deg); } }
 
-.toc-back { display: flex; align-items: center; gap: 6px; margin-bottom: 29px; color: var(--body); font-family: var(--font-display); font-size: var(--t-label); font-weight: 400; text-decoration: none; transition: color 0.3s ease; }
+.toc-back { display: flex; align-items: center; gap: 6px; margin-bottom: 29px; color: var(--body); font-family: var(--font-display); font-size: var(--t-ui); font-weight: 400; text-decoration: none; transition: color 0.3s ease; }
 .toc-back:hover { color: var(--accent); }
 .toc-back svg { flex-shrink: 0; }
-.toc-link { display: block; padding: 7px 0 7px 24px; color: var(--body); font-family: var(--font-display); font-size: var(--t-label); font-weight: 400; line-height: 1.4; text-decoration: none; transition: color 0.4s ease, font-size 0.3s ease, font-weight 0.3s ease; }
+.toc-link { display: block; padding: 7px 0 7px 24px; color: var(--body); font-family: var(--font-display); font-size: var(--t-ui); font-weight: 400; line-height: 1.4; text-decoration: none; transition: color 0.4s ease, font-size 0.3s ease, font-weight 0.3s ease; }
 .toc-link:hover { color: var(--accent); }
-.toc-link.active { color: var(--accent); font-size: 20px; font-weight: 700; }
+.toc-link.active { color: var(--accent); font-size: var(--t-ui-toc-on); font-weight: 700; }

@@ -1,0 +1,106 @@
+/* ════════════════════════════════════════════════════════
+   TYPE: the site's one type file (case-study-redesign branch, 2026-11-25).
+   Loaded by every page. Spec and naming rule: Portfolio/CLAUDE.md "Design system"; shown in styleguide.html.
+
+   Twelve roles, named by what the text does. Nothing outside them.
+     role           class           desktop / phone (768px and below)   face, weight, leading, tracking
+     Display        .display        clamp(44px, 8.4vw, 120px)           Radio Canada Big 600, 1.04, -0.04em
+     Page title     .page-title     76 / 36                             Radio Canada Big 600, 1.04, -0.035em
+     Heading        .heading        48 / 32                             Radio Canada Big 600, 1.15, -0.025em
+     Subheading     .subheading     32 / 24                             Radio Canada Big 600, 1.15, -0.02em
+     Item title     .item-title     20 / 18                             Radio Canada Big 600, 1.35, 0
+     Caption title  .caption-title  16 / 16                             Radio Canada Big 600, 1.35, 0
+     Lead           .lead           24 / 20                             Radio Canada 400, 1.45, body grey
+     Body           .body           18 / 16                             Radio Canada 400, 1.6
+     Caption        .caption        14 / 14                             Radio Canada 400, 1.45, quiet
+     Label          .label          16 / 14                             Radio Canada Big 400, 1.5, +0.12em, caps
+     Stat           .stat           100 / 64                            Radio Canada Big 400, 0.95, -0.025em
+     Quote          .quote          22 / 18                             Radio Canada Big 500, 1.4, body grey
+   Smallest text anywhere: 14px.
+
+   A title names a thing (page, card, item); a heading introduces the content after it.
+   The class sets the look; the HTML tag follows the page outline.
+   Colour: each role has a default; a surface (a dark band, a coloured card) may recolour it, never resize it.
+
+   Component text (nav, buttons, text links, TOC, carousel controls) is not a role. It uses the --t-ui-* tokens below.
+   ════════════════════════════════════════════════════════ */
+@font-face { font-family: 'Radio Canada Big'; font-weight: 400 700; font-display: swap; src: url(../fonts/radio-canada-big-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Radio Canada'; font-weight: 400 700; font-display: swap; src: url(../fonts/radio-canada-latin.woff2) format('woff2'); }
+@font-face { font-family: 'Geist Mono'; font-weight: 100 900; font-display: swap; src: url(../fonts/geist-mono-latin.woff2) format('woff2'); }
+
+:root {
+  --font-display: 'Radio Canada Big', 'Helvetica Neue', Arial, sans-serif;   /* display, titles, headings, stat, quote */
+  --font-text:    'Radio Canada', 'Helvetica Neue', Arial, sans-serif;       /* lead, body, caption, components */
+  --font-mono:    'Geist Mono', ui-monospace, Menlo, monospace;              /* TOC numbers only (labels moved to Radio Canada Big, 2026-11-25) */
+
+  /* role sizes */
+  --t-display:    clamp(44px, 8.4vw, 120px);
+  --t-page-title: 76px;
+  --t-heading:    48px;
+  --t-subheading: 32px;
+  --t-item-title: 20px;
+  --t-lead:       24px;
+  --t-body:       18px;
+  --t-caption-title: 16px;
+  --t-caption:    16px;   /* Deron, 2026-11-27: up from 14, to match Caption title. The site minimum stays 14px */
+  --t-label:      16px;
+  --t-stat:       120px;
+  --t-quote:      22px;
+
+  /* role leading */
+  --lh-display: 1.04;  --lh-page-title: 1.04;  --lh-heading: 1.15;  --lh-subheading: 1.15;  --lh-item-title: 1.35;
+  --lh-lead: 1.45;  --lh-body: 1.6;  --lh-caption-title: 1.35;  --lh-caption: 1.45;  --lh-label: 1.5;  --lh-stat: 0.95;  --lh-quote: 1.4;
+
+  /* role tracking */
+  --tr-display: -0.04em;  --tr-page-title: -0.035em;  --tr-heading: -0.025em;  --tr-subheading: -0.02em;
+  --tr-item-title: 0;  --tr-label: 0.12em;  --tr-stat: -0.025em;  --tr-quote: 0;
+  --tr-lead: 0;  --tr-body: 0;  --tr-caption: 0;
+
+  /* component sizes (not roles): fixed at every width */
+  --t-ui:        16px;   /* nav links, buttons, TOC items, back links */
+  --t-ui-link:   18px;   /* standalone text links: "View case study", "Built with Claude Code" */
+  --t-ui-toc-on: 20px;   /* Motion Design's side TOC: the active item grows */
+  --t-ui-menu:   24px;   /* the phone menu sheet's links */
+  --t-ui-chart:  14px;   /* numbers and axis labels inside SVG charts (Onboarding's retention bars), in chart units */
+}
+@media (min-width: 769px) and (max-width: 1319px) {
+  :root { --t-stat: 88px; }   /* tablet: stats still sit in columns (Deron, 2026-11-27) */
+}
+@media (max-width: 768px) {
+  :root {
+    --t-page-title: 36px; --t-heading: 32px; --t-subheading: 24px; --t-item-title: 18px;
+    --t-lead: 20px; --t-body: 16px; --t-caption: 16px; --t-label: 14px; --t-stat: 64px; --t-quote: 18px;
+  }
+}
+
+/* ── The twelve roles ─────────────────────────────────── */
+.display, .page-title, .heading, .subheading, .item-title, .caption-title, .stat, .quote {
+  font-family: var(--font-display); color: var(--ink, #212121); font-style: normal;
+}
+.display, .page-title, .heading, .subheading, .item-title, .caption-title { font-weight: 600; text-wrap: pretty;   /* fill the line (Deron: titles run full width); pretty only avoids a lone last word */ }
+
+.display     { font-size: var(--t-display);    line-height: var(--lh-display);    letter-spacing: var(--tr-display); }
+.page-title  { font-size: var(--t-page-title); line-height: var(--lh-page-title); letter-spacing: var(--tr-page-title); }
+.heading     { font-size: var(--t-heading);    line-height: var(--lh-heading);    letter-spacing: var(--tr-heading); }
+.subheading  { font-size: var(--t-subheading); line-height: var(--lh-subheading); letter-spacing: var(--tr-subheading); font-weight: 500; }   /* medium, as the live homepage card titles (Deron, 2026-11-27) */
+.item-title  { font-size: var(--t-item-title); line-height: var(--lh-item-title); letter-spacing: var(--tr-item-title); }
+.caption-title { font-size: var(--t-caption-title); line-height: var(--lh-caption-title); letter-spacing: 0; }   /* names an image or video, above its Caption (added 2026-11-26) */
+
+.lead, .body, .caption { font-family: var(--font-text); font-weight: 400; text-transform: none; text-wrap: pretty; }
+.lead    { font-size: var(--t-lead);    line-height: var(--lh-lead);    letter-spacing: var(--tr-lead);    color: var(--body, #55554F); }
+.body    { font-size: var(--t-body);    line-height: var(--lh-body);    letter-spacing: var(--tr-body);    color: var(--body, #55554F); }
+.caption { font-size: var(--t-caption); line-height: var(--lh-caption); letter-spacing: var(--tr-caption); color: var(--quiet, #6B6B65); }
+/* bold words inside running text: semibold, in ink */
+.lead strong, .lead b, .body strong, .body b, .caption strong, .caption b { font-weight: 600; color: var(--ink, #212121); }
+
+.label {
+  font-family: var(--font-display); font-size: var(--t-label); font-weight: 400; line-height: var(--lh-label);
+  letter-spacing: var(--tr-label); text-transform: uppercase; color: var(--body, #55554F);
+}
+
+.stat  { font-size: var(--t-stat);  font-weight: 500; line-height: var(--lh-stat);  letter-spacing: var(--tr-stat); font-variant-numeric: lining-nums; }
+.quote { font-size: var(--t-quote); font-weight: 500; line-height: var(--lh-quote); letter-spacing: var(--tr-quote); color: var(--body, #55554F); text-wrap: pretty; }
+
+/* the accent highlight inside a title or heading (case studies) */
+.hl { color: var(--accent, #4D00C0); }
+.page-title .hl { white-space: nowrap; }

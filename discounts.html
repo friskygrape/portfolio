@@ -7,8 +7,8 @@
   <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/nav-glass.css">
-  <link rel="stylesheet" href="css/type-v2.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/case-study-v2.css">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -21,27 +21,19 @@
     gtag('js', new Date());
     gtag('config', 'G-8R2R3N4KR2');
   </script>
+  <script>document.documentElement.classList.add('is-b');   /* carousels extend (set before paint) */
+    /* text and charts start hidden when they will animate in, so a refresh never flashes them; a safety net shows everything if the script fails */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('dv-pre', 'rv-pre'); setTimeout(() => document.documentElement.classList.remove('rv-pre'), 3000); }</script>
 </head>
 <body>
 
-<nav class="pill pill-nav" aria-label="Main">
-  <a class="pill-logo" href="index.html">Deron Li</a>
-  <div class="pill-links"><a href="index.html">Home</a><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="index.html">Deron Li</a>
+    <div class="nav-links label"><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+  </div>
 </nav>
 
-<nav class="pill toc" aria-label="Sections">
-  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span data-toc-current><span><span class="toc-num">01</span>Summary</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-  <ol class="toc-list" id="toc-list">
-    <li><a href="#summary"><span><span class="toc-num">01</span>Summary</span></a></li>
-    <li><a href="#context"><span><span class="toc-num">02</span>Context</span></a></li>
-    <li><a href="#problem"><span><span class="toc-num">03</span>Problem</span></a></li>
-    <li><a href="#research"><span><span class="toc-num">04</span>Research</span></a></li>
-    <li><a href="#solution"><span><span class="toc-num">05</span>Solution</span></a></li>
-    <li><a href="#validation"><span><span class="toc-num">06</span>Validation</span></a></li>
-    <li><a href="#impact"><span><span class="toc-num">07</span>Impact</span></a></li>
-    <li><a href="#reflection"><span><span class="toc-num">08</span>Reflection</span></a></li>
-  </ol>
-</nav>
 
 <main>
 
@@ -61,37 +53,29 @@
     </div>
   </aside>
 
-  <header class="band band--ground band--hero" id="top">
+  <!-- ═══ 01 Summary: title, summary, meta and the cover image, one section (Deron, 2026-11-25) ═══ -->
+  <header class="band band--sheet band--hero" id="summary">
     <div class="wrap">
       <div class="text">
-        <h1 class="display">Securing a Restaurant with 12 Locations through Advanced Discounts</h1>
-        <div class="meta">
-          <div><p class="label">My Role</p><p class="body">Lead Product Designer</p></div>
-          <div><p class="label">Team</p><p class="body">VP of Product<br>Product Manager<br>Development<br>QA</p></div>
-          <div><p class="label">Timeline</p><p class="body">March 2025 – April 2025</p></div>
-          <div><p class="label">Areas</p><p class="body">Restaurant<br>POS<br>Discounts</p></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ═══ 01 Summary ═══ -->
-  <section class="band band--sheet" id="summary">
-    <div class="wrap">
-      <div class="text">
-        <p class="eyebrow label"><span class="num">01</span><span class="name">Summary</span></p>
+        <h1 class="page-title">Securing a Restaurant with 12 Locations through Advanced Discounts</h1>
         <p class="body">I designed advanced discount capabilities to compete for mid-market customers based on user research and sales feedback I collected. This secured a mid-market customer with <strong>12 locations</strong>. The new experience launched to <strong>40+</strong> beta customers and processed <strong>$6.7M</strong> in sales transactions with <strong>5,100+</strong> discounts applied, totalling <strong>$23,000</strong> in customer savings over 3 months.</p>
+        <div class="meta">
+          <div><p class="caption-title">My Role</p><p class="caption">Lead Product Designer</p></div>
+          <div><p class="caption-title">Team</p><p class="caption">VP of Product, PM, Dev, QA</p></div>
+          <div><p class="caption-title">Timeline</p><p class="caption">March 2025 – April 2025</p></div>
+          <div><p class="caption-title">Areas</p><p class="caption">Restaurant, POS, Discounts</p></div>
+        </div>
       </div>
       <figure class="visual shot"><img src="images/homepage/discounts.png" alt="TouchBistro Advanced Discounts" /></figure>
     </div>
-  </section>
+  </header>
 
   <!-- ═══ 02 Context ═══ -->
   <section class="band band--ground" id="context">
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">02</span><span class="name">Context</span></p>
-        <h2 class="title">TouchBistro is a Restaurant Management and POS Company</h2>
+        <h2 class="heading">TouchBistro Is a Restaurant Management and POS Company</h2>
         <p class="body">Restaurants use TouchBistro's Cloud platform (a web-based management system) to configure their menus, staff, and settings, which sync across multiple venues and to their POS (point-of-sale) systems.</p>
       </div>
     </div>
@@ -102,7 +86,7 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">03</span><span class="name">Problem</span></p>
-        <h2 class="title">Missing Mid-Market Opportunities Due to Limited Discount Features</h2>
+        <h2 class="heading">Missing Mid-Market Opportunities Due to Limited Discount Features</h2>
         <p class="body">The sales team reported consistent interest from mid-market customers (restaurants with 10+ locations) wanting to partner with TouchBistro, but our discount capabilities fell short. Prospects needed more advanced discount features to maintain their existing workflows and new capabilities to support their growth.</p>
         <p class="body">This gap presented a strategic opportunity to evolve our discount solutions and capture a new market segment.</p>
       </div>
@@ -114,27 +98,38 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">04</span><span class="name">Research</span></p>
-        <h2 class="title">Understanding Customer Needs</h2>
+        <h2 class="heading">Surveying Our Existing Customers</h2>
         <p class="body">Before designing a solution to capture the mid-market's needs, I wanted to ensure we weren't overlooking our existing customers and the challenges they faced. I conducted a survey with current TouchBistro customers to understand how they use discounts, what pain points they experience, and what capabilities they were missing.</p>
-      </div>
-      <div class="subblock">
-        <h3 class="sub">Surveying Our Existing Customers</h3>
         <p class="body">I identified customers who made changes to their discounts in the last 3 months and worked with product marketing to craft a recruitment email for a survey. We received <strong>55 responses</strong> from managers and owners across both full-service and quick service restaurants within one week.</p>
       </div>
-      <div class="subblock"><h3 class="sub">Where Discounts Are Applied</h3></div>
-      <ul class="grid grid--3" role="list"><li class="item"><p class="title figure-num">96%</p><p class="label">Dine-In</p><div class="bar" aria-hidden="true"><span style="--pct: 96%"></span></div></li><li class="item"><p class="title figure-num">25%</p><p class="label">Takeout</p><div class="bar" aria-hidden="true"><span style="--pct: 25%"></span></div></li><li class="item"><p class="title figure-num">6%</p><p class="label">Delivery</p><div class="bar" aria-hidden="true"><span style="--pct: 6%"></span></div></li></ul>
-      <div class="grid grid--2" style="margin-top: var(--gap-visual)"><div class="item"><h3 class="sub">Top Discount Motivations</h3><ol class="list list--ranked" role="list"><li><span class="label rank">1</span><div><p class="sub">Customer Retention</p><p class="body">Building loyalty and bringing back customers</p></div></li><li><span class="label rank">2</span><div><p class="sub">Seasonal or Special Events</p><p class="body">Holiday promotions and event-based discounts</p></div></li><li><span class="label rank">3</span><div><p class="sub">Attracting New Customers</p><p class="body">First-time visitor incentives and acquisition</p></div></li><li><span class="label rank">4</span><div><p class="sub">Filling Seats During Slow Times</p><p class="body">Encouraging traffic during off-peak hours</p></div></li><li><span class="label rank">5</span><div><p class="sub">Encouraging Larger Orders</p><p class="body">Incentivizing higher spend per transaction</p></div></li></ol></div><div class="item"><h3 class="sub">What Customers Asked For</h3><ul class="list" role="list"><li><p class="sub">Custom POS Discounts</p><p class="body">On-the-fly discounts on the POS during an order</p></li><li><p class="sub">Bill-Level Discounts</p><p class="body">A discount that applies to the entire order</p></li><li><p class="sub">Automated Discounts</p><p class="body">Triggered based on conditions set during creation</p></li><li><p class="sub">BOGO Discounts</p><p class="body">Buy X, get Y to expand their discount offerings</p></li><li><p class="sub">Promo Codes Via Text</p><p class="body">Send promotions to customers to bring them back</p></li></ul></div></div>
+      <div class="subblock"><h3 class="subheading">Where Discounts Are Applied</h3>
+        <p class="body">Most discounts go to dine-in customers because takeout and delivery carry more overhead. Delivery apps like Uber Eats, SkipTheDishes and DoorDash take a cut of every order, and restaurants with their own drivers pay for gas and vehicle maintenance.</p></div>
+      <figure class="dv-where stat-band stat-band--three stat-band--left">
+        
+        <ul class="dv-chans" role="list"><li class="dv-chan" style="--p: 96"><div class="dv-chan-head"><p class="label">Dine-In</p></div><p class="stat dv-num"><span data-count="96">96</span>%</p><div class="dv-waffle dv-w96" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li><li class="dv-chan" style="--p: 25"><div class="dv-chan-head"><p class="label">Takeout</p></div><p class="stat dv-num"><span data-count="25">25</span>%</p><div class="dv-waffle dv-w25" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li><li class="dv-chan" style="--p: 6"><div class="dv-chan-head"><p class="label">Delivery</p></div><p class="stat dv-num"><span data-count="6">6</span>%</p><div class="dv-waffle dv-w6" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></li></ul>
+        
+      </figure>
+      <div class="dv-pair">
+        <div><h3 class="subheading">Top Discount Motivations</h3>
+          <ol class="dv-rank" role="list" data-dv><li style="--r: 0"><p class="item-title">Customer Retention</p><p class="body">Building loyalty and bringing back customers</p></li><li style="--r: 1"><p class="item-title">Seasonal or Special Events</p><p class="body">Holiday promotions and event-based discounts</p></li><li style="--r: 2"><p class="item-title">Attracting New Customers</p><p class="body">First-time visitor incentives and acquisition</p></li><li style="--r: 3"><p class="item-title">Filling Seats during Slow Times</p><p class="body">Encouraging traffic during off-peak hours</p></li><li style="--r: 4"><p class="item-title">Encouraging Larger Orders</p><p class="body">Incentivizing higher spend per transaction</p></li></ol></div>
+        <div><h3 class="subheading">What Customers Asked For</h3>
+          <ul class="dv-rank dv-rank--icons" role="list" data-dv><li style="--r: 0"><svg class="dv-glyph dv-list-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3.85 8.62a4 4 0 0 1 4.78-4.77 4 4 0 0 1 6.74 0 4 4 0 0 1 4.78 4.78 4 4 0 0 1 0 6.74 4 4 0 0 1-4.77 4.78 4 4 0 0 1-6.75 0 4 4 0 0 1-4.78-4.77 4 4 0 0 1 0-6.76Z"/><path d="m15 9-6 6"/><path d="M9 9h.01"/><path d="M15 15h.01"/></svg><p class="item-title">Custom POS Discounts</p><p class="body">On-the-fly discounts on the POS during an order</p></li><li style="--r: 1"><svg class="dv-glyph dv-list-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 16H8"/><path d="M14 8H8"/><path d="M16 12H8"/><path d="M4 3a1 1 0 0 1 1-1 1.3 1.3 0 0 1 .7.2l.933.6a1.3 1.3 0 0 0 1.4 0l.934-.6a1.3 1.3 0 0 1 1.4 0l.933.6a1.3 1.3 0 0 0 1.4 0l.933-.6a1.3 1.3 0 0 1 1.4 0l.934.6a1.3 1.3 0 0 0 1.4 0l.933-.6A1.3 1.3 0 0 1 19 2a1 1 0 0 1 1 1v18a1 1 0 0 1-1 1 1.3 1.3 0 0 1-.7-.2l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.934.6a1.3 1.3 0 0 1-1.4 0l-.933-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-1.4 0l-.934-.6a1.3 1.3 0 0 0-1.4 0l-.933.6a1.3 1.3 0 0 1-.7.2 1 1 0 0 1-1-1z"/></svg><p class="item-title">Bill-Level Discounts</p><p class="body">A discount that applies to the entire order</p></li><li style="--r: 2"><svg class="dv-glyph dv-list-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z"/></svg><p class="item-title">Automated Discounts</p><p class="body">Triggered based on conditions set during creation</p></li><li style="--r: 3"><svg class="dv-glyph dv-list-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 7v14"/><path d="M20 11v8a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-8"/><path d="M7.5 7a1 1 0 0 1 0-5A4.8 8 0 0 1 12 7a4.8 8 0 0 1 4.5-5 1 1 0 0 1 0 5"/><rect x="3" y="7" width="18" height="4" rx="1"/></svg><p class="item-title">BOGO Discounts</p><p class="body">Buy X, get Y to expand their discount offerings</p></li><li style="--r: 4"><svg class="dv-glyph dv-list-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2z"/><path d="M7 11h10"/><path d="M7 15h6"/><path d="M7 7h8"/></svg><p class="item-title">Promo Codes via Text</p><p class="body">Send promotions to customers to bring them back</p></li></ul></div>
+      </div>
       <div class="subblock">
-        <h3 class="sub">Problems with the Current Experience</h3>
+        <h3 class="subheading">Problems with the Current Experience</h3>
         <p class="body">While doing an audit of the current experience, I identified other areas we'd need to improve as well.</p>
       </div>
+      <ul class="grid grid--num" role="list"><li class="item"><h4 class="item-title">Discount Types Are Unclear</h4><p class="body">During discount creation, there's no distinction between item and bill discounts. Customers assume only item discounts exist.</p></li><li class="item"><h4 class="item-title">Bill Discounts Display Incorrectly</h4><p class="body">Discounts appear under each item instead of as a single line after the subtotal, cluttering receipts and wasting paper.</p></li><li class="item"><h4 class="item-title">Inconsistent UI</h4><p class="body">The discount experience varies between the order and checkout screens, creating an inconsistent experience for staff.</p></li></ul>
       <figure class="visual shot"><img src="images/discounts/problems.png" alt="Problems with the current discount experience" loading="lazy" /></figure>
-      <ul class="grid grid--3" role="list" style="margin-top: var(--gap-visual)"><li class="item"><h4 class="sub">Discount Types Are Unclear</h4><p class="body">During discount creation, there's no distinction between item and bill discounts. Customers assume only item discounts exist.</p></li><li class="item"><h4 class="sub">Bill Discounts Display Incorrectly</h4><p class="body">Discounts appear under each item instead of as a single line after the subtotal, cluttering receipts and wasting paper.</p></li><li class="item"><h4 class="sub">Inconsistent UI</h4><p class="body">The discount experience varies between the order and checkout screens, creating an inconsistent experience for staff.</p></li></ul>
       <div class="subblock">
-        <h3 class="sub">Prioritizing Needs</h3>
+        <h3 class="subheading">Prioritizing Needs</h3>
         <p class="body">Working with the VP of Product, I mapped mid-market requirements against what our existing customers needed, finding where they overlapped and where they diverged.</p>
       </div>
-      <div class="grid grid--2"><div class="item"><p class="label">Existing Customers</p><p class="body">1–5+ Locations</p><ul class="list" role="list"><li class="body">Custom discounts</li><li class="body">Organized bill discounts</li><li class="body">Automatic discounts</li><li class="body">BOGO discounts</li></ul></div><div class="item"><p class="label">Mid-Market</p><p class="body">10+ Locations</p><ul class="list" role="list"><li class="body">Promo codes</li><li class="body">Minimum spend</li><li class="body">Automatic discounts</li><li class="body">BOGOs and Combo discounts</li><li class="body">Scheduled discounts</li></ul></div></div>
+      <div class="dv-match" data-dv>
+        <div class="dv-match-heads"><div><p class="item-title">Existing Customers</p><p class="caption">1–5+ Locations</p></div><div><p class="item-title">Mid-Market</p><p class="caption">10+ Locations</p></div></div>
+        <ul class="dv-match-both" role="list" aria-label="Needed by both groups"><li class="dv-match-row" style="--r: 0"><span class="dv-need dv-need--both body">Automatic discounts<span class="dv-vh"> (both groups)</span></span><span class="dv-link" aria-hidden="true"></span><span class="dv-need dv-need--both body" aria-hidden="true">Automatic discounts</span></li><li class="dv-match-row" style="--r: 1"><span class="dv-need dv-need--both body">BOGO discounts<span class="dv-vh"> (both groups)</span></span><span class="dv-link" aria-hidden="true"></span><span class="dv-need dv-need--both body" aria-hidden="true">BOGO discounts</span></li></ul>
+        <div class="dv-match-only"><ul role="list" aria-label="Existing customers only"><li class="dv-need body" style="--r: 2">Custom discounts</li><li class="dv-need body" style="--r: 3">Organized bill discounts</li></ul><ul role="list" aria-label="Mid-market only"><li class="dv-need body" style="--r: 2">Promo codes</li><li class="dv-need body" style="--r: 3">Minimum spend</li><li class="dv-need body" style="--r: 4">Combo discounts</li><li class="dv-need body" style="--r: 5">Scheduled discounts</li></ul></div>
+      </div>
     </div>
   </section>
 
@@ -143,28 +138,70 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">05</span><span class="name">Solution</span></p>
-        <h2 class="title">Overhauling the Discount Experience</h2>
+        <h2 class="heading">Overhauling the Discount Experience</h2>
       </div>
       <div class="subblock">
-        <h3 class="sub">Cloud: Discount Configurations</h3>
+        <h3 class="subheading">Cloud: Discount Configurations</h3>
         <p class="body">To address the confusion around discount types, I redesigned the creation flow to explicitly distinguish between item-level and bill-level discounts. Businesses can now select a discount type (Item, Bill, BOGO, Combo, Cash), define the amount, specify eligible menu items and the condition when it can be applied. Mid-market customers identified promo codes as essential for their marketing campaigns. The new system allows businesses to configure custom promo codes with validity periods and application rules, solving a key adoption barrier.</p>
       </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775766887/Create_Discount_V2_tpd9zr.mp4" muted loop playsinline preload="metadata" aria-label="Creating a discount"></video></figure>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775781184/Create_promo_code_v2_bsqvue.mp4" muted loop playsinline preload="metadata" aria-label="Creating a promo code"></video></figure>
+      <div class="visual carousel" data-carousel style="--ratio: 16 / 9">
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>02</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Cloud discount configurations">
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/discounts/create-discount.mp4" poster="images/discounts/create-discount-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Creating a discount"></video></div>
+            <figcaption><p class="caption-title">Creating a Discount</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/discounts/create-promo-code.mp4" poster="images/discounts/create-promo-code-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Creating a promo code"></video></div>
+            <figcaption><p class="caption-title">Creating a Promo Code</p></figcaption></figure>
+        </div>
+      </div>
       <div class="subblock">
-        <h3 class="sub">POS: Applying Discounts and Promo Codes to Orders</h3>
+        <h3 class="subheading">POS: Applying Discounts and Promo Codes to Orders</h3>
         <p class="body">Staff can apply discounts using the new experience and create custom discounts for unique situations by specifying the reason and amount, addressing a top customer request for flexibility in their workflow. When customers provide a promo code at the venue, staff enter it on the POS to apply the discount.</p>
       </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775764102/Applying_discounts_and_promos_syyuii.mp4" muted loop playsinline preload="metadata" aria-label="Applying discounts and promo codes on the POS"></video></figure>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775767076/Applying_promos_j7dm3g.mp4" muted loop playsinline preload="metadata" aria-label="Applying a promo code"></video></figure>
-      <ul class="grid grid--3" role="list" style="margin-top: var(--gap-sub)"><li class="item"><figure class="shot"><img src="images/discounts/autodiscounts.png" alt="Automatic discount application" loading="lazy" /></figure><h4 class="sub">Automatic Discounts</h4><p class="body">Discounts apply automatically when the configured conditions are met (eligible items, minimum spend, schedule).</p></li><li class="item"><figure class="shot"><img src="images/discounts/improvedBills.png" alt="Improved bill discount display on receipt" loading="lazy" /></figure><h4 class="sub">Improved Bill Discount Display</h4><p class="body">Bill discounts now appear as a single line after the subtotal, reducing receipt clutter and making them visually distinct from item discounts.</p></li><li class="item"><figure class="shot"><img src="images/discounts/unifiedUI.png" alt="Unified discount modal across screens" loading="lazy" /></figure><h4 class="sub">Unified Discount Modal</h4><p class="body">Standardized the discount modal and confirmation flow across the order and checkout screens, creating a consistent experience for staff.</p></li></ul>
-      <div class="subblock">
-        <h3 class="sub">Before and After</h3>
+      <div class="visual carousel" data-carousel style="--ratio: 2400 / 1400">
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>05</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Applying discounts and promo codes on the POS">
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/discounts/applying-discounts-and-promos.mp4" poster="images/discounts/applying-discounts-and-promos-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Applying discounts and promo codes on the POS"></video></div>
+            <figcaption><p class="caption-title">Applying Discounts and Promo Codes</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/discounts/applying-promos.mp4" poster="images/discounts/applying-promos-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Applying a promo code"></video></div>
+            <figcaption><p class="caption-title">Applying a Promo Code</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/discounts/autodiscounts.png" alt="Automatic discount application" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Automatic Discounts</p><p class="caption">Discounts apply automatically when the configured conditions are met (eligible items, minimum spend, schedule).</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/discounts/improvedBills.png" alt="Improved bill discount display on receipt" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Improved Bill Discount Display</p><p class="caption">Bill discounts now appear as a single line after the subtotal, reducing receipt clutter and making them visually distinct from item discounts.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/discounts/unifiedUI.png" alt="Unified discount modal across screens" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Unified Discount Modal</p><p class="caption">Standardized the discount modal and confirmation flow across the order and checkout screens, creating a consistent experience for staff.</p></figcaption></figure>
+        </div>
       </div>
-      <p class="label caption">Discount Configurations</p>
-      <figure class="visual shot"><img src="images/discounts/Comparison.png" alt="Discount configuration comparison" loading="lazy" /></figure>
-      <p class="label caption">Applying Discounts</p>
-      <figure class="visual shot"><img src="images/discounts/POS_before_after.png" alt="Applying discounts before and after" loading="lazy" /></figure>
+      <div class="subblock">
+        <h3 class="subheading">Before and After</h3>
+      </div>
+      <div class="visual carousel" data-carousel style="--ratio: 3252 / 2550">
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>02</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Before and after">
+          <figure class="slide"><div class="shot"><img src="images/discounts/Comparison.png" alt="Discount configuration comparison" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Discount Configurations</p><p class="caption">The new discount page is longer, but it gives customers the two things they asked for: clarity and control. Clarity comes from defining which discount type you're creating. Control comes from how and when these discounts get applied.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/discounts/POS_before_after.png" alt="Applying discounts before and after" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Applying Discounts</p><p class="caption">I turned the POS discount design into a reusable component. The same component now handles service charges and refunds, which gives staff one consistent pattern every time.</p></figcaption></figure>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -173,18 +210,19 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">06</span><span class="name">Validation</span></p>
-        <h2 class="title">Launched to 40+ Beta Customers</h2>
+        <h2 class="heading">Launched to 40+ Beta Customers</h2>
+        <p class="body">The new experience was released to <strong>40+</strong> beta customers, processing approximately <strong>$6.7 million</strong> in sales transactions over 3 months with <strong>5,100+</strong> discounts applied and <strong>$23,000+</strong> saved for customers.</p>
       </div>
-      <div class="stats-split"><div class="stats"><div><p class="label">Sales Transactions</p><p class="stat">$6.7M</p></div><div><p class="label">Discounts Applied</p><p class="stat">5,100+</p></div><div><p class="label">Customer Savings</p><p class="stat">$23,000+</p></div></div><p class="body">The new experience was released to <strong>40+</strong> beta customers, processing approximately <strong>$6.7 million</strong> in sales transactions over 3 months with <strong>5,100+</strong> discounts applied and <strong>$23,000+</strong> saved for customers.</p></div>
+      <figure class="stat-band stat-band--two stat-band--left"><ul class="dv-chans" role="list"><li class="dv-chan"><div class="dv-chan-head"><p class="label">Beta Customers</p></div><p class="stat">40+</p></li><li class="dv-chan"><div class="dv-chan-head"><p class="label">Sales Transactions</p></div><p class="stat">$6.7M</p></li><li class="dv-chan"><div class="dv-chan-head"><p class="label">Discounts Applied</p></div><p class="stat">5,100+</p></li><li class="dv-chan"><div class="dv-chan-head"><p class="label">Customer Savings</p></div><p class="stat">$23,000+</p></li></ul></figure>
       <div class="subblock">
-        <h3 class="sub">Phased Feature Rollout</h3>
+        <h3 class="subheading">Phased Feature Rollout</h3>
         <p class="body">Due to development timelines, features like BOGO, Combos, Cash Discounts, and Scheduling were postponed to a future release.</p>
       </div>
       <div class="subblock">
-        <h3 class="sub">Things to Improve</h3>
+        <h3 class="subheading">Things to Improve</h3>
         <p class="body">Our team reached out to a few beta customers to see what could be improved.</p>
       </div>
-      <ul class="list" role="list"><li class="body">Businesses wanted to set exact start/end times (e.g., 6:00 PM) rather than waiting for the start or end of the business day for promo codes to be active</li><li class="body">Entering the promo code manually each time was tedious, staff would rather have the promo code selectable</li><li class="body">Max spend saw minimal usage and was planned to be removed</li><li class="body">Businesses wanted the ability to exclude certain menu items or groups from contributing to the minimum spend threshold</li></ul>
+      <div class="changes"><div class="changes-head" aria-hidden="true"><p class="item-title">Feedback Received</p><p class="item-title">What We Changed</p></div><ul class="changes-rows" role="list"><li><p class="body">Businesses wanted to set exact start/end times (e.g., 6:00 PM) rather than waiting for the start or end of the business day for promo codes to be active</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">What we changed: </span>Added fields to configure both time and date.</p></li><li><p class="body">Entering the promo code manually each time was tedious, staff would rather have the promo code selectable</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">What we changed: </span>Made eligible promo codes available in a list.</p></li><li><p class="body">Max spend saw minimal usage and was planned to be removed</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">What we changed: </span>Removed max spend.</p></li><li><p class="body">Businesses wanted the ability to exclude certain menu items or groups from contributing to the minimum spend threshold</p><span class="changes-arrow" aria-hidden="true">→</span><p class="body changes-to"><span class="dv-vh">What we changed: </span>In the minimum spend section, we implemented the ability to exclude items.</p></li></ul></div>
     </div>
   </section>
 
@@ -193,22 +231,22 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">07</span><span class="name">Impact</span></p>
-        <h2 class="title">Secured First Mid-Market Customer Through Advanced Discounts</h2>
+        <h2 class="heading">Secured First Mid-Market Customer through Advanced Discounts</h2>
         <p class="body">The advanced discount capabilities directly enabled TouchBistro to close a deal with a <strong>12-location restaurant chain across Canada</strong>. This was one of the first mid-market customers acquired through this initiative.</p>
       </div>
       <div class="subblock">
-        <h3 class="sub">Key Deciding Factors:</h3>
+        <h3 class="subheading">Key Deciding Factors</h3>
+        <ul class="list" role="list"><li class="body">Promo code integration with their existing mail coupon campaigns</li><li class="body">Automated discounts reducing manual errors and staff workload across all locations</li><li class="body">Manage all the discount configurations for all locations in one place</li></ul>
       </div>
-      <ul class="list" role="list"><li class="body">Promo code integration with their existing mail coupon campaigns</li><li class="body">Automated discounts reducing manual errors and staff workload across all locations</li><li class="body">Manage all the discount configurations for all locations in one place</li></ul>
     </div>
   </section>
 
   <!-- ═══ 08 Reflection ═══ -->
-  <section class="band band--sheet" id="reflection">
+  <section class="band band--ground" id="reflection">
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">08</span><span class="name">Reflection</span></p>
-        <h2 class="title">Balancing New and Existing Customer Needs</h2>
+        <h2 class="heading">Balancing New and Existing Customer Needs</h2>
         <p class="body">When building for a new customer segment, we need to make sure we're not forgetting the needs of our existing customer segment. My research revealed that mid-market customers had some priorities that didn't overlap. Existing customers had specific pain points with the current system, while mid-market customers needed granular control over when, where, and how discounts applied.</p>
         <p class="body">This insight shaped my approach. Instead of simply expanding features, I focused on building flexibility through advanced configurations. This shift from "more features" to "more control" served both audiences.</p>
       </div>
@@ -224,23 +262,24 @@
       <a class="more-card" href="support.html">
         <div class="more-img"><img src="images/homepage/support.png" alt="TouchBistro Agent Access" loading="lazy" /></div>
         <p class="label">TouchBistro</p>
-        <p class="body">Reducing Customer Call Times by 33% from 18 to 12 Minutes</p>
+        <p class="item-title">Reducing Customer Call Times by 33% from 18 to 12 Minutes</p>
       </a>
       <a class="more-card" href="optik.html">
         <div class="more-img"><img src="images/homepage/optik.png" alt="TELUS Optik TV" loading="lazy" /></div>
         <p class="label">TELUS</p>
-        <p class="body">Growing Optik TV Daily Orders from 200 to 2,500+</p>
+        <p class="item-title">Growing Optik TV Daily Orders from 200 to 2,500+</p>
       </a>
       <a class="more-card" href="onboarding.html">
         <div class="more-img"><img src="images/homepage/onboarding.png" alt="TELUS My App Retention" loading="lazy" /></div>
         <p class="label">TELUS</p>
-        <p class="body">Increasing the My TELUS App Retention from 40.6% to 62.6%</p>
+        <p class="item-title">Increasing the My TELUS App Retention from 40.6% to 62.6%</p>
       </a>
     </div>
   </div>
 </section>
 
-<script src="js/nav-glass.js"></script>
+<script src="js/site-nav.js" defer></script>
 <script src="js/case-study-v2.js"></script>
+<script src="js/lazy-video.js" defer></script>
 </body>
 </html>

@@ -7,8 +7,8 @@
   <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="css/nav-glass.css">
-  <link rel="stylesheet" href="css/type-v2.css">
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/case-study-v2.css">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -21,33 +21,20 @@
     gtag('js', new Date());
     gtag('config', 'G-8R2R3N4KR2');
   </script>
+  <script>document.documentElement.classList.add('is-b');   /* carousels extend (set before paint) */
+    /* text and charts start hidden when they will animate in, so a refresh never flashes them; a safety net shows everything if the script fails */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('dv-pre', 'rv-pre'); setTimeout(() => document.documentElement.classList.remove('rv-pre'), 3000); }</script>
 </head>
 <body>
 
-<div class="variant" role="group" aria-label="Prototype variant">
-  <span>Carousel</span>
-  <button type="button" data-v="a" aria-pressed="true">A Contained</button>
-  <button type="button" data-v="b" aria-pressed="false">B Extends</button>
-</div>
 
-<nav class="pill pill-nav" aria-label="Main">
-  <a class="pill-logo" href="index.html">Deron Li</a>
-  <div class="pill-links"><a href="index.html">Home</a><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="index.html">Deron Li</a>
+    <div class="nav-links label"><a href="index.html#work" aria-current="page">Work</a><a href="ai-design.html">AI x Design</a><a href="about.html">About</a></div>
+  </div>
 </nav>
 
-<nav class="pill toc" aria-label="Sections">
-  <button class="toc-toggle" type="button" aria-expanded="false" aria-controls="toc-list"><span data-toc-current><span><span class="toc-num">01</span>Summary</span></span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg></button>
-  <ol class="toc-list" id="toc-list">
-    <li><a href="#summary"><span><span class="toc-num">01</span>Summary</span></a></li>
-    <li><a href="#context"><span><span class="toc-num">02</span>Context</span></a></li>
-    <li><a href="#problem"><span><span class="toc-num">03</span>Problem</span></a></li>
-    <li><a href="#research"><span><span class="toc-num">04</span>Research</span></a></li>
-    <li><a href="#solution"><span><span class="toc-num">05</span>Solution</span></a></li>
-    <li><a href="#validation"><span><span class="toc-num">06</span>Validation</span></a></li>
-    <li><a href="#impact"><span><span class="toc-num">07</span>Impact</span></a></li>
-    <li><a href="#reflection"><span><span class="toc-num">08</span>Reflection</span></a></li>
-  </ol>
-</nav>
 
 <main>
 
@@ -67,38 +54,29 @@
     </div>
   </aside>
 
-  <!-- ═══ Summary ═══ -->
-  <header class="band band--ground band--hero" id="top">
+  <!-- ═══ 01 Summary: title, summary, meta and the cover image, one section (Deron, 2026-11-25) ═══ -->
+  <header class="band band--sheet band--hero" id="summary">
     <div class="wrap">
       <div class="text">
-        <h1 class="display">Reducing Customer Call Times <span class="hl">by 33%</span> from 18 to 12 Minutes</h1>
-        <div class="meta">
-          <div><p class="label">My Role</p><p class="body">Lead Product Designer</p></div>
-          <div><p class="label">Team</p><p class="body">Product Director<br>Product Owner<br>Development<br>QA</p></div>
-          <div><p class="label">Timeline</p><p class="body">January 2025</p></div>
-          <div><p class="label">Areas</p><p class="body">Support<br>Call Time Reduction<br>IA</p></div>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ═══ 01 Summary ═══ -->
-  <section class="band band--sheet" id="summary">
-    <div class="wrap">
-      <div class="text">
-        <p class="eyebrow label"><span class="num">01</span><span class="name">Summary</span></p>
+        <h1 class="page-title">Reducing Customer Call Times by 33% from 18 to 12 Minutes</h1>
         <p class="body">I redesigned an internal support tool to solve a critical troubleshooting gap where agents couldn't reproduce customer issues. After conducting interview with support agents to identify pain points, I designed user-level impersonation capabilities and reorganized the information architecture to improve navigation and clarity. This reduced average support call times by <strong>33%</strong>, from <strong>18 to 12 minutes</strong> per case.</p>
+        <div class="meta">
+          <div><p class="caption-title">My Role</p><p class="caption">Lead Product Designer</p></div>
+          <div><p class="caption-title">Team</p><p class="caption">Product Director, Product Owner, Dev, QA</p></div>
+          <div><p class="caption-title">Timeline</p><p class="caption">January 2025</p></div>
+          <div><p class="caption-title">Areas</p><p class="caption">Support, Call Time Reduction, IA</p></div>
+        </div>
       </div>
       <figure class="visual shot"><img src="images/homepage/support.png" alt="TouchBistro Agent Access" width="2260" height="1412" /></figure>
     </div>
-  </section>
+  </header>
 
   <!-- ═══ 02 Context ═══ -->
   <section class="band band--ground" id="context">
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">02</span><span class="name">Context</span></p>
-        <h2 class="title">Supporting Customers <span class="hl">Using an Internal Tool</span></h2>
+        <h2 class="heading">Supporting Customers Using an Internal Tool</h2>
                 <p class="body">TouchBistro's Cloud platform is where restaurant owners manage operations like menus, staff, reports, and settings. Owners assign different permission levels to team members based on their roles (e.g., managers get full access, accountants only see reporting).</p>
         <p class="body">Agent Access is an internal tool that helps support agents configure customer accounts. Agents can view details, enable features, and troubleshoot issues. A key feature allows agents to view the account as an admin to make changes when customers call for help.</p>
       </div>
@@ -111,7 +89,7 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">03</span><span class="name">Problem</span></p>
-        <h2 class="title">Agents and Customers <span class="hl">Weren't Seeing the Same Thing</span></h2>
+        <h2 class="heading">Agents and Customers Weren't Seeing the Same Thing</h2>
                 <p class="body">When customers with limited permissions called for help, agents could only view their accounts as admins with full access. This created a disconnect where customers experienced issues that agents couldn't see or reproduce. The result was significant time wasted on calls just trying to understand the customer's perspective before troubleshooting could begin.</p>
         <p class="body">This presented an opportunity to reduce inflated call times and improve troubleshooting accuracy by closing the visibility gap between agents and customers.</p>
       </div>
@@ -123,32 +101,34 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">04</span><span class="name">Research</span></p>
-        <h2 class="title">Understanding Agent Workflows and <span class="hl">Pain Points</span></h2>
+        <h2 class="heading">Understanding Agent Workflows and Pain Points</h2>
                 <p class="body">I conducted interviews with support agents to understand their challenges. Agents explained that admin-level impersonation worked well for single-location customers with one role, but grew complicated with customers belonging to multiple venues.</p>
       </div>
-      <ul class="grid grid--3" role="list">
-        <li class="item"><h4 class="sub">Multi-Role Complexity</h4><p class="body">Customers with different roles across venues made impersonation challenging.</p></li>
-        <li class="item"><h4 class="sub">Unable to Reproduce Errors</h4><p class="body">Agents relied on questions and logs to diagnose issues they couldn't see themselves.</p></li>
-        <li class="item"><h4 class="sub">No Corporate Hierarchy</h4><p class="body">Venues appeared as a flat list with no visibility into which corporation they belonged to.</p></li>
-        <li class="item"><h4 class="sub">Tedious ID Navigation</h4><p class="body">Moving between records required copying and pasting IDs into the search filter manually.</p></li>
-        <li class="item"><h4 class="sub">Confusing Terminology</h4><p class="body">Labels like "Entity Type" weren't meaningful to non-technical agents.</p></li>
+      <ul class="grid grid--num" role="list">
+        <li class="item"><h4 class="item-title">Multi-Role Complexity</h4><p class="body">Customers with different roles across venues made impersonation challenging.</p></li>
+        <li class="item"><h4 class="item-title">Unable to Reproduce Errors</h4><p class="body">Agents relied on questions and logs to diagnose issues they couldn't see themselves.</p></li>
+        <li class="item"><h4 class="item-title">No Corporate Hierarchy</h4><p class="body">Venues appeared as a flat list with no visibility into which corporation they belonged to.</p></li>
+        <li class="item"><h4 class="item-title">Tedious ID Navigation</h4><p class="body">Moving between records required copying and pasting IDs into the search filter manually.</p></li>
+        <li class="item"><h4 class="item-title">Confusing Terminology</h4><p class="body">Labels like "Entity Type" weren't meaningful to non-technical agents.</p></li>
       </ul>
-      <figure class="visual shot" style="margin-top: var(--gap-visual)"><img src="images/support/research.png" alt="Research findings" width="3241" height="1270" loading="lazy" /></figure>
       <div class="subblock">
-        <h4 class="sub">Customer's vs. Agent's View</h4>
-        <p class="body">Customers only see what their role allows. Agents impersonating an admin always see everything. That gap made it impossible to reproduce permission-based issues without knowing exactly which role the customer was in.</p>
+        <h3 class="subheading">Audit of the Current Experience</h3>
       </div>
-      <div class="visual carousel" data-carousel>
-        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Pain points in the old tool">
-          <figure class="slide shot"><img src="images/support/no_organization.png" alt="Lack of corporation-level organization" width="2400" height="1232" loading="lazy" /></figure>
-          <figure class="slide shot"><img src="images/support/copy_paste.png" alt="Copy-paste workflow friction" width="2400" height="1232" loading="lazy" /></figure>
-        </div>
+      <div class="visual carousel" data-carousel style="--ratio: 2400 / 1232">
         <div class="carousel-bar">
-          <p class="carousel-count label" aria-live="polite"><b data-cur>1</b> / <span data-total>2</span></p>
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>03</span></p>
           <div class="carousel-btns">
             <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
             <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
           </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Audit of the current experience">
+          <figure class="slide"><div class="shot"><img src="images/support/research.png" alt="Customer's view next to the support agent's view of the same menu page" width="3241" height="1270" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Customer's vs. Agent's View</p><p class="caption">Customers only see what their role allows. Agents impersonating an admin always see everything. That gap made it impossible to reproduce permission-based issues without knowing exactly which role the customer was in.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/support/no_organization.png" alt="Lack of corporation-level organization" width="2400" height="1232" loading="lazy" /></div>
+            <figcaption><p class="caption-title">No Corporate Hierarchy</p><p class="caption">Venues appeared as a flat list with no visibility into which corporation they belonged to.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/support/copy_paste.png" alt="Copy-paste workflow friction" width="2400" height="1232" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Tedious ID Navigation</p><p class="caption">Moving between records required copying and pasting IDs into the search filter manually.</p></figcaption></figure>
         </div>
       </div>
     </div>
@@ -159,39 +139,49 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">05</span><span class="name">Solution</span></p>
-        <h2 class="title">User-Level Impersonation to <span class="hl">Match Customer Perspectives</span></h2>
+        <h2 class="heading">User-Level Impersonation to Match Customer Perspectives</h2>
                 <p class="body">After gathering feedback from agents and discussions with the team, I designed an experience to enable user-level impersonation. This solution allows agents to select specific staff member accounts and view their experience based on permission level and venue access, enabling agents to accurately reproduce what customers are seeing and troubleshoot issues quicker.</p>
       </div>
       <figure class="visual shot"><img src="images/support/userimpersonation%20successful.png" alt="User impersonation successful state" width="3200" height="1232" loading="lazy" /></figure>
 
       <div class="subblock">
-        <h4 class="sub">User-Level Impersonation</h4>
+        <h3 class="subheading">User-Level Impersonation</h3>
         <p class="body">Agents can now share a 1:1 experience with the customer.</p>
       </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775781679/Showcase_-_User_Impersonations_fhvgdw.mp4" muted loop playsinline preload="metadata" aria-label="User impersonation walkthrough"></video></figure>
+      <div class="visual carousel" data-carousel style="--ratio: 16 / 9">
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>02</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="User-level impersonation">
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/support/user-impersonation.mp4" poster="images/support/user-impersonation-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Impersonate via username walkthrough"></video></div>
+            <figcaption><p class="caption-title">Impersonate via Username</p><p class="caption">To address the multi-venue, multi-role challenge, agents can search by username to impersonate users who have multiple roles across different venues or corporations.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/support/staff-member-list.mp4" poster="images/support/staff-member-list-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Staff member list walkthrough"></video></div>
+            <figcaption><p class="caption-title">Impersonate Using the Staff Member List</p><p class="caption">I added a new page under venue details displaying all staff members within that venue and their assigned roles/permissions. This allows agents to select the appropriate account to impersonate.</p></figcaption></figure>
+        </div>
+      </div>
 
       <div class="subblock">
-        <h4 class="sub">Impersonate Using the Staff Member List</h4>
-        <p class="body">I added a new page under venue details displaying all staff members within that venue and their assigned roles/permissions. This allows agents to select the appropriate account to impersonate.</p>
+        <h3 class="subheading">Improving the IA and Navigation</h3>
       </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775781680/Showcase_-_User_Impersonations_only_ipwnfw.mp4" muted loop playsinline preload="metadata" aria-label="Staff member list walkthrough"></video></figure>
-
-      <div class="subblock">
-        <h4 class="sub">Impersonate Via Username</h4>
-        <p class="body">To address the multi-venue, multi-role challenge, agents can search by username to impersonate users who have multiple roles across different venues or corporations.</p>
+      <div class="visual carousel" data-carousel style="--ratio: 16 / 9">
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>02</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next slide"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Improving the IA and navigation">
+          <figure class="slide"><div class="shot"><img src="images/support/ia-comparison.png" alt="Information architecture comparison" width="3196" height="1232" loading="lazy" /></div>
+            <figcaption><p class="caption-title">Improving the Information Architecture</p><p class="caption">To address the lack of organizational structure, I organized venues under their parent corporations. This hierarchy allows agents to quickly identify which venues belong to which corporations and understand their relationships. I also replaced technical terminology with more accessible language.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/support/clickable-id-navigation.mp4" poster="images/support/clickable-id-navigation-poster.webp" width="1920" height="1080" muted loop playsinline preload="none" aria-label="Clickable ID navigation walkthrough"></video></div>
+            <figcaption><p class="caption-title">Reduced Navigation Steps</p><p class="caption">Instead of requiring agents to copy and paste IDs and manually switch search filters, IDs are now clickable hyperlinks that navigate directly to those sections. This directly reduces time spent jumping between related information.</p></figcaption></figure>
+        </div>
       </div>
-
-      <div class="subblock">
-        <h3 class="sub">Improving the Information Architecture</h3>
-        <p class="body">To address the lack of organizational structure, I organized venues under their parent corporations. This hierarchy allows agents to quickly identify which venues belong to which corporations and understand their relationships. I also replaced technical terminology with more accessible language.</p>
-      </div>
-      <figure class="visual shot"><img src="images/support/ia-comparison.png" alt="Information architecture comparison" width="3196" height="1232" loading="lazy" /></figure>
-
-      <div class="subblock">
-        <h3 class="sub">Reduced Navigation Steps</h3>
-        <p class="body">Instead of requiring agents to copy and paste IDs and manually switch search filters, IDs are now clickable hyperlinks that navigate directly to those sections. This directly reduces time spent jumping between related information.</p>
-      </div>
-      <figure class="visual shot"><video class="js-loop" src="https://res.cloudinary.com/dh3awz0yq/video/upload/v1775786921/New_Navigation_V2_zudeyc.mp4" muted loop playsinline preload="metadata" aria-label="Clickable ID navigation walkthrough"></video></figure>
     </div>
   </section>
 
@@ -200,16 +190,16 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">06</span><span class="name">Validation</span></p>
-        <h2 class="title"><span class="hl">Positive Feedback</span> From Stakeholders</h2>
+        <h2 class="heading">Positive Feedback from Stakeholders</h2>
                 <p class="body">We shared the redesign with support agents and developers who use the tool daily. Feedback was overwhelmingly positive. Agents immediately saw how user-level impersonation would improve their workflow. Developers appreciated the clearer hierarchy structure showing venue organization and more intuitive information architecture. QA teams were excited about how the improvements would help them identify problems with specific user accounts during testing.</p>
       </div>
       <div class="grid grid--2">
         <figure class="pull">
-          <blockquote><p class="sub">“You have no idea how long I've been wanting to see the hierarchy on here and how venues are grouped! This makes me so happy because it makes my life so much easier when I have to look up and fix a customer's account.”</p></blockquote>
+          <blockquote><p class="quote">“You have no idea how long I've been wanting to see the hierarchy on here and how venues are grouped! This makes me so happy because it makes my life so much easier when I have to look up and fix a customer's account.”</p></blockquote>
           <figcaption class="label"><span class="who">David</span><span>Staff Developer</span></figcaption>
         </figure>
         <figure class="pull">
-          <blockquote><p class="sub">“These changes are amazing! I'm on calls daily and I have to ask 20+ questions each time to understand an issue I can't see. Now I can just impersonate their account.”</p></blockquote>
+          <blockquote><p class="quote">“These changes are amazing! I'm on calls daily and I have to ask 20+ questions each time to understand an issue I can't see. Now I can just impersonate their account.”</p></blockquote>
           <figcaption class="label"><span class="who">Bhavin</span><span>Support Agent</span></figcaption>
         </figure>
       </div>
@@ -221,15 +211,10 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">07</span><span class="name">Impact</span></p>
-        <h2 class="title">Reducing Support Calls <span class="hl">by 33%</span></h2>
-      </div>
-      <div class="stats-split">
-        <div class="stats">
-          <p class="stat"><span class="hl">33%</span></p>
-          <p class="stat">18 → 12 min</p>
-        </div>
+        <h2 class="heading">Reducing Support Calls by 33%</h2>
         <p class="body">After launching the redesign, support calls from customers experiencing issues on Cloud dropped <strong>33%</strong>, from <strong>18 minutes to 12 minutes</strong>, on average, within the <strong>first month</strong> of the release. Agents could now see exactly what each user experienced, allowing for faster diagnosis and tailored solutions.</p>
       </div>
+      <figure class="stat-band stat-band--stack stat-band--left"><ul class="dv-chans" role="list"><li class="dv-chan"><div class="dv-chan-head"><p class="label">Call Time Reduction</p></div><p class="stat">33%</p></li><li class="dv-chan"><div class="dv-chan-head"><p class="label">Average Call Time</p></div><p class="stat stat--range">18&nbsp;mins&nbsp;→ <span class="nw">12 mins</span></p></li></ul></figure>
     </div>
   </section>
 
@@ -238,7 +223,7 @@
     <div class="wrap">
       <div class="text">
         <p class="eyebrow label"><span class="num">08</span><span class="name">Reflection</span></p>
-        <h2 class="title">Internal Tools Need <span class="hl">the Same Design Care</span></h2>
+        <h2 class="heading">Internal Tools Need the Same Design Care</h2>
                 <p class="body">This project demonstrated that internal tools deserve the same design rigor as customer-facing products. Support agents rely on Agent Access dozens of times daily. Improving their experience compounds into significant efficiency gains and better customer outcomes.</p>
         <p class="body">The cross-functional impact was particularly rewarding. What began as a support efficiency problem became a win for developers needing better debugging tools and QA teams requiring user-level testing capabilities.</p>
       </div>
@@ -254,23 +239,24 @@
       <a class="more-card" href="discounts.html">
         <div class="more-img"><img src="images/homepage/discounts.png" alt="TouchBistro Advanced Discounts" loading="lazy" /></div>
         <p class="label">TouchBistro</p>
-        <p class="body">Securing a Restaurant with 10+ Locations through Advanced Discounts</p>
+        <p class="item-title">Securing a Restaurant with 12 Locations through Advanced Discounts</p>
       </a>
       <a class="more-card" href="optik.html">
         <div class="more-img"><img src="images/homepage/optik.png" alt="TELUS Optik TV" loading="lazy" /></div>
         <p class="label">TELUS</p>
-        <p class="body">Growing Optik TV Daily Orders from 200 to 2,500+</p>
+        <p class="item-title">Growing Optik TV Daily Orders from 200 to 2,500+</p>
       </a>
       <a class="more-card" href="onboarding.html">
         <div class="more-img"><img src="images/homepage/onboarding.png" alt="TELUS My App Retention" loading="lazy" /></div>
         <p class="label">TELUS</p>
-        <p class="body">Increasing the My TELUS App Retention from 40.6% to 62.6%</p>
+        <p class="item-title">Increasing the My TELUS App Retention from 40.6% to 62.6%</p>
       </a>
     </div>
   </div>
 </section>
 
-<script src="js/nav-glass.js"></script>
+<script src="js/site-nav.js" defer></script>
 <script src="js/case-study-v2.js"></script>
+<script src="js/lazy-video.js" defer></script>
 </body>
 </html>

@@ -5,22 +5,24 @@
    - One 980px column. Every block starts on its left edge; visuals also end on its right edge.
    - Text is left-aligned and never sits in a box.
    - Sections are full-width background bands (page off-white / white, Impact dark).
-   - Six text styles (display, title, subhead, body, label, stat), in css/type-v2.css.
+   - Text uses the eleven type roles in css/type.css (Portfolio/CLAUDE.md "Design system").
    - Only exception: in variant B, carousels may run past the right edge.
    ════════════════════════════════════════════════════════ */
-/* The fonts, the type tokens and the six text styles live in css/type-v2.css (load it first). */
+/* The fonts, the type tokens and the text roles live in css/type.css (load it first). */
 
 :root {
   /* colour (the site's redesign palette, css/brand.css) */
   --ground: #FAFAF9;   /* a whisper off white (Deron, 2026-11-25); the site ground is #EEEEEC */
   --sheet:  #FFFFFF;
-  --ink:    #121212;
+  --ink:    #212121;
   --body:   #55554F;
   --quiet:  #6B6B65;   /* the TOC's inactive items (round-1 value) */
   --line:   #D4D4D0;
   --night:  #141413;
   --night-body: #A3A39D;
   --night-line: #32322F;
+  --ash:    #8A8A84;     /* the comparison series in charts (Without Onboarding) */
+  --night-muted: #4F4F4B;   /* the same series on night bands: sits back so the accent series leads */
   --accent: #4D00C0;
   --accent-night: #A27BFF;
 
@@ -33,21 +35,23 @@
 
   /* spacing (4/8 scale) */
   --band-y: 96px;         /* band top and bottom padding */
-  --gap-eyebrow: 32px;    /* eyebrow to title */
+  --gap-eyebrow: 24px;    /* eyebrow to title (Deron, 2026-11-27: was 32; 12 on phones) */
   --gap-title: 24px;      /* title to its paragraph */
   --gap-para: 16px;       /* paragraph to paragraph */
   --gap-visual: 64px;     /* a section's text to its first visual */
   --gap-tile: 24px;       /* visual to visual, and column gaps */
   --gap-sub: 96px;        /* above a subhead */
   --gap-sub-visual: 32px; /* subhead text to its visual */
+  --gap-meta: 48px;       /* the hero meta row: from the title above it and to the lead under it */
+  --gap-meta-name: 8px;   /* a meta fact's name to its value */
 
   --out: cubic-bezier(0.16, 1, 0.3, 1);
   --soft: cubic-bezier(0.4, 0, 0.2, 1);
 }
 @media (max-width: 768px) {
   :root {
-    --band-y: 64px; --gap-eyebrow: 24px; --gap-title: 16px; --gap-visual: 40px; --gap-tile: 16px;
-    --gap-sub: 64px; --gap-sub-visual: 24px;
+    --band-y: 64px; --gap-eyebrow: 12px; --gap-title: 16px; --gap-visual: 40px; --gap-tile: 16px;
+    --gap-sub: 64px; --gap-sub-visual: 24px; --gap-meta: 32px;
   }
 }
 
@@ -75,12 +79,14 @@ a { color: inherit; }
 }
 /* Tablet landscape and small laptops (1024-1339px): the TOC still fits if the content column narrows.
    180px TOC + 64px gap + a fluid column, 40px outer margins, centred as one group (Deron: fit it when there's room). */
-@media (min-width: 1024px) and (max-width: 1339.98px) {
+@media (min-width: 1025px) and (max-width: 1339.98px) {
   :root { --rail-off: 244px; --cw: min(var(--container), calc(var(--vw) - 80px - 244px)); --wrap-left: calc((var(--vw) - var(--cw) - 244px) / 2 + 244px); }
   .wrap { margin-left: var(--wrap-left); margin-right: 0; }
 }
 
-/* The nav (glass pill) lives in css/nav-glass.css + js/nav-glass.js, shared by every page. */
+/* The nav lives in css/nav.css + js/site-nav.js, shared by every page (the glass pill was paused 2026-11-27,
+   archived in ../Portfolio-archive/glass-nav-2026-11-27/). Over the dark bands, js/case-study-v2.js sets its night state. */
+:root { --nav-bg: var(--sheet); }   /* the nav's scrolled tint and the phone menu sheet match the page */
 
 /* ── Table of contents (page chrome, outside the 980 content rule) ──
    Wide screens (1420px and up): a vertical list in the left margin, placed like the Motion Design page. Plain type, no background.
@@ -95,7 +101,7 @@ a { color: inherit; }
 /* the pill + list (unused: below 1024px there is no TOC, Deron) */
 .toc-toggle {
   display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 12px 0 16px;
-  appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: 16px; font-weight: 500; color: var(--ink);
+  appearance: none; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--t-ui); font-weight: 500; color: var(--ink);
 }
 .pill.is-night .toc-toggle { color: #FFFFFF; }
 .toc-toggle svg { width: 16px; height: 16px; transition: transform .25s var(--out); }
@@ -121,12 +127,12 @@ a { color: inherit; }
 
 /* ── Side TOC (1024px and up; the column narrows between 1024 and 1339), like the live case studies ──
    Its own 180px column, 100px left of the content, sticky 80px from the top (+10px), starting level with the content.
-   The highlight is the round-1 dash: a short dash per item that grows into a line on the active one.
+   The highlight is a short accent line on the active item only, growing in from nothing (inactive items have none, Deron 2026-11-27).
    No background: each link flips its own text colour over the dark bands. */
 .cs-rail { display: none; }
 /* No room for the side TOC below 1024px (tablet portrait and phones): no TOC at all, not even the pill (Deron) */
-@media (max-width: 1023.98px) { .toc { display: none; } }
-@media (min-width: 1024px) {
+@media (max-width: 1024px) { .toc { display: none; } }
+@media (min-width: 1025px) {
   .toc { display: none; }
   .cs-rail {
     display: block; position: sticky; top: 80px; z-index: 20; height: 0; padding-top: 1px;   /* the 1px stops the two margins collapsing into each other */
@@ -136,19 +142,19 @@ a { color: inherit; }
 }
 .cs-toc { position: absolute; top: 0; left: calc(var(--wrap-left) - var(--rail-off, 280px)); width: 180px; padding-top: 10px; }
 .cs-toc ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 0; }
-/* round-1 style: a short dash before each item; the active dash grows into a line and the text turns ink */
-.toc-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 24px; color: var(--ink); font-family: var(--font-text); font-size: 16px; font-weight: 600; text-decoration: none; transition: color 0.25s var(--soft); }
+/* only the active item has a line: it grows in from nothing and pushes the text inward, the text turns ink */
+.toc-back { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-bottom: 24px; color: var(--ink); font-family: var(--font-text); font-size: var(--t-ui); font-weight: 600; text-decoration: none; transition: color 0.25s var(--soft); }
 .toc-back svg { width: 20px; height: 20px; flex: none; transition: transform 0.4s var(--out); }
 .toc-back:hover svg { transform: translateX(-4px); }
-.toc-link { display: flex; align-items: center; gap: 12px; min-height: 36px; color: var(--quiet); font-family: var(--font-text); font-size: 16px; font-weight: 500; text-decoration: none; transition: color 0.25s var(--soft); }
-.toc-link::before { content: ''; flex: none; width: 8px; height: 2px; background: currentColor; }   /* one dash length for every item; the active dash grows and pushes the text inward (Deron) */
+.toc-link { display: flex; align-items: center; gap: 12px; min-height: 36px; color: var(--quiet); font-family: var(--font-display); font-size: var(--t-ui); font-weight: 500; line-height: 1.4; text-decoration: none; transition: color 0.25s var(--soft); }
+.toc-link::before { content: ''; flex: none; width: 0; height: 2px; margin-right: -12px; background: currentColor; }   /* no dash on inactive items (Deron, 2026-11-27): zero width, and the negative margin cancels the flex gap so the numbers sit flush left */
 .toc-link:hover, .toc-link.is-on { color: var(--ink); }
 /* active (Deron): the dash grows into a longer line and pushes the number and name inward as it grows,
    so the line never crowds the number; colour and weight ease in alongside */
 .toc-link { transition: color .45s var(--out), font-weight .45s var(--out); }
-.toc-link::before { transition: width .55s var(--out), background .3s var(--soft); }
+.toc-link::before { transition: width .55s var(--out), margin-right .55s var(--out), background .3s var(--soft); }
 .toc-link.is-on { font-weight: 650; }
-.toc-link.is-on::before { width: 32px; background: var(--accent); }
+.toc-link.is-on::before { width: 16px; margin-right: 0; background: var(--accent); }
 .toc-link.on-night.is-on::before { background: var(--accent-night); }
 /* over the dark bands: the same, in light colours */
 .toc-back.on-night, .toc-link.on-night:hover, .toc-link.on-night.is-on { color: #FFFFFF; }
@@ -159,6 +165,10 @@ a { color: inherit; }
 .cs-toc .toc-link.is-on .toc-num { color: var(--accent); }
 .cs-toc .toc-link.on-night.is-on .toc-num { color: var(--accent-night); }
 @media (prefers-reduced-motion: reduce) { .toc-link, .toc-link::before, .toc-back, .toc-back svg { transition: none; } }
+/* TOC section numbers: the same purple mono as the section eyebrows, in a fixed slot so every name lines up */
+.toc-num { display: inline-block; min-width: 2.4ch; margin-right: 8px; font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; color: var(--accent); font-variant-numeric: tabular-nums; }
+.cs-toc .toc-link .toc-num { margin-right: 0; }   /* the side TOC's flex gap spaces it */
+/* TOC item names in the eyebrow face, Radio Canada Big (Deron, 2026-11-27); the numbers stay Geist Mono */
 
 /* ── Variant toggle (prototype only) ──────────────────── */
 .variant {
@@ -182,28 +192,33 @@ a { color: inherit; }
 .band--night  { background: var(--night); color: var(--night-body); }
 .band--hero   { padding-top: calc(var(--band-y) + 32px); }
 
-/* ── Text styles: css/type-v2.css. Here, only their colours on the dark band. ── */
-.band--night .display, .band--night .title, .band--night .sub { color: var(--sheet); }
-.band--night .body { color: var(--night-body); }
-.band--night .body strong { color: var(--sheet); }
+/* ── Text roles: css/type.css. Here, only their colours on the dark band. ── */
+.band--night .page-title, .band--night .heading, .band--night .subheading, .band--night .item-title, .band--night .quote { color: var(--sheet); }
+.band--night .lead, .band--night .body, .band--night .caption { color: var(--night-body); }
+.band--night .lead strong, .band--night .body strong { color: var(--sheet); }
 .band--night .hl { color: var(--accent-night); }
 
 /* Eyebrow: the section number in the accent, then its name, both in the mono label style */
 .eyebrow { display: flex; gap: 16px; }
 .eyebrow .num { color: var(--accent); }
+/* every section and slide number in Geist Mono, styled like the TOC numbers (Deron, 2026-11-27): eyebrow numbers and the carousel count */
+.eyebrow .num, .carousel-count { font-family: var(--font-mono); font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .band--night .label { color: var(--night-body); }
 .band--night .eyebrow .num { color: var(--accent-night); }
 
 /* Rhythm */
-.eyebrow + .display, .eyebrow + .title { margin-top: var(--gap-eyebrow); }
-.title + .body, .display + .body, .eyebrow + .body { margin-top: var(--gap-title); }   /* eyebrow + body: a section with no title yet (Summary) */
+.eyebrow + .page-title, .eyebrow + .heading { margin-top: var(--gap-eyebrow); }
+.heading + .body, .page-title + .lead, .page-title + .body, .eyebrow + .body { margin-top: var(--gap-title); }
 .body + .body { margin-top: var(--gap-para); }
 .text + * { margin-top: var(--gap-visual); }                  /* a section's text to its visuals */
 .wrap > * + .visual, .wrap > .visual + * { margin-top: var(--gap-tile); }
+.wrap > .visual + .visual { margin-top: var(--gap-visual); }   /* two visuals in a row: 64, so a caption never reads as the next visual's (Deron, 2026-11-27) */
 .wrap > .text + * { margin-top: var(--gap-visual); }
 .wrap > .subblock { margin-top: var(--gap-sub); }
+.wrap > .subblock:not(:has(> .subheading)) { margin-top: var(--gap-visual); }   /* no subheading: it continues what's above, so the visual gap, not a new-topic gap (Deron, 2026-11-27) */
+.subblock .subheading + .list { margin-top: var(--gap-sub-visual); }   /* a list inside its subsection (Discounts' Key Deciding Factors) */
 .wrap > .subblock + .visual { margin-top: var(--gap-sub-visual); }
-.subblock .sub + .body { margin-top: var(--gap-para); }
+.subblock .subheading + .body { margin-top: var(--gap-para); }
 
 /* ── The one split: Impact ─────────────────────────────
    The result numbers on the left (columns 1–6), the paragraph on the right (columns 7–12),
@@ -213,32 +228,42 @@ a { color: inherit; }
 }
 .stats { grid-column: 1 / span 6; display: flex; flex-direction: column; gap: 16px; }
 .stats-split > .body { grid-column: 7 / -1; padding-top: 9px; }   /* optical: the first cap line meets the top of "33%" (measured) */
-.stat { color: var(--sheet); }   /* the stat style itself is in css/type-v2.css */
+.stat { color: var(--sheet); }   /* the stat role itself is in css/type.css */
 .stat .hl { color: var(--accent-night); }
 @media (max-width: 768px) {
   .stats-split { display: block; }
   .stats-split > .body { margin-top: var(--gap-visual); padding-top: 0; }
 }
 
-/* Meta row in the hero: four columns, label over body */
-.meta { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap-tile); padding-top: 32px; border-top: 1px solid var(--line); }
-.meta .label { margin-bottom: 8px; }
-.meta .body { color: var(--ink); }
-.display + .meta { margin-top: var(--gap-visual); }
-.meta + .summary { margin-top: var(--gap-visual); }
+/* Hero (01 Summary): page title, then the meta (Role, Team, Timeline, Areas) as a row of four, each a
+   Caption title over its Caption values on one line (commas, no stacking), then the lead under it,
+   no rule (Deron, 2026-11-27).
+   The meta comes first visually; in the HTML it stays after the lead. */
+.band--hero .text:has(> .meta) { display: flex; flex-direction: column; container-type: inline-size; }
+.band--hero .text:has(> .meta) > .meta { order: 1; margin-top: var(--gap-meta); }
+.band--hero .text:has(> .meta) > :is(.lead, .body) { order: 2; margin-top: var(--gap-meta); }   /* the summary (Body since 2026-11-27, trial; was Lead) */
+/* one row, spread edge to edge, each value on one line. When the row doesn't fit, the script
+   (js/case-study-v2.js, HERO META) adds .meta--grid: two by two. Under 560px: one column. Never three. */
+.meta { display: flex; justify-content: space-between; gap: var(--gap-tile) var(--gap-para); }
+.meta .caption { white-space: nowrap; }
+.meta.meta--grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap-tile); }
+.meta.meta--grid .caption { white-space: normal; }
+@container (width < 560px) { .meta, .meta.meta--grid { display: grid; grid-template-columns: 1fr; gap: var(--gap-tile); } .meta .caption { white-space: normal; } }
+.meta .caption-title { margin-bottom: var(--gap-meta-name); }   /* each fact's name is a Caption title in ink, its value a Caption (Deron, 2026-11-27) */
+.meta .caption { margin: 0; }
 
 /* ── Visual forms ─────────────────────────────────────── */
 .shot { border-radius: var(--r); overflow: hidden; background: var(--sheet); }
 .shot img, .shot video { width: 100%; height: auto; }
 
 /* Text grids: equal columns on the visuals' gap; one hairline opens the group */
-.grid { display: grid; gap: 40px var(--gap-tile); padding-top: 32px; border-top: 1px solid var(--line); }
+.grid { display: grid; gap: 40px var(--gap-tile); }   /* no rule above item grids (Deron, 2026-11-27: no lines under lists) */
 .grid--2 { grid-template-columns: repeat(2, 1fr); }
 .grid--3 { grid-template-columns: repeat(3, 1fr); }
 .item .body { margin-top: 8px; }
-@media (max-width: 768px) { .grid--2, .grid--3 { grid-template-columns: 1fr; row-gap: 32px; } .meta { grid-template-columns: repeat(2, 1fr); row-gap: 24px; } }
+@media (max-width: 768px) { .grid--2, .grid--3 { grid-template-columns: 1fr; row-gap: 32px; } }
 
-/* Pull quotes: the subhead style in ink, attribution in the label style */
+/* Pull quotes: the quote role, attribution in the label role */
 .pull { display: flex; flex-direction: column; justify-content: space-between; gap: 24px; }
 .pull blockquote { margin: 0; }
 .pull blockquote p { text-indent: -0.42em; }   /* hangs the opening mark so the words line up on the edge */
@@ -258,24 +283,27 @@ a { color: inherit; }
 .carousel .slide { flex: 0 0 var(--slide); scroll-snap-align: start; }
 .carousel-bar { display: flex; align-items: center; justify-content: space-between; margin-top: 16px; }
 .carousel-count { font-variant-numeric: tabular-nums; }
-.carousel-count b { color: var(--ink); font-weight: 600; }
+.carousel-count, .carousel-count b { color: var(--accent); }
+.carousel-count b { font-weight: inherit; }   /* not bold (Deron, 2026-11-27) */
 .carousel-btns { display: flex; gap: 8px; }
+/* the arrows in the brand (Deron, 2026-11-27): accent arrow and accent outline, no gradient; hover adds a faint
+   accent tint. Disabled: plain grey. The slide count is accent too, like the eyebrow numbers. */
 .carousel-btns button {
-  appearance: none; border: 1px solid var(--line); padding: 0; cursor: pointer; width: 44px; height: 44px; border-radius: 999px;
-  display: grid; place-items: center; background: transparent; color: var(--ink);
-  transition: background-color .2s var(--soft), opacity .2s var(--soft), transform .2s var(--out);
+  appearance: none; border: 1px solid var(--accent); padding: 0; cursor: pointer; width: 44px; height: 44px; border-radius: 999px;
+  display: grid; place-items: center; background: transparent; color: var(--accent);
+  transition: color .2s var(--soft), border-color .2s var(--soft), opacity .2s var(--soft), transform .2s var(--out);
 }
-.carousel-btns button:hover { background: var(--ground); }
+.carousel-btns button:not(:disabled):hover { background: color-mix(in srgb, var(--accent) 8%, transparent); }
 .carousel-btns button:active { transform: scale(0.94); }
-.carousel-btns button:disabled { opacity: 0.35; cursor: default; background: transparent; transform: none; }
-.carousel-btns button:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.carousel-btns button:disabled { opacity: 0.4; cursor: default; color: var(--quiet); border-color: var(--line); transform: none; }
+.carousel-btns button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .carousel-btns svg { width: 20px; height: 20px; }
 
 /* Variant B: the track runs past the column's right edge to the screen edge.
-   The first slide still starts on the column's left edge. */
+   The slide in focus starts and ends on the column's edges; the next slide fills the space beyond. */
 .is-b .carousel {
   --bleed: calc(var(--vw) - var(--wrap-left) - var(--cw));   /* from the column's right edge to the screen edge */
-  --slide: min(1240px, calc(var(--cw) + var(--bleed) - 72px));
+  --slide: var(--cw);   /* the slide in focus stays inside the 980 column; the bleed only shows more of the next one (Deron, 2026-11-27) */
 }
 .is-b .carousel-track { margin-right: calc(var(--bleed) * -1); }
 .is-b .carousel .slide:last-child { margin-right: var(--bleed); }
@@ -289,7 +317,7 @@ a { color: inherit; }
 .more-img { border-radius: var(--r); overflow: hidden; aspect-ratio: 16 / 10; background: #201F24; }
 .more-img img { width: 100%; height: 100%; object-fit: cover; transition: transform .4s var(--out); }
 .more-card:hover .more-img img { transform: scale(1.03); }
-.more-card .body { margin-top: -8px; color: var(--sheet); }
+.more-card .item-title { margin-top: -8px; color: var(--sheet); }
 
 @media (max-width: 768px) {
   .more { padding-block: 64px; }
@@ -302,34 +330,39 @@ a { color: inherit; }
 
 /* ════════════════════════════════════════════════════════
    v2 COMPONENTS FOR THE OTHER CASE STUDIES (discounts, optik, onboarding; 2026-11-25)
-   Their page-specific widgets, rebuilt in the v2 language: no boxes around text, the six text styles,
+   Their page-specific widgets, rebuilt in the v2 language: no boxes around text, the type roles,
    hairlines to separate rows, 8px corners only on visuals. Their data is unchanged.
    ════════════════════════════════════════════════════════ */
 /* rhythm for the extra compositions */
 .wrap > .subblock + * { margin-top: var(--gap-sub-visual); }
 .wrap > .subblock + .subblock { margin-top: var(--gap-sub); }
 .wrap > .grid + .visual, .wrap > .grid + .list, .wrap > .stats-split + * { margin-top: var(--gap-visual); }
-.wrap > .caption { margin-top: var(--gap-sub-visual); }
-.wrap > .caption + .visual { margin-top: 16px; }
+.wrap > .fig-label { margin-top: var(--gap-sub-visual); }   /* a label naming the visual under it */
+.wrap > .fig-label + .visual { margin-top: 16px; }
 .item > * + * { margin-top: 8px; }
 .item > .shot { margin-bottom: 16px; }
 .item > .shot + * { margin-top: 0; }
 
 /* a list of plain rows split by hairlines (replaces the arrow, checkbox and ranked lists) */
-.list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
-.list > li { padding: 16px 0; border-bottom: 1px solid var(--line); }
-.list > li .sub + .body { margin-top: 4px; }
+.list { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 16px; }   /* no rules between items (Deron, 2026-11-27) */
+.list > li { position: relative; padding-left: 24px; margin: 0; }
+ul.list > li.body, ul.list > li { margin: 0; }   /* the grid gap is the only spacing (outranks .body + .body and .item > * + *) */
+.list > li::before { content: ""; position: absolute; left: 0; top: calc(var(--lh-body) * 0.5em - 3px); width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }   /* a small accent dot marks each item */
+.band--night .list > li::before { background: var(--accent-night); }
+.list--ranked > li { padding-left: 0; }
+.list--ranked > li::before { content: none; }
+.list > li .item-title + .body { margin-top: 4px; }
 .list--ranked > li { display: grid; grid-template-columns: 40px 1fr; align-items: baseline; }
 .list--ranked .rank { color: var(--accent); }
 .item .list { margin-top: 24px; }
-.band--night .list, .band--night .list > li { border-color: var(--night-line); }
 
 /* survey percentages with a thin bar (Discounts) */
 .bar { height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; margin-top: 16px; }
 .bar > span { display: block; height: 100%; width: var(--pct); background: var(--accent); border-radius: inherit; }
-.item > .title + .label { margin-top: 4px; }
+.item > .figure-num + .label { margin-top: 4px; }
 
-/* result figures in a grid (Discounts validation, Onboarding call drivers): label, numeral (title size), unit */
+/* figures in a grid (Discounts survey, Onboarding call drivers): label, numeral (item title: it names the item), unit.
+   The 96px stat is kept for the Impact numbers, so the grids never outrank their subheading. */
 .figure-num { font-variant-numeric: lining-nums tabular-nums; }
 .stats .label + .stat { margin-top: 8px; }
 .stats > div + div { margin-top: 24px; }
@@ -337,12 +370,12 @@ a { color: inherit; }
 .band:not(.band--night) .stat .hl { color: var(--accent); }
 
 /* before/after rows (Onboarding results) */
-.result-rows > div { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 16px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.result-rows > div { display: grid; grid-template-columns: auto auto; justify-content: start; align-items: baseline; gap: 4px 16px; padding: 12px 0; }   /* the +pts sits right after its numbers (Deron, 2026-11-27) */   /* no rules (Deron, 2026-11-27) */
 .result-rows > div > .label:first-child { grid-column: 1 / -1; }
 .result-rows .lift { color: var(--accent); }
-.band--night .result-rows > div { border-color: var(--night-line); }
 .band--night .result-rows .lift { color: var(--accent-night); }
-.band--night .item .sub { color: var(--sheet); }
+.band--night .item:has(> .result-rows) > .label:first-child { color: #FFFFFF; }   /* the group names (Retention · 1 Month, Self-Service Activity · 1 Month) in white: approved exception (Deron, 2026-11-27) */
+
 
 /* the support-chat illustration (Optik): bubbles are part of the picture, so they keep a fill; 8px corners */
 .chat { display: flex; flex-direction: column; gap: 12px; }
@@ -354,23 +387,327 @@ a { color: inherit; }
 /* retention charts (Onboarding): the original SVG charts, restyled; static bars */
 .charts { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-visual) var(--gap-tile); }
 .cs-retention-chart { display: grid; grid-template-columns: 1fr auto; align-items: start; column-gap: 24px; row-gap: 12px; }
-.cs-retention-meta .sub + .label { margin-top: 4px; }
+.cs-retention-meta .item-title + .label { margin-top: 4px; }
 .cs-retention-legend { display: flex; flex-direction: column; gap: 4px; }
 .cs-retention-legend .label { display: flex; align-items: center; gap: 8px; }
 .cs-retention-swatch { width: 12px; height: 12px; border-radius: 2px; flex: none; }
 .cs-retention-swatch--with { background: var(--accent); }
-.cs-retention-swatch--without { background: #8A8A84; }
+.cs-retention-swatch--without { background: var(--ash); }
 .cs-retention-svg { grid-column: 1 / -1; width: 100%; height: auto; display: block; overflow: visible; margin-top: 12px; }
 .cs-retention-grid-line { stroke: var(--line); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .cs-retention-bar--with { fill: var(--accent); }
-.cs-retention-bar--without { fill: #8A8A84; }
-.cs-retention-label, .cs-retention-axis-label { font-family: var(--font-mono); font-size: 13px; letter-spacing: 0.04em; fill: var(--body); }
+.cs-retention-bar--without { fill: var(--ash); }
+.cs-retention-label, .cs-retention-axis-label { font-family: var(--font-mono); font-size: var(--t-ui-chart); letter-spacing: 0; fill: var(--body); }
 .cs-retention-label--with { fill: var(--ink); }
 .band--night .cs-retention-grid-line { stroke: var(--night-line); }
 .band--night .cs-retention-bar--with, .band--night .cs-retention-swatch--with { fill: var(--accent-night); background: var(--accent-night); }
 .band--night .cs-retention-label, .band--night .cs-retention-axis-label { fill: var(--night-body); }
 .band--night .cs-retention-label--with { fill: #FFFFFF; }
+.band--night .cs-retention-bar--without { fill: var(--night-muted); }
+.band--night .cs-retention-swatch--without { background: var(--night-muted); }
+/* the bars grow up from the baseline when the chart enters view (js/case-study-v2.js, RETENTION CHARTS) */
+@media (prefers-reduced-motion: no-preference) {
+  .cs-retention-bar { transform-box: fill-box; transform-origin: 50% 100%; transition: transform 900ms var(--out) var(--d, 0ms); }
+  .cs-retention-label { transition: opacity 250ms var(--soft) var(--d, 0ms), transform 900ms var(--out) var(--d, 0ms); }   /* shows as its bar starts, then counts up and rises with it */
+  .cs-retention-chart.is-armed:not(.is-in) .cs-retention-bar { transform: scaleY(0); }
+  .cs-retention-chart.is-armed:not(.is-in) .cs-retention-label { opacity: 0; transform: translateY(var(--h, 0px)); }
+  .rt-instant .cs-retention-bar, .rt-instant .cs-retention-label { transition: none; }
+}
 @media (max-width: 768px) { .charts { grid-template-columns: 1fr; } }
 .stats-split > .body-col { grid-column: 7 / -1; padding-top: 9px; }
 .stats-split > .body-col .body + .body { margin-top: var(--gap-para); }
 @media (max-width: 768px) { .stats-split > .body-col { margin-top: var(--gap-visual); padding-top: 0; } }
+
+/* Portrait tablet (769-1024px): every 3-column grid becomes 2 columns (Deron). Phones keep one column. */
+@media (min-width: 769px) and (max-width: 1024px) {
+  .grid--3, .more-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Numbered list (pain points): number, then title, then description; two columns. After Drew Hansen's process list. */
+.grid--num { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; counter-reset: pt; }
+.grid--num > .item { display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; align-content: start; counter-increment: pt; }   /* align-content: a shorter item in a row keeps its 8px title gap instead of stretching it */
+.grid--num > .item::before { content: counter(pt, decimal-leading-zero); grid-column: 1; grid-row: 1; font-family: var(--font-mono); font-size: var(--t-label); line-height: var(--lh-label); color: var(--accent); font-variant-numeric: tabular-nums; }
+.grid--num > .item > * { grid-column: 2; }
+.band--night .grid--num > .item::before { color: var(--accent-night); }
+@media (max-width: 768px) { .grid--num { grid-template-columns: minmax(0, 1fr); } .grid--num > .item { grid-template-columns: 40px minmax(0, 1fr); } }
+
+/* Impact at Stat 134px (Deron's pick, after Frame 7): the numbers get the full width, the paragraph sits under them. */
+.stats-split { display: block; }
+.stats-split > .stats, .stats-split > .body, .stats-split > .body-col { grid-column: auto; }
+.stats-split > .body, .stats-split > .body-col { margin-top: var(--gap-visual); padding-top: 0; }
+
+/* Carousel controls sit above the images (Deron, 2026-11-26); slides may carry a caption: Item title + Caption. */
+.carousel-bar { margin-top: 0; margin-bottom: 16px; }
+.carousel figcaption { margin-top: 16px; padding-right: 24px; }
+.carousel figcaption .caption-title + .caption { margin-top: 4px; }
+
+/* Every slide in a carousel shares one frame ratio (the tallest image's), so captions stay put (Deron, 2026-11-26).
+   Set per carousel with style="--ratio: w / h". Images are contained, never cropped; the frame matches their tile colour. */
+:root { --shot-tile: #F6F6F6; }   /* the light grey tile every UI screenshot is exported on */
+.carousel .shot { aspect-ratio: var(--ratio, auto); background: var(--shot-tile); display: flex; align-items: center; justify-content: center; }
+.carousel .shot img { width: 100%; height: 100%; object-fit: contain; }
+
+/* Contained carousel shows the start of the next slide, so it reads as a set (Deron, 2026-11-26). */
+.carousel { --slide: calc(var(--cw) * 0.86); }
+@media (max-width: 768px) { .carousel { --slide: calc(var(--cw) - 48px); } }
+
+/* Smaller peek that fades out (Deron, 2026-11-26). Every slide, the last included, starts on the column's left edge. */
+.carousel { --slide: calc(var(--cw) * 0.92); --peek: calc(var(--cw) * 0.08); }
+@media (max-width: 768px) { .carousel { --slide: calc(var(--cw) - 40px); --peek: 40px; } }
+.carousel-track {
+  -webkit-mask-image: linear-gradient(to right, #000 calc(100% - var(--peek)), transparent 100%);
+          mask-image: linear-gradient(to right, #000 calc(100% - var(--peek)), transparent 100%);
+}
+.carousel .slide:last-child { margin-right: calc(var(--cw) - var(--slide)); }   /* lets the last slide snap to the column's left edge like the others */
+.carousel.at-end .carousel-track { -webkit-mask-image: none; mask-image: none; }
+
+/* Gap between carousel slides: 16px at every width (Deron, 2026-11-26). */
+:root { --gap-slide: 16px; }
+.carousel-track { gap: var(--gap-slide); }
+.carousel .shot video { width: 100%; height: 100%; object-fit: contain; }
+
+/* ════════════════════════════════════════════════════════
+   DATA VISUALISATION: Discounts survey (04 Research, round 3, 2026-11-26). Selectors are .dv-* only.
+   Three forms, one per kind of data, each with its own moment (played once on entering view, never scrubbed):
+   - Where discounts are applied (shares): three waffles of 100 seats, one dot = 1%. Each is permanently labelled:
+     its glyph and name (Subheading), its Stat numeral, its waffle. The seats fill and the numeral counts up.
+   - Motivations, Asks and Prioritizing Needs: see the round 4 block below (dots on the same grid as the waffles).
+   Reduced motion and no JS: every end state shows as is.
+   ════════════════════════════════════════════════════════ */
+.dv-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.dv-glyph { display: block; flex: none; width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.dv-num { font-variant-numeric: lining-nums tabular-nums; margin: 0; white-space: nowrap; }
+
+/* ── shares: three labelled waffles ── */
+/* STAT BAND (Deron, 2026-11-27): the case studies' stats. Ribbon-gradient numbers (drifting), centred, each over its
+   Item title with a Lucide icon in the accent. Counts up, fades and rises in (TEXT REVEAL). Three across by default;
+   .stat-band--stack stacks them in one column, .stat-band--two sets them two to a row and .stat-band--three three to a row (one column on phones);
+   add .stat-band--left to align them left. Title above the number. */
+.stat-band { margin: 0; position: relative; }
+.wrap > .text + .stat-band { margin-top: var(--gap-visual); }
+.wrap > .stat-band + .body { margin-top: var(--gap-visual); }
+.stat-band.stat-band--stack .dv-chans { grid-template-columns: minmax(0, 1fr); row-gap: 48px; }
+.stat-band .dv-chan > .body { margin: 8px 0 0; }   /* an optional unit under the number (calls/year), Body */
+.wrap > .subblock + .stat-band { margin-top: var(--gap-sub-visual); }
+.stat-band.stat-band--two .dv-chans { grid-template-columns: repeat(2, auto); justify-content: start; column-gap: 96px; row-gap: 48px; }   /* each column as wide as its widest number, 96px apart */   /* columns as wide as their widest number, so $23,000+ fits at 120px */
+@media (max-width: 768px) { .stat-band.stat-band--two .dv-chans { grid-template-columns: minmax(0, 1fr); } }
+.stat-band.stat-band--three .dv-chans { grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 96px; row-gap: 48px; }   /* three to a row, same spacing as --two (Deron, 2026-11-27: Discounts' Where Discounts Are Applied) */
+@media (max-width: 768px) { .stat-band.stat-band--three .dv-chans { grid-template-columns: minmax(0, 1fr); } }   /* columns at every size above phone */
+.stat-band.stat-band--left .dv-chan, .stat-band.stat-band--left .dv-chan .stat, .stat-band.stat-band--left .dv-chan .dv-chan-head { align-items: flex-start; align-self: stretch; text-align: left; }   /* --left: flush to the column's left edge, like the text */
+.dv-chans { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 48px; }
+.dv-chan-head { display: flex; align-items: center; gap: 12px; color: var(--ink); }
+.dv-chan-glyph { width: 24px; height: 24px; stroke-width: 2; color: var(--accent); }   /* Lucide icons at their native 24px and stroke, in the accent like the list numbers (Deron, 2026-11-27) */
+.dv-chan .stat { margin-top: 16px; }
+.dv-waffle { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 4.4%; aspect-ratio: 1; margin-top: 32px; }
+.dv-waffle i { display: block; aspect-ratio: 1; border-radius: 50%; background: var(--line); }
+.stat-band .dv-waffle { display: none; }   /* hidden for now (Deron, 2026-11-27: too big). The numbers carry it; delete this line to bring the dots back */
+/* stats band (Deron, 2026-11-27, after Stripe's stat rows): no rules, number over its label, centred in
+   thirds. No scroll or hover animation. The numbers are cut from one ribbon gradient that spans the whole row and drifts
+   slowly through them, the homepage ribbon's colours (--g1 to --g3; --g4 is too pale for text). Reduced motion: still. */
+:root { --g1: #2E0091; --g2: #5B0FE0; --g3: #C24BEA; }
+.band--night { --g1: #A27BFF; --g2: #C24BEA; --g3: #F3D7F5; }   /* the ribbon on the dark band: the light end of the same range (--accent-night, orchid, blush) so it reads on #141413 */   /* the ribbon's colours, as in index.html and about.html (to move into the shared token file) */
+/* the gradient sits on each number but is sized to the whole row (container units), so the three read as one slice each;
+   --drift slides it through them. On each number rather than the row so it still shows while the text fades and counts in. */
+@property --drift { syntax: "<number>"; inherits: true; initial-value: 0; }   /* 0 to 1: one full ribbon period, measured in each row's own width */
+.stat-band .dv-chans { gap: 0; container-type: inline-size; }
+.stat-band .stat { white-space: nowrap; }   /* a stat never breaks across lines */
+@media (max-width: 768px) { .stat-band .stat.stat--range { white-space: normal; } .stat--range .nw { white-space: nowrap; } }   /* phones: a before → after stat may break after the arrow */
+.stat-band .dv-chan { display: flex; flex-direction: column; align-items: center; padding: 0; text-align: center; }
+.stat-band .dv-chan .stat { --k: 0; align-self: stretch; margin: 0; color: transparent; -webkit-text-fill-color: transparent;
+  background: linear-gradient(90deg, var(--g1), var(--g2) 25%, var(--g3) 50%, var(--g2) 75%, var(--g1)) 0 0 / 200cqw 100% repeat-x;
+  background-image: linear-gradient(in oklab 90deg, var(--g1), var(--g2) 25%, var(--g3) 50%, var(--g2) 75%, var(--g1));   /* even blends where supported */
+  /* 90deg, not angled: the gradient repeats as tiles to drift, and an angled tile doesn't meet the next one (that was the hard seam) */
+  background-position-x: calc(var(--k) * -100cqw / 3 + var(--drift) * 200cqw); -webkit-background-clip: text; background-clip: text; }
+.stat-band .dv-chan:nth-child(2) .stat { --k: 1; }
+.stat-band .dv-chan:nth-child(3) .stat { --k: 2; }
+.stat-band .dv-chan-head { margin: 0 0 12px; }   /* the title sits above its number (Deron, 2026-11-27) */
+.stat-band .dv-chan-head .item-title { margin: 0; }   /* Item title with its channel icon (Deron, 2026-11-27) */
+@keyframes dv-drift { to { --drift: 1; } }
+@media (prefers-reduced-motion: no-preference) { .stat-band .dv-chans { animation: dv-drift 16s linear infinite; } }
+.dv-w96 i:nth-child(-n+96), .dv-w25 i:nth-child(-n+25), .dv-w6 i:nth-child(-n+6) { background: var(--accent); }
+.dv-note { margin-top: 32px; max-width: 62ch; }
+
+@media (max-width: 768px) {
+  .dv-chans { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .dv-chan { display: grid; grid-template-columns: 128px minmax(0, 1fr); grid-template-rows: auto auto; column-gap: 24px; align-items: center; }
+  .dv-chan .dv-waffle { grid-column: 1; grid-row: 1 / span 2; margin-top: 0; }
+  .dv-chan-head { grid-column: 2; grid-row: 2; align-self: start; gap: 8px; margin-top: 8px; }
+  .dv-chan .stat { grid-column: 2; grid-row: 1; align-self: end; margin-top: 0; }
+  .dv-chan-glyph { width: 24px; height: 24px; }
+  .stat-band .dv-chans { gap: 32px; }
+  .stat-band .dv-chan .stat { --k: 0; background-position-x: calc(var(--drift) * 200cqw); }   /* stacked: each number shows the same slice */
+  .stat-band .dv-chan-head { margin: 0 0 8px; }
+  .stat-band .dv-chan-head, .stat-band .dv-chan .stat { align-self: center; }
+}
+
+/* the moments (JS arms them only when motion is allowed; .is-in plays them once) */
+@media (prefers-reduced-motion: no-preference) {
+  /* seats fill in reading order while the numeral counts; the three channels start 220ms apart */
+  .dv-armed .dv-waffle i { transition: background-color .3s var(--soft) var(--fd, 0ms); }
+  .dv-armed:not(.is-in) .dv-waffle i { background: var(--line); }
+  .dv-armed .dv-chan-head, .dv-armed .dv-chan .stat { opacity: 0; transform: translateY(12px); transition: opacity 800ms var(--soft), transform 800ms var(--out); transition-delay: calc(var(--c, 0) * 220ms); }
+  .dv-armed.is-in .dv-chan-head, .dv-armed.is-in .dv-chan .stat { opacity: 1; transform: none; }
+}
+
+/* the channel percentages share the purple of their filled dots (Deron, 2026-11-26) */
+
+.dv-instant, .dv-instant *, .dv-instant *::before, .dv-instant *::after { transition: none !important; }   /* pseudo-elements too, or the links' delayed draw shows them before they hide */   /* used for one frame while JS arms a chart */
+.dv-pre [data-dv]:not(.dv-armed) { visibility: hidden; }   /* until case-study-v2.js arms it (a few ms) */
+
+/* numbered lists sit without the rule above them (Deron, 2026-11-26; every case study) */
+.grid--num { border-top: 0; padding-top: 0; }
+
+/* ════════════════════════════════════════════════════════
+   DATA VISUALISATION round 5 (Discounts research, 2026-11-26). Deron: the dot motif is kept only where it measures
+   something (Where Discounts Are Applied, the waffles). Everything else is plain, typographic:
+   - Top Discount Motivations: a numbered list, no rules. The order is the rank.
+   - What Customers Asked For: the same list beside it, a Lucide icon in place of each number (Deron, 2026-11-27).
+   - Prioritizing Needs: Existing Customers and Mid-Market as two lists. The shared needs (automatic, BOGO) sit level
+     at the top, filled purple with white text and joined across the gap by a line (no label: the highlight says it).
+     Motion: they arrive like the rest; per row the Existing pill fills, the link draws, the Mid-Market pill fills as it lands. The rest follow in their own column.
+   Built on [data-dv] + js/case-study-v2.js (arms instantly to the empty state, plays once in view). Reduced motion: end states.
+   ════════════════════════════════════════════════════════ */
+.dv-vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* motivations: a ranked list. The rank is the order, so a plain numbered row says it; no chart */
+.dv-rank { list-style: none; margin: 0; padding: 0; counter-reset: rank; display: grid; row-gap: 24px; }
+.dv-rank > li { counter-increment: rank; display: grid; grid-template-columns: 48px minmax(0, 1fr); align-items: baseline; }
+.dv-rank > li::before { content: counter(rank, decimal-leading-zero); font-family: var(--font-mono); font-size: var(--t-label); line-height: var(--lh-label); color: var(--accent); font-variant-numeric: tabular-nums; }
+.dv-rank .body { grid-column: 2; margin: 4px 0 0; }   /* the description sits under its title */
+
+/* Top Discount Motivations and What Customers Asked For sit side by side as two columns of the same list (Deron, 2026-11-27).
+   The motivations are numbered (a rank); the asks have no order, so each carries a Lucide icon in the accent instead. */
+.wrap > .subblock + .dv-pair, .wrap > .visual + .dv-pair, .wrap > .stat-band + .dv-pair { margin-top: var(--gap-sub); }
+.dv-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 64px; row-gap: var(--gap-sub); align-items: start; }
+.dv-pair .subheading + .dv-rank { margin-top: 40px; }
+.dv-rank--icons > li::before { content: none; }
+.dv-list-icon { grid-column: 1; grid-row: 1; align-self: center; width: 24px; height: 24px; stroke-width: 2; color: var(--accent); }
+.dv-rank--icons .item-title { grid-column: 2; }
+@media (max-width: 768px) { .dv-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* prioritizing needs: two lists side by side. The two shared needs sit level at the top and are joined across the gap */
+.dv-match { --link: 160px; --r-need: 8px; width: min(100%, 760px); }
+.dv-match-heads, .dv-match-row, .dv-match-only { display: grid; grid-template-columns: minmax(0, 1fr) var(--link) minmax(0, 1fr); }
+.dv-match-heads > :last-child, .dv-match-only > :last-child { grid-column: 3; }
+.dv-match-heads { margin-bottom: 20px; }
+.dv-match-heads .caption { margin-top: 4px; }
+.dv-match-both, .dv-match-only ul { list-style: none; margin: 0; padding: 0; display: grid; row-gap: 12px; align-content: start; }
+.dv-match-only { margin-top: 12px; }
+.dv-match li, .dv-match .body + .body { margin-top: 0; }
+.dv-match-row { align-items: center; }
+.dv-need { margin: 0; padding: 12px 16px; border: 1px solid var(--line); border-radius: var(--r-need); background: var(--sheet); }
+/* the shared needs end filled with the ribbon, white text (Deron, 2026-11-27). The colour runs across the row: deep to violet
+   in the Existing pill, violet along the link, violet to orchid in the Mid-Market pill. The fill is a layer so it can fade in. */
+.dv-need--both { position: relative; isolation: isolate; border-color: transparent; color: var(--sheet); }
+/* one ribbon runs across the whole row (pill, link, pill) and drifts through it, as in the stats: each piece shows its slice
+   of a gradient sized to the row (container units) and offset by where it sits in the row */
+.dv-match-row { container-type: inline-size; }
+/* trying a flat fill: the ribbon's middle violet (Deron, 2026-11-27); the drifting-ribbon version is kept below, commented out */
+.dv-need--both::after { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background: var(--g2); }
+.dv-link::before { background: var(--g2); }
+/* ribbon version:
+.dv-need--both::after, .dv-link::before { background: linear-gradient(90deg, var(--g1), var(--g2) 25%, var(--g3) 50%, var(--g2) 75%, var(--g1)) 0 0 / 200cqw 100% repeat-x;
+  background-image: linear-gradient(in oklab 90deg, var(--g1), var(--g2) 25%, var(--g3) 50%, var(--g2) 75%, var(--g1)); }
+.dv-need--both::after { content: ""; position: absolute; inset: -1px; z-index: -1; border-radius: inherit; background-position-x: calc(var(--drift) * 200cqw); }
+.dv-link::before { background-position-x: calc(var(--drift) * 200cqw - (100cqw - var(--link)) / 2); }
+.dv-need--both:last-child::after { background-position-x: calc(var(--drift) * 200cqw - (100cqw + var(--link)) / 2); }
+@media (prefers-reduced-motion: no-preference) { .dv-match-row { animation: dv-drift 16s linear infinite; } }
+*/
+.dv-link { position: relative; display: grid; place-items: center; height: 100%; }
+.dv-link::before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; transform-origin: left; }
+
+@media (max-width: 768px) {
+  .dv-rank > li { grid-template-columns: 40px minmax(0, 1fr); }
+  .dv-match { --link: 24px; }
+  .dv-need { padding: 10px 12px; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ranked and icon lists: rows arrive in order */
+  .dv-rank.dv-armed > li { opacity: 0; transform: translateY(12px); transition: opacity 600ms var(--soft), transform 600ms var(--out); transition-delay: calc(var(--r, 0) * 90ms); }
+  .dv-rank.dv-armed.is-in > li { opacity: 1; transform: none; }
+  /* match: both lists arrive, then the shared needs draw their link across the gap */
+  .dv-match.dv-armed .dv-need, .dv-match.dv-armed .dv-match-heads { opacity: 0; transform: translateY(8px); transition: opacity 500ms var(--soft), transform 500ms var(--out); transition-delay: calc(var(--r, 0) * 70ms); }
+  /* the shared pair arrives looking like every other need. Then, row by row, the Existing pill fills purple, its link draws
+     across, and the Mid-Market pill fills as the link reaches it, so each link is done before its Mid-Market pill finishes */
+  .dv-match-row { --fill: calc(250ms + var(--r, 0) * 200ms); }   /* fill starts as the pills settle */
+  .dv-match.dv-armed .dv-need--both { --at: var(--fill); transition: opacity 500ms var(--soft) calc(var(--r, 0) * 70ms), transform 500ms var(--out) calc(var(--r, 0) * 70ms),
+    border-color 400ms var(--soft) var(--at), color 400ms var(--soft) var(--at); }
+  .dv-match.dv-armed .dv-need--both:last-child { --at: calc(var(--fill) + 400ms); }   /* Mid-Market fills as soon as Existing has */
+  .dv-match.dv-armed .dv-need--both::after { transition: opacity 400ms var(--soft) var(--at); }
+  .dv-match.dv-armed:not(.is-in) .dv-need--both { border-color: var(--line); color: var(--body); }
+  .dv-match.dv-armed:not(.is-in) .dv-need--both::after { opacity: 0; }
+  .dv-match.dv-armed .dv-link::before { transform: scaleX(0); transition: transform 350ms var(--out) calc(var(--fill) + 150ms); }   /* draws while the first fill finishes, lands before the second does */
+  .dv-match.dv-armed.is-in .dv-need, .dv-match.dv-armed.is-in .dv-match-heads { opacity: 1; transform: none; }
+  .dv-match.dv-armed.is-in .dv-link::before { transform: none; }
+}
+
+/* a subsection that starts a new chapter inside a section gets a rule above it; the usual gap is split around the line (Deron, 2026-11-26) */
+
+/* ════════════════════════════════════════════════════════
+   TEXT REVEAL (Deron, 2026-11-27): "all text should have animaitons in the casestudies. basic should be fade in while moving in,
+   as the user is scrolling to that point. for this stats they should always count up. lists should stagger in"
+   js/case-study-v2.js marks each text block (or each list item, as one unit) with .rv and adds .is-in as it scrolls into view.
+   Units arriving together stagger in reading order. Stats count up from 0. Charts with their own moment ([data-dv]) keep it.
+   Reduced motion: no .rv, everything shows at once. rv-pre (set in the head) hides text until the script takes over.
+   ════════════════════════════════════════════════════════ */
+@media (prefers-reduced-motion: no-preference) {
+  .rv-pre main > :not(.cs-rail) :is(.carousel, .shot, .visual):not([data-dv] *) { opacity: 0; }
+  .rv-pre main > :not(.cs-rail) :is(.eyebrow, .display, .page-title, .heading, .subheading, .item-title, .lead, .body, .caption-title, .caption, .label, .stat, .quote) { opacity: 0; }
+  .rv { opacity: 0; transform: translateY(20px); transition: opacity 700ms var(--soft) var(--rv-d, 0ms), transform 900ms var(--out) var(--rv-d, 0ms); }
+  .rv.is-in { opacity: 1; transform: none; }
+  /* stats rise further and slower, in step with their count-up (1.2s) */
+  /* images, videos and carousels rise a little further and slower than text */
+  .rv.rv--media { transform: translateY(40px); transition: opacity 900ms var(--soft) var(--rv-d, 0ms), transform 1100ms var(--out) var(--rv-d, 0ms); }
+  .rv.rv--media.is-in { transform: none; }
+  .rv.rv--stat { transform: translateY(32px); transition: opacity 900ms var(--out) var(--rv-d, 0ms), transform 1200ms var(--out) var(--rv-d, 0ms); }   /* fade starts fast so the count is seen from its first numbers */
+  .rv.rv--stat.is-in { transform: none; }
+}
+
+/* FEEDBACK AND CHANGES (Deron, 2026-11-27): what customers said beside what we changed in response, joined by an arrow.
+   Two columns, Item title headings, no rules. On phones each change sits under its feedback. */
+.wrap > .text + .changes, .wrap > .subblock + .changes { margin-top: var(--gap-visual); }   /* 64 whatever comes before it (Deron, 2026-11-27) */
+.changes-head, .changes-rows > li { display: grid; grid-template-columns: 48px minmax(0, 1fr) 48px minmax(0, 1fr); align-items: baseline; }
+.changes-head > :first-child { grid-column: 1 / 3; }   /* starts on the numbers' edge (Deron, 2026-11-27) */
+.changes-head > :last-child { grid-column: 4; }
+/* numbered like the ranked lists: 01, 02... in the accent mono */
+.changes-rows { counter-reset: change; }
+.changes-rows > li { counter-increment: change; }
+.changes-rows > li::before { content: counter(change, decimal-leading-zero); grid-column: 1; font-family: var(--font-mono); font-size: var(--t-label); line-height: var(--lh-label); color: var(--accent); font-variant-numeric: tabular-nums; }
+.band--night .changes-rows > li::before { color: var(--accent-night); }
+.changes-rows { list-style: none; margin: 24px 0 0; padding: 0; display: grid; row-gap: 32px; }
+.changes-rows .body { margin: 0; }
+.changes-arrow { justify-self: center; color: var(--accent); font-family: var(--font-text); font-size: var(--t-item-title); line-height: 1; }
+.band--night .changes-arrow { color: var(--accent-night); }
+@media (max-width: 768px) {
+  .changes-head { display: none; }
+  .changes-rows > li { grid-template-columns: 40px 24px minmax(0, 1fr); row-gap: 8px; }
+  .changes-rows .body { grid-column: 2 / -1; }
+  .changes-arrow { grid-column: 2; justify-self: start; }
+  .changes-rows .changes-to { grid-column: 3; }
+}
+
+/* FULL SIZE (Deron, 2026-11-27): images open in a lightbox, videos go full screen. */
+.shot { position: relative; }
+.is-zoom { cursor: zoom-in; }
+.is-zoom:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
+.vfs { position: absolute; right: 16px; bottom: 16px; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0;
+  border-radius: var(--r); background: color-mix(in srgb, var(--ink) 72%, transparent); color: var(--sheet); cursor: pointer; opacity: 0;
+  transition: opacity 300ms var(--soft), background-color 200ms var(--soft); }
+.has-vfs:hover .vfs, .vfs:focus-visible { opacity: 1; }
+.vfs:hover { background: var(--ink); }
+.vfs:focus-visible { outline: 2px solid var(--sheet); outline-offset: 2px; }
+.vfs svg { width: 20px; height: 20px; }
+@media (hover: none) { .vfs { opacity: 1; } }
+@media (max-width: 768px) { .vfs { right: 8px; bottom: 8px; } }
+.lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: color-mix(in srgb, var(--ink) 92%, transparent); cursor: zoom-out; }
+.lb[open] { display: grid; place-items: center; }
+.lb::backdrop { background: color-mix(in srgb, var(--ink) 92%, transparent); }
+.lb img { max-width: 100%; max-height: calc(100vh - 48px); width: auto; height: auto; object-fit: contain; border-radius: var(--r); }
+.lb-x { position: absolute; top: 16px; right: 16px; height: 44px; padding: 0 16px; border: 0; border-radius: var(--r); background: var(--sheet); color: var(--ink);
+  font-family: var(--font-text); font-size: var(--t-ui); font-weight: 600; cursor: pointer; }
+
+/* NUMBERS (Deron, 2026-11-27): every numbered item on the case studies uses the same number: mono, label size, accent.
+   .rank is the shared class; .grid--num, .dv-rank and .changes-rows draw the same number with a counter. */
+.rank { font-family: var(--font-mono); font-size: var(--t-label); line-height: var(--lh-label); color: var(--accent); font-variant-numeric: tabular-nums; }
+.band--night .rank { color: var(--accent-night); }
