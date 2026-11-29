@@ -33,7 +33,9 @@
     btn.setAttribute('aria-controls', links.id); btn.setAttribute('aria-expanded', 'false'); btn.setAttribute('aria-label', 'Menu');
     btn.innerHTML = '<i></i><i></i>';
     links.after(btn);
-    nav.classList.add('has-menu');
+    /* switch to the phone menu without animating: its closed state would otherwise fade out over the page on load */
+    nav.classList.add('has-menu', 'no-anim');
+    requestAnimationFrame(() => requestAnimationFrame(() => nav.classList.remove('no-anim')));
     const set = (on) => {
       open = on && phone.matches;
       nav.classList.toggle('is-open', open);

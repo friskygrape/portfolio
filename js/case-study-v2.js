@@ -170,6 +170,17 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
       '0123456789'.split('').forEach(dg => { nums.forEach(sp => { sp.textContent = sp.dataset.to.replace(/\d/g, dg); }); const w = r.getBoundingClientRect().width; if (w > best) { best = w; wide = dg; } });
       nums.forEach(sp => { sp.textContent = sp.dataset.to.replace(/\d/g, wide); });
       st.style.minWidth = Math.ceil(r.getBoundingClientRect().width) + 'px';
+      /* and its tallest height: on phones a before → after stat can wrap partway through the count (Optik's 200 → 2,500+),
+         which pushed everything below down mid-count. Reserving the final height keeps the page still. */
+      st.style.minHeight = '';
+      /* if the finished stat breaks after its arrow, keep that break for the whole count so the number doesn't hop between lines */
+      const nw = st.querySelector('.nw');
+      if (nw) {
+        st.classList.remove('is-split'); nums.forEach(sp => { sp.textContent = sp.dataset.to; });
+        st.classList.toggle('is-split', nw.getBoundingClientRect().top > st.getBoundingClientRect().top + 4);
+      }
+      const tall = [wide, ...'0123456789'.split('')].reduce((h, dg) => { nums.forEach(sp => { sp.textContent = sp.dataset.to.replace(/\d/g, dg); }); return Math.max(h, st.getBoundingClientRect().height); }, 0);
+      nums.forEach(sp => { sp.textContent = sp.dataset.to; }); st.style.minHeight = Math.ceil(Math.max(tall, st.getBoundingClientRect().height)) + 'px';
       nums.forEach((sp, i) => { sp.textContent = now[i]; });
     };
     nums.forEach(sp => { sp.textContent = (0).toFixed((sp.dataset.to.split('.')[1] || '').length); });   /* starts on the same 0 the count begins with (0, 0.0) */
@@ -308,4 +319,50 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
     charts.forEach(c => io.observe(c));
   };
   document.readyState === 'complete' ? start() : addEventListener('load', start, { once: true });
+})();
+
+/* Support chat (Optik): plays out like a live conversation when it scrolls into view. Each message first shows as a small
+   typing bubble with bouncing dots, then the bubble grows into the full message and its text fades in. The agent speaks first,
+   then the customer's three replies follow one after another. Reduced motion shows the whole chat at once. */
+(function () {
+  if (!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.querySelectorAll('.chat').forEach(chat => {
+    const bubbles = [...chat.querySelectorAll('.bubble')];
+    if (!bubbles.length) return;
+    const dots = document.createElement('span');
+    dots.className = 'chat-typing'; dots.setAttribute('aria-hidden', 'true');
+    dots.innerHTML = '<i></i><i></i><i></i>';
+    chat.append(dots);
+    const DW = 72, DH = 44;   /* the typing bubble's size, matching .chat-typing */
+    /* each bubble's clip: its full shape, and the small typing bubble in its tail corner, with the same corner radii */
+    const shape = () => bubbles.forEach(b => {
+      const cs = getComputedStyle(b), w = b.offsetWidth, h = b.offsetHeight, right = b.classList.contains('bubble--agent');
+      const r = [cs.borderTopLeftRadius, cs.borderTopRightRadius, cs.borderBottomRightRadius, cs.borderBottomLeftRadius].join(' ');
+      const top = Math.max(0, h - DH), side = Math.max(0, w - DW);
+      b.style.setProperty('--clip-full', `inset(0 0 0 0 round ${r})`);
+      b.style.setProperty('--clip-typing', right ? `inset(${top}px 0 0 ${side}px round ${r})` : `inset(${top}px ${side}px 0 0 round ${r})`);
+    });
+    chat.classList.add('chat--armed');
+    shape(); addEventListener('resize', shape);
+    if (document.fonts) document.fonts.ready.then(shape);
+    const wait = ms => new Promise(r => setTimeout(r, ms));
+    const play = async () => {
+      await wait(250);
+      for (const [i, b] of bubbles.entries()) {
+        const right = b.classList.contains('bubble--agent');
+        dots.classList.toggle('is-right', right);
+        dots.style.top = (b.offsetTop + b.offsetHeight - DH) + 'px';
+        dots.style.left = right ? (b.offsetLeft + b.offsetWidth - DW) + 'px' : b.offsetLeft + 'px';
+        b.classList.add('is-typing'); dots.classList.add('is-on');
+        await wait(500);   /* typing; the whole chat finishes within 4s (Deron, 2026-11-28) */
+        dots.classList.remove('is-on');
+        b.classList.add('is-on');   /* the typing bubble grows into the message */
+        if (i < bubbles.length - 1) await wait(300);
+      }
+    };
+    const io = new IntersectionObserver(es => {
+      if (es.some(e => e.isIntersecting)) { io.disconnect(); play(); }
+    }, { threshold: 0.6 });
+    io.observe(chat);
+  });
 })();

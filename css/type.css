@@ -5,7 +5,7 @@
    Twelve roles, named by what the text does. Nothing outside them.
      role           class           desktop / phone (768px and below)   face, weight, leading, tracking
      Display        .display        clamp(44px, 8.4vw, 120px)           Radio Canada Big 600, 1.04, -0.04em
-     Page title     .page-title     76 / 36                             Radio Canada Big 600, 1.04, -0.035em
+     Page title     .page-title     76 / 44                             Radio Canada Big 600, 1.04, -0.035em
      Heading        .heading        48 / 32                             Radio Canada Big 600, 1.15, -0.025em
      Subheading     .subheading     32 / 24                             Radio Canada Big 600, 1.15, -0.02em
      Item title     .item-title     20 / 18                             Radio Canada Big 600, 1.35, 0
@@ -68,7 +68,8 @@
 }
 @media (max-width: 768px) {
   :root {
-    --t-page-title: 36px; --t-heading: 32px; --t-subheading: 24px; --t-item-title: 18px;
+    --t-page-title: 44px;   /* was 36: leads the section headings (32) more clearly on phones (Deron, 2026-11-28) */
+    --t-heading: 32px; --t-subheading: 24px; --t-item-title: 18px;
     --t-lead: 20px; --t-body: 16px; --t-caption: 16px; --t-label: 14px; --t-stat: 64px; --t-quote: 18px;
   }
 }

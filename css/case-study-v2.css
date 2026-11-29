@@ -18,6 +18,7 @@
   --body:   #55554F;
   --quiet:  #6B6B65;   /* the TOC's inactive items (round-1 value) */
   --line:   #D4D4D0;
+  --chat-bubble: #F0F0EE;   /* the customer's chat bubbles (Optik), lighter than --line so the text reads clearly */
   --night:  #141413;
   --night-body: #A3A39D;
   --night-line: #32322F;
@@ -324,7 +325,7 @@ a { color: inherit; }
   .more-grid { grid-template-columns: 1fr; gap: 40px; }
   .toc a { font-size: 14px; }
   .variant { top: 80px; right: 50%; transform: translateX(50%); }
-  .band--hero { padding-top: 152px; }
+  .band--hero { padding-top: 104px; }   /* the 56px nav plus 48px, the phone section gap (Deron, 2026-11-28; was 152px, room for the retired glass nav and A/B switch) */
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 
@@ -381,8 +382,30 @@ ul.list > li.body, ul.list > li { margin: 0; }   /* the grid gap is the only spa
 .chat { display: flex; flex-direction: column; gap: 12px; }
 .chat .bubble { max-width: 58%; padding: 14px 20px; border-radius: 8px; }
 .chat .bubble--agent { align-self: flex-end; background: #4B286D; color: #FFFFFF; border-bottom-right-radius: 2px; }
-.chat .bubble--customer { align-self: flex-start; background: var(--line); color: var(--ink); border-bottom-left-radius: 2px; }
+.chat .bubble--customer { align-self: flex-start; background: var(--chat-bubble); color: var(--ink); border-bottom-left-radius: 2px; }   /* a light grey so the text reads clearly (Deron, 2026-11-28; was --line) */
 @media (max-width: 768px) { .chat .bubble { max-width: 85%; } }
+/* replies from the same person sit close together, and only the last one in a run keeps the tail corner (Deron, 2026-11-28) */
+.chat .bubble--customer + .bubble--customer { margin-top: -4px; }   /* 8px between replies */
+.chat .bubble--customer:has(+ .bubble--customer) { border-bottom-left-radius: 8px; }
+/* the chat plays out like a live conversation (Deron, 2026-11-28): each bubble first shows as a small typing bubble,
+   then grows into the message and the text fades in. js/case-study-v2.js arms it only when motion is allowed.
+   Every bubble keeps its place from the start, so nothing below moves. */
+.chat { position: relative; }
+.chat--armed .bubble { opacity: 0; transform: scale(0.85); clip-path: var(--clip-typing); color: transparent;
+  transition: opacity 300ms var(--soft), transform 550ms var(--out), clip-path 750ms var(--out), color 500ms var(--soft); }   /* the whole chat plays within 4s (Deron, 2026-11-28) */
+.chat--armed .bubble--agent { transform-origin: 100% 100%; }
+.chat--armed .bubble--customer { transform-origin: 0 100%; }
+.chat--armed .bubble.is-typing { opacity: 1; transform: none; }
+.chat--armed .bubble.is-on { opacity: 1; transform: none; clip-path: var(--clip-full); transition-delay: 0ms, 0ms, 0ms, 250ms; }
+.chat--armed .bubble--agent.is-on { color: #FFFFFF; }
+.chat--armed .bubble--customer.is-on { color: var(--ink); }
+.chat-typing { position: absolute; display: flex; align-items: center; justify-content: center; gap: 5px; width: 72px; height: 44px; opacity: 0; transition: opacity 150ms var(--soft); pointer-events: none; }
+.chat-typing.is-on { opacity: 1; transition-duration: 200ms; }
+.chat-typing i { width: 7px; height: 7px; border-radius: 50%; background: var(--quiet); animation: chat-dot 0.9s ease-in-out infinite; }
+.chat-typing.is-right i { background: #FFFFFF; }
+.chat-typing i:nth-child(2) { animation-delay: 0.12s; }
+.chat-typing i:nth-child(3) { animation-delay: 0.24s; }
+@keyframes chat-dot { 0%, 60%, 100% { transform: none; opacity: 0.45; } 30% { transform: translateY(-4px); opacity: 1; } }
 
 /* retention charts (Onboarding): the original SVG charts, restyled; static bars */
 .charts { display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--gap-visual) var(--gap-tile); }
@@ -512,6 +535,7 @@ ul.list > li.body, ul.list > li { margin: 0; }   /* the grid gap is the only spa
 .stat-band .dv-chans { gap: 0; container-type: inline-size; }
 .stat-band .stat { white-space: nowrap; }   /* a stat never breaks across lines */
 @media (max-width: 768px) { .stat-band .stat.stat--range { white-space: normal; } .stat--range .nw { white-space: nowrap; } }   /* phones: a before → after stat may break after the arrow */
+.stat--range.is-split .nw { display: block; }   /* set by the count-up when the finished stat breaks after its arrow: the break holds while it counts */
 .stat-band .dv-chan { display: flex; flex-direction: column; align-items: center; padding: 0; text-align: center; }
 .stat-band .dv-chan .stat { --k: 0; align-self: stretch; margin: 0; color: transparent; -webkit-text-fill-color: transparent;
   background: linear-gradient(90deg, var(--g1), var(--g2) 25%, var(--g3) 50%, var(--g2) 75%, var(--g1)) 0 0 / 200cqw 100% repeat-x;

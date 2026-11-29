@@ -117,6 +117,7 @@ nav.nav.is-night :focus-visible { outline-color: #FFFFFF; }
     opacity: 0; visibility: hidden; pointer-events: none; transform: translateY(-8px);
     transition: opacity 0.3s var(--nav-soft), transform 0.45s var(--nav-out), visibility 0s linear 0.3s;
   }
+  nav.nav.no-anim .nav-links, nav.nav.no-anim .nav-toggle i { transition: none; }   /* the first frame after the script sets up the menu */
   nav.nav.is-open .nav-links { opacity: 1; visibility: visible; pointer-events: auto; transform: none; transition: opacity 0.3s var(--nav-soft), transform 0.45s var(--nav-out), visibility 0s; }
   nav.nav.has-menu.has-menu .nav-links a {
     padding: 20px 0; border-bottom: 1px solid var(--nav-line); color: var(--nav-ink);

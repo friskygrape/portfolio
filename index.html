@@ -493,14 +493,6 @@
     .foot-top { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; color: var(--ink); }
     .foot-top:hover .arrow { transform: translateY(-4px); }
 
-    /* ════════ REVIEW ONLY: option switcher ════════ */
-    .acc { position: fixed; left: 16px; bottom: 16px; z-index: 30; display: none; font-size: var(--t-ui); font-weight: 500; line-height: 1.5; align-items: center; gap: 4px; padding: 4px; border-radius: 12px; background: var(--ink); color: var(--night-body); border: 1px solid var(--night-line); }
-    .acc.is-live { display: flex; }
-    .acc button { height: 44px; padding: 0 16px; border-radius: 8px; color: #FFFFFF; }
-    .acc button[aria-pressed="true"] { background: #FFFFFF; color: var(--ink); }
-    .acc .acc-sep { width: 1px; height: 28px; margin: 0 8px; background: var(--night-line); }
-    [data-opt] .acc .is-flo-sep { display: block; }
-    [data-opt="2"] .acc .is-tex, [data-opt="2"] .acc .acc-sep:not(.is-flo-sep), [data-opt="3"] .acc .is-tex, [data-opt="3"] .acc .acc-sep:not(.is-flo-sep), [data-opt="4"] .acc .is-tex, [data-opt="4"] .acc .acc-sep:not(.is-flo-sep) { display: none; }
 
     /* ════════ RESPONSIVE ════════ */
     @media (max-width: 1279px) {
@@ -655,8 +647,6 @@
 </footer>
 
 
-<!-- Review only: compare the two landing options. Not part of the design. -->
-<div class="acc" role="group" aria-label="Landing option (review only)"></div>
 
 <script>
 (() => {
@@ -1387,39 +1377,8 @@
     document.addEventListener('visibilitychange', play);
   })();
 
-  /* ── Review only: the two landing options ── */
-  (() => {
-    const OPTS = [['1', 'Option 1: textured form'], ['2', 'Option 2: soft field'], ['3', 'Option 3: two soft scarves'], ['4', 'Option 4: alternating depth']];
-    const bar = $('.acc'), q = new URLSearchParams(location.search);
-    let saved = null, savedTex = null; try { saved = localStorage.getItem('a2-opt'); savedTex = localStorage.getItem('a2-tex'); } catch (e) {}
-    /* Option 1 only: three textures for the same form, the recommended one first */
-    const TEX = [['1', 'Texture A'], ['2', 'Texture B'], ['3', 'Texture C']];
-    const FLO = [['6', 'Flourish 6'], ['4', 'Flourish 4'], ['5', 'Flourish 5'], ['1', 'Flourish 1'], ['2', 'Flourish 2'], ['3', 'Flourish 3']];
-    const applyTex = (id) => {
-      const k = ['1', '2', '3'].includes(id) ? id : '1';
-      field.setTex(+k); try { localStorage.setItem('a2-tex', k); } catch (e) {}
-      $$('button.is-tex', bar).forEach((b) => b.setAttribute('aria-pressed', b.dataset.tex === k));
-    };
-    const apply = (id) => {
-      const i = Math.max(0, OPTS.findIndex((o) => o[0] === id));
-      field.setOpt(i); document.documentElement.dataset.opt = OPTS[i][0]; try { localStorage.setItem('a2-opt', OPTS[i][0]); } catch (e) {}
-      $$('button:not(.is-tex)', bar).forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === OPTS[i][0]));
-    };
-    if (false) {   /* review switcher off on the real page */
-      OPTS.forEach(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.dataset.id = id; b.textContent = name; b.addEventListener('click', () => apply(id)); bar.appendChild(b); });
-      const sep = document.createElement('span'); sep.className = 'acc-sep'; bar.appendChild(sep);
-      TEX.forEach(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'is-tex'; b.dataset.tex = id; b.textContent = name; b.addEventListener('click', () => applyTex(id)); bar.appendChild(b); });
-      const sep2 = document.createElement('span'); sep2.className = 'acc-sep is-flo-sep'; bar.appendChild(sep2);
-      FLO.forEach(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'is-flo'; b.dataset.flo = id; b.textContent = name; b.addEventListener('click', () => { window.__flourish(id); $$('button.is-flo', bar).forEach((x) => x.setAttribute('aria-pressed', x.dataset.flo === id)); }); bar.appendChild(b); });
-      $$('button.is-flo', bar).forEach((x) => x.setAttribute('aria-pressed', x.dataset.flo === (q.get('flourish') || '6')));
-      const sep3 = document.createElement('span'); sep3.className = 'acc-sep is-flo-sep'; bar.appendChild(sep3);
-      [['1', 'Entrance 1'], ['2', 'Entrance 2'], ['3', 'Entrance 3']].forEach(([id, name]) => { const b = document.createElement('button'); b.type = 'button'; b.className = 'is-enter'; b.textContent = name; b.setAttribute('aria-pressed', (['1', '2', '3'].includes(q.get('enter')) ? q.get('enter') : '1') === id); b.addEventListener('click', () => { const u = new URL(location.href); u.searchParams.set('enter', id); location.href = u.toString(); }); bar.appendChild(b); });
-      bar.classList.add('is-live');
-    }
-    /* Option 1, Texture A on load unless the link asks for another: localStorage is shared by every board on this origin */
-    apply(q.get('opt') || '4');                                     /* round 18: Deron's choice, Option 4 */
-    applyTex(q.get('tex') || '1');
-  })();
+  /* The ribbon: Option 4 (alternating depth) with Texture A, Deron's choice (round 18). The review switcher that compared the options is gone. */
+  field.setOpt(3); field.setTex(1);
 
 })();
 </script>
