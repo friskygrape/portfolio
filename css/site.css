@@ -198,94 +198,10 @@ nav.is-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotat
 }
 
 /* ════════════════════════════════════════════════════════
-   TEXT STYLES
-   Standard naming used across the whole site.
-   Apply directly to elements: <h1 class="h1">, <p class="lead">.
-   Sizes scale to mobile via the :root @media block above.
+   TEXT STYLES: retired (2026-11-25). The type roles live in css/type.css
+   (Portfolio/CLAUDE.md "Design system"). The old .display/.h1-.h5/.lead/.body-lg/
+   .body/.label/.overline/.caption/.tag classes are gone.
    ════════════════════════════════════════════════════════ */
-
-/* Headings — Geist heading font */
-.display, .h1, .h2, .h3, .h4 {
-  font-family: var(--font-heading);
-  color: var(--charcoal);
-}
-.display {
-  font-size: var(--text-display);
-  font-weight: var(--weight-extrabold);
-  line-height: var(--leading-tight);
-  letter-spacing: var(--tracking-tightest);
-}
-.h1 {
-  font-size: var(--text-h1);
-  font-weight: var(--weight-medium);
-  line-height: 1.2;
-  letter-spacing: 0em;
-}
-.h2 {
-  font-size: var(--text-h2);
-  font-weight: var(--weight-medium);
-  line-height: 1.4;
-  letter-spacing: -0.02em;
-}
-.h3 {
-  font-size: var(--text-h3);
-  font-weight: var(--weight-medium);
-  line-height: 1.4;
-  letter-spacing: 0em;
-}
-.h4 {
-  font-size: var(--text-h4);
-  font-weight: var(--weight-medium);
-  line-height: 1.2;
-  letter-spacing: 0.01em;
-  margin-bottom: 8px;
-}
-
-/* Body styles — Open Sans (inherited from body) */
-.lead {
-  font-size: var(--text-lead);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-normal);
-}
-.body-lg {
-  font-size: var(--text-body-lg);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-normal);
-  letter-spacing: 0em;
-}
-
-.body {
-  font-size: var(--text-body);
-  font-weight: var(--weight-regular);
-  line-height: var(--leading-normal);
-}
-.label {
-  font-family: var(--font-heading);
-  font-size: var(--text-h4);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-normal);
-}
-.overline {
-  font-size: var(--text-overline);
-  font-weight: var(--weight-semibold);
-  line-height: var(--leading-normal);
-  letter-spacing: var(--tracking-widest);
-  text-transform: uppercase;
-}
-.caption {
-  font-family: var(--font-body);
-  font-size: var(--text-caption);
-  font-weight: var(--weight-semibold);
-  line-height: 1.8;
-  letter-spacing: 0em;
-}
-.tag {
-  font-family: var(--font-heading);
-  font-size: var(--text-tag);
-  font-weight: var(--weight-semibold);
-  line-height: 1.2;
-  letter-spacing: 0em;
-}
 
 /* Colour utilities */
 .color-primary   { color: var(--color-primary);   }
@@ -748,7 +664,7 @@ nav.is-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotat
 
 /* ── Sections (Overview / Challenge / etc.) ──────────── */
 .cs-section { margin-bottom: 120px; scroll-margin-top: 80px; }
-.h5, .cs-section h5 {
+.cs-section h5 {
   font-family: var(--font-heading);
   font-size: 18px;
   font-weight: var(--weight-medium);
@@ -1858,7 +1774,6 @@ nav.is-open .nav-hamburger span:nth-child(3) { transform: translateY(-7px) rotat
 }
 /* Caption h4 sits tight to the image above it */
 .cs-section .cs-placeholder + h4,
-.cs-section .cs-placeholder + .h4 { margin-top: 16px; }
 /* More separation before the next image/grid after copy */
 .cs-section p + .cs-placeholder,
 .cs-section p + .cs-2col,

@@ -6,6 +6,7 @@
   <title>About · Deron Li</title>
   <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/type.css">
   <link rel="stylesheet" href="css/nav.css">
   <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
   <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
@@ -33,21 +34,15 @@
       --ground: #EEEEEC;
       --sheet: #FFFFFF;
       --well: #E2E2DF;
-      --ink: #121212;
+      --ink: #212121;
       --body: #55554F;
       --line: #D4D4D0;
       --night-body: #A3A39D;
       --accent: #4D00C0; --accent-night: #A27BFF;
       --g1: #2E0091; --g2: #5B0FE0; --g3: #C24BEA; --g4: #F3D7F5;   /* the ribbon's four colours, light to deep (index.html) */
 
-      --font-display: 'Radio Canada Big', 'Helvetica Neue', Arial, sans-serif;
-      --font-text: 'Radio Canada', 'Helvetica Neue', Arial, sans-serif;
-      --t-label: 16px;
-      --t-body: 18px;
-      --t-lead: 24px;
-      --t-title: 32px;
-      --t-head: clamp(36px, 4.4vw, 64px);
-      --t-display: clamp(44px, 8.4vw, 120px);   /* the homepage display size */
+      /* fonts and type sizes: css/type.css */
+      --cap-main: 31.2px;   /* his own Polaroid's handwritten caption (component, not a type role) */
 
       /* NEW spacing (Deron, 2026-11-22: tighten About, and make the spacing reusable).
          A base scale, then role tokens that say what each gap is for. Rules use the role tokens,
@@ -66,6 +61,7 @@
       --gap: 24px;
       --nav-h: 64px;
       --r: 8px;
+      --btn-min: 224px;   /* every CTA button is at least this wide, label and icon centred (Deron, 2026-11-28) */
       --print: #FBFAF7;                         /* NEW: the Polaroid's paper, a clean, slightly warm white */
       /* NEW: the prints' contact shading, asked for by Deron for the Polaroids (an exception to the
          no-shadow rule). Two layers under each print, like the tool stickers on AI x Design:
@@ -99,15 +95,9 @@
 
     .wrap { width: min(var(--max), calc(100% - var(--gutter) * 2)); margin: 0 auto; }
     .grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--gap); }
-    .arrow { width: 20px; height: 20px; flex: none; transition: transform 0.4s var(--out); }
+    .arrow { width: 20px; height: 20px; flex: none; transition: transform 0.4s var(--out), color 0.3s var(--soft); }   /* the arrow's colour fades with the button fill */
 
-    /* ════════ TEXT STYLES (role names, for the coming styleguide) ════════ */
-    .t-display { color: var(--ink); font-family: var(--font-display); font-size: var(--t-display); font-weight: 600; line-height: 1.04; letter-spacing: -0.04em; }
-    .t-head { color: var(--ink); font-family: var(--font-display); font-size: var(--t-head); font-weight: 600; line-height: 1.05; letter-spacing: -0.035em; text-wrap: balance; }
-    .t-sub { color: var(--ink); font-family: var(--font-display); font-size: var(--t-lead); font-weight: 600; line-height: 1.2; letter-spacing: -0.02em; }
-    .t-lead { font-size: var(--t-lead); line-height: 1.4; text-wrap: pretty; }
-    .t-body { font-size: var(--t-body); line-height: 1.5; text-wrap: pretty; }
-    .label { font-family: var(--font-text); font-size: var(--t-label); font-weight: 500; line-height: 1.5; }
+    /* ════════ TEXT: the type roles in css/type.css ════════ */
 
     /* ════════ REVEAL (the homepage's rv-t) ════════ */
     .js .rv-t { opacity: 0; transform: translateY(20px); }
@@ -133,12 +123,12 @@
     .hello .ln { display: inline-block; white-space: nowrap; }
     .js .hello > span { transform: translateY(116%); }
     .js .hello.in > span { transform: none; transition: transform 0.9s var(--drum); }
-    .intro { margin-top: var(--gap-text); color: var(--ink); }
+    .intro { margin-top: var(--gap-text); }   /* the Lead role colour, --body, as on every page (Deron, 2026-11-28; was ink) */
 
     .pair { display: grid; grid-template-columns: 1fr; row-gap: var(--gap-item); margin-top: var(--gap-group); }   /* stacked: Beyond Design, then What's Next */
     .pair h2 { margin-bottom: var(--gap-heading); }
     .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--gap-item); }
-    .btn { display: inline-flex; align-items: center; gap: 12px; height: 56px; padding: 0 24px; border-radius: var(--r); background: var(--ink); color: var(--sheet); font-weight: 600; transition: background-color 0.3s var(--soft); }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: var(--btn-min); height: 56px; padding: 0 24px; border-radius: var(--r); background: var(--ink); color: var(--sheet); font-family: var(--font-text); font-size: var(--t-ui); font-weight: 600; line-height: 1.5; transition: background-color 0.3s var(--soft); }
     .btn .arrow { color: var(--accent-night); }
     .btn:hover { background: var(--accent); }
     .btn:hover .arrow { color: var(--sheet); transform: translate(4px, -4px); }
@@ -159,7 +149,7 @@
        --ry the tilt toward the pointer, --tx and --ty a small drift toward it. Only transform
        and opacity change while a print moves. The size never changes. */
     .side { grid-column: 8 / 13; justify-self: end; width: min(100%, calc((100svh - var(--nav-h) - 112px) * 0.752)); container-type: inline-size; }
-    .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw; }
+    .wall { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 2.4cqw; font-size: var(--t-ui); line-height: 1.5; }   /* the base the handwritten captions scale from */
     .print { --h: 0; --rx: 0deg; --ry: 0deg; --tx: 0px; --ty: 0px; --depth: var(--print-depth);
              grid-column: var(--c); grid-row: var(--r); position: relative; z-index: 1; isolation: isolate; display: block; aspect-ratio: 88 / 118; text-align: center; cursor: default; -webkit-tap-highlight-color: transparent;
              perspective: 700px; }
@@ -198,7 +188,7 @@
     .cap.is-id { flex-direction: column; } .cap.is-id > span { white-space: nowrap; }
     /* Caveat draws small for its size, so captions run about 30% larger than the text around them */
     .cap { font-size: 1.25em; font-weight: 600 !important; line-height: 0.95 !important; }
-    .print.is-main .cap { font-family: var(--font-marker); font-size: calc(var(--t-lead) * 1.3); font-weight: 600; letter-spacing: 0; }
+    .print.is-main .cap { font-family: var(--font-marker); font-size: var(--cap-main); font-weight: 600; letter-spacing: 0; }
 
     /* keyboard focus: the print lifts (the script) and gets a ring. Colour is never touched. */
     .print:focus-visible { outline: none; }
@@ -211,12 +201,12 @@
     /* ════════ RESPONSIVE ════════ */
     /* a laptop screen (940px tall or less): tighter space so the page still reads as one screen */
     @media (min-width: 1025px) and (max-height: 940px) {
-      :root { --t-lead: 20px; --gap-text: var(--space-3); --gap-item: var(--space-4); --gap-group: var(--space-5); }
+      :root { --cap-main: 26px; --gap-text: var(--space-3); --gap-item: var(--space-4); --gap-group: var(--space-5); }
       .about { padding: calc(var(--nav-h) + 12px) 0 12px; }
       .side { width: min(100%, calc((100svh - var(--nav-h) - 80px) * 0.752)); }
     }
     @media (max-width: 1024px) {
-      :root { --gutter: 32px; --t-title: 24px; }
+      :root { --gutter: 32px; }
       .about { display: block; min-height: 0; padding: calc(var(--nav-h) + 32px) 0 72px; }
       .about-in { display: flex; flex-direction: column; align-items: stretch; }
       .words { display: contents; }
@@ -226,9 +216,7 @@
     }
     @media (max-width: 768px) {
       .btn { display: flex; justify-content: center; width: 100%; }   /* CTAs full width on phones (Deron, 2026-11-23) */
-      :root { --gutter: 16px; --gap: 16px; --t-lead: 20px; --nav-h: 56px; --gap-label: var(--space-2); --gap-section: var(--space-7); }
-      body { font-size: 16px; }
-      .t-body { font-size: 16px; }
+      :root { --gutter: 16px; --gap: 16px; --nav-h: 56px; --gap-label: var(--space-2); --gap-section: var(--space-7); }
       .about { padding: calc(var(--nav-h) + 24px) 0 56px; }
       .side { width: 100%; margin: var(--gap-section) 0 0; }
       .wall { font-size: 12px; line-height: 1.25; gap: 2cqw; }
@@ -258,23 +246,23 @@
   <div class="wrap grid about-in">
 
     <div class="words">
-      <h1 class="hello t-display"><span><span class="ln">Hey,</span> <span class="ln">I'm Deron!</span></span></h1>
+      <h1 class="hello display"><span><span class="ln">Hey,</span> <span class="ln">I'm Deron!</span></span></h1>
 
       <!-- Deron's copy, verbatim -->
-      <p class="intro t-lead rv-t" style="--d: 200ms">I believe good design starts with understanding the people you're designing for through empathy, research, and validation.</p>
+      <p class="intro lead rv-t" style="--d: 200ms">I believe good design starts with understanding the people you're designing for through empathy, research, and validation.</p>
 
       <div class="pair">
         <section class="rv-t" style="--d: 380ms" aria-labelledby="beyond-title">
-          <h2 class="t-sub" id="beyond-title">Beyond Design</h2>
+          <h2 class="subheading" id="beyond-title">Beyond Design</h2>
           <!-- Deron's copy, verbatim, plain body text -->
-          <p class="t-body">Outside of design, I've played tennis for 20 years and coached for 10. These days, you'll find me colour grading, crocheting, travelling, learning about aviation through flight simulators, or using Claude Code to build personal projects.</p>
+          <p class="body">Outside of design, I've played tennis for 20 years and coached for 10. These days, you'll find me colour grading, crocheting, travelling, learning about aviation through flight simulators, or using Claude Code to build personal projects.</p>
         </section>
 
         <section class="rv-t" style="--d: 460ms" aria-labelledby="next-title">
-          <h2 class="t-sub" id="next-title">What's Next</h2>
+          <h2 class="subheading" id="next-title">What's Next</h2>
           <!-- Deron's copy, verbatim -->
-          <p class="t-body">I'm currently exploring roles where I can tackle problems, collaborate with thoughtful teams, and keep learning. If you're building something challenging and meaningful, let's talk!</p>
-          <div class="actions label">
+          <p class="body">I'm currently exploring roles where I can tackle problems, collaborate with thoughtful teams, and keep learning. If you're building something challenging and meaningful, let's talk!</p>
+          <div class="actions">
             <a class="btn" href="https://www.linkedin.com/in/deronli/" target="_blank" rel="noopener">LinkedIn <svg class="arrow ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/><path class="out" d="M14.5 4H20v5.5M20 4l-9 9"/></svg></a>
           </div>
         </section>
@@ -284,9 +272,9 @@
     <!-- The wall: a 3 x 3 grid. --c and --r are a print's column and row, --i is its turn to arrive.
          The five small prints are stand-ins from the repo, to swap for his own photos and clips. -->
     <div class="side">
-      <div class="wall label" role="group" aria-label="Photo wall. Point at a print, tap it or tab to it to enlarge it.">
+      <div class="wall" role="group" aria-label="Photo wall. Point at a print, tap it or tab to it to enlarge it.">
         <figure class="print is-main" style="--i: 0">
-          <span class="print-in"><span class="shot"><img src="images/about/deron.avif" alt="Deron Li, smiling, in a denim shirt" /></span><span class="cap is-id"><span>Me,</span> <span>9 Years of Product Design</span> <span>Toronto, Canada</span></span></span>
+          <span class="print-in"><span class="shot"><img src="images/about/deron.avif" alt="Deron Li, smiling, in a denim shirt" /></span><span class="cap is-id"><span>Me,</span> <span>9+ Years of Product Design</span> <span>Toronto, Canada</span></span></span>
         </figure>
 
         <button type="button" class="print" style="--c: 3; --r: 1; --i: 1" aria-label="Crocheted Coffee Cup Pig: a crocheted pig keychain sitting in a striped cup.">
