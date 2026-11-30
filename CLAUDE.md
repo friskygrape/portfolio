@@ -41,7 +41,7 @@ Old AI page versions (`ai-fun.html`, v2, the v3 layout prototypes) are archived 
 | Display | `.display` | The large statement on a main page hero (Homepage, About, AI x Design). Never on case studies. |
 | Page title | `.page-title` | Names the page (case study titles, Motion Design title). One per page. |
 | Heading | `.heading` | Opens a section ("Selected Work", "Understanding Agent Workflows…"). |
-| Subheading | `.subheading` | Opens a subsection inside a section. Also the case-study titles on the homepage's Selected Work cards, and About's Beyond Design and What's Next (Deron, 2026-11-27). |
+| Subheading | `.subheading` | Opens a subsection inside a section. Also the case-study titles on the homepage's Selected Work cards, About's Beyond Design and What's Next (Deron, 2026-11-27), and the AI x Design project titles, to match the homepage cards (Deron, 2026-11-29). |
 | Item title | `.item-title` | Names a card or list item (pain points, More Projects cards). |
 | Lead | `.lead` | Intro or summary paragraph, larger than body. |
 | Body | `.body` | Running text. |
@@ -76,6 +76,7 @@ The old names (`.h1`–`.h5`, `.body-lg`, `.overline`, `.title`, `.sub`, `t-*`, 
 ## Copy rules
 
 - **Never change user-written text** (sentences, punctuation, structure) without explicit permission. If a layout change requires touching copy, flag it first: "To do X I'd need to adjust this text — is that OK?"
+- **Exception: keep copy consistent without asking (Deron, 2026-11-29).** When Deron changes a piece of copy (a title, a name, a term), carry the same change to every other place it appears on the site (page titles, `<title>` tags, link labels, aria-labels, cards) in the same session, and say what was updated. Don't ask first.
 - **Always review copy with the `copywriter` skill** before it goes on a page (Deron, 2026-11-21). It must be professional and grammatically correct. The old `ux-writer` skill is gone, its rules now live in `copywriter`.
 - Use **Canadian spelling** for colour, behaviour, centre. American -ize/-yze spellings (prioritizing, analyzing, organized) are fine and stay (Deron, 2026-11-27).
 - **No em dashes (—).** Rewrite the sentence.

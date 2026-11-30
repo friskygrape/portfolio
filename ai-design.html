@@ -970,9 +970,12 @@
     .e-cap { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
     .e-head { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; }
     .e-title {
-      margin: 0; color: var(--nv-ink); text-wrap: pretty;   /* type: .item-title */
+      margin: 0; color: var(--nv-ink); text-wrap: pretty;   /* type: .subheading */
     }
     .e-text { margin: 12px 0 0; }
+    /* desktop-only title break (Deron, 2026-11-29): "Motion Design / Subagents and Skills" */
+    .e-nw { white-space: nowrap; }   /* Safari's text-wrap: pretty split the second line */
+    @media (max-width: 999px) { .e-br { display: none; } .e-nw { white-space: normal; } }   /* below 1000px the column is too narrow for "Subagents and Skills" on one line */
     /* tags and the link flow as one wrapped line set */
     .e-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 20px; }
     .e-meta .nv-tags { display: contents; }
@@ -1058,14 +1061,14 @@
     </div>
     <div class="e-grid">
       <article class="e-case e-case--ag">
-        <a class="e-hit" href="motion-design.html" aria-label="Open Motion Design Subagents &amp; Skills"></a>
+        <a class="e-hit" href="motion-design.html" aria-label="Open Motion Design Subagents and Skills"></a>
         <div class="e-film"><div class="e-vid e-reel" data-reel><video class="is-on" muted playsinline preload="metadata" poster="images/ai/kept-promo-poster.webp" aria-label="A promo for Kept, a fictional finance app: a 3D phone, rendered in Blender by the Brand and Motion Design Agent, focuses on its net worth, cash flow and savings goal tiles"><source src="images/ai/kept-promo-short.webm" type="video/webm"><source src="images/ai/kept-promo-short.mp4" type="video/mp4"></video><video muted playsinline preload="none" poster="images/ai/my-little-assistant-poster.jpg" aria-label="A preview of My Little Assistant, a cozy 3D film about Claude Code helping with my design process"><source src="images/ai/my-little-assistant.webm" type="video/webm"><source src="images/ai/my-little-assistant.mp4" type="video/mp4"></video></div></div>
-        <div class="e-cap"><h3 class="e-title item-title">Motion Design Subagents &amp; Skills</h3><div class="e-copy"><p class="e-text body">I love motion design and the subtle details that bring an interface to life. To bridge the gap, I started developing custom subagents and skills for Claude Code to automate motion work that would otherwise take days or weeks to build manually.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Blender</span><span class="nv-tag label">Remotion</span><span class="nv-tag label">ElevenLabs</span></div></div></div></div>
+        <div class="e-cap"><h3 class="e-title subheading">Motion Design <br class="e-br"><span class="e-nw">Subagents and Skills</span></h3><div class="e-copy"><p class="e-text body">I love motion design and the subtle details that bring an interface to life. To bridge the gap, I started developing custom subagents and skills for Claude Code to automate motion work that would otherwise take days or weeks to build manually.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Blender</span><span class="nv-tag label">Remotion</span><span class="nv-tag label">ElevenLabs</span></div></div></div></div>
       </article>
       <article class="e-case e-case--elm">
         <a class="e-hit" href="https://friskygrape.github.io/extra-life-mart/" target="_blank" rel="noopener" aria-label="Play Extra Life Mart in a new tab"></a>
         <div class="e-film"><video class="js-loop-video e-vid" muted loop playsinline preload="none" poster="images/ai/extra-life-mart-poster.webp" aria-label="Extra Life Mart gameplay: open the shop, fill a customer's order, sell from the shelves, count back change, buy a new snack licence and order stock for tomorrow"><source src="images/ai/extra-life-mart.webm" type="video/webm"><source src="images/ai/extra-life-mart.mp4" type="video/mp4"></video></div>
-        <div class="e-cap"><div class="e-head"><h3 class="e-title item-title">Extra Life Mart</h3><span class="nv-pill label">In progress</span></div><div class="e-copy"><p class="e-text body">Frustrated by mobile app stores packed with aggressive ads and monetization loops, I wanted to build something pure: a cozy, free browser game where you play a beachfront shop owner managing inventory, stocking shelves, and serving customers.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Google Gemini</span><span class="nv-tag label">Phaser</span><span class="nv-tag label">TypeScript</span></div></div></div></div>
+        <div class="e-cap"><div class="e-head"><h3 class="e-title subheading">Extra Life Mart</h3><span class="nv-pill label">In progress</span></div><div class="e-copy"><p class="e-text body">Frustrated by mobile app stores packed with aggressive ads and monetization loops, I wanted to build something pure: a cozy, free browser game where you play a beachfront shop owner managing inventory, stocking shelves, and serving customers.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Google Gemini</span><span class="nv-tag label">Phaser</span><span class="nv-tag label">TypeScript</span></div></div></div></div>
       </article>
     </div>
   </section>
@@ -1090,7 +1093,7 @@
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/research-poster.webp"><source src="images/ai/process/research.webm" type="video/webm"><source src="images/ai/process/research.mp4" type="video/mp4"></video></div>
         </div>
-        <p class="nv-card-text body">When I am diving into a new space, I use AI to quickly cut through the industry jargon, map out the competitive landscape, and audit existing product experiences.</p>
+        <p class="nv-card-text body">When I'm diving into a new space, I use <strong class="nv-tool-name">Claude Code</strong> with a <strong class="nv-tool-name">Research Skill</strong> to learn the domain, study competitors and audit existing product experiences. It also gathers design inspiration that I accept or reject, with notes on why each piece does or doesn't work for my project.</p>
       </article>
 
       <!-- Planning & Validation -->
@@ -1105,7 +1108,7 @@
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/planning-poster.webp"><source src="images/ai/process/planning.webm" type="video/webm"><source src="images/ai/process/planning.mp4" type="video/mp4"></video></div>
         </div>
-        <p class="nv-card-text body">I treat AI as a collaborator and have it poke holes in my early ideas. I made my own <strong class="nv-tool-name">PM Skill</strong> and use it with <strong class="nv-tool-name">Claude Code</strong>'s <strong class="nv-tool-name">Plan mode</strong> to talk through complex logic and evaluate my direction, which helps me catch edge cases and blind spots before I commit.</p>
+        <p class="nv-card-text body">Early on, I treat AI as a collaborator that pokes holes in my ideas. My <strong class="nv-tool-name">PM Skill</strong>, paired with <strong class="nv-tool-name">Plan Mode</strong>, helps me talk through product direction and complex logic, then find blockers or edge cases I haven't considered.</p>
       </article>
 
       <!-- Writing -->
@@ -1135,7 +1138,7 @@
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/wireframes-poster.webp"><source src="images/ai/process/wireframes.webm" type="video/webm"><source src="images/ai/process/wireframes.mp4" type="video/mp4"></video></div>
         </div>
-        <p class="nv-card-text body">I use <strong class="nv-tool-name">Claude Code</strong> alongside the <strong class="nv-tool-name">Figma MCP</strong> to integrate AI directly into my design canvas. It lets me instantly map out my thoughts, structure user flows, and generate early wireframes to validate the information architecture.</p>
+        <p class="nv-card-text body"><strong class="nv-tool-name">Claude Code</strong> and the <strong class="nv-tool-name">Figma MCP</strong> bring AI directly into my design canvas. It lets me instantly map out my thoughts, structure user flows, and generate early wireframes to validate the information architecture.</p>
       </article>
 
       <!-- Prototyping -->
@@ -1150,7 +1153,7 @@
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/prototyping-poster.webp"><source src="images/ai/process/prototyping.webm" type="video/webm"><source src="images/ai/process/prototyping.mp4" type="video/mp4"></video></div>
         </div>
-        <p class="nv-card-text body">I use <strong class="nv-tool-name">Cursor</strong> and <strong class="nv-tool-name">Claude Code</strong> to build robust, functional prototypes. Baking in real logic and design tokens allows for genuine user testing and creates a seamless translation from design to code, all while managing my changes and live updates via <strong class="nv-tool-name">GitHub</strong>.</p>
+        <p class="nv-card-text body"><strong class="nv-tool-name">Cursor</strong> and <strong class="nv-tool-name">Claude Code</strong> let me build prototypes in code with real logic and design tokens, so user testing feels genuine and the handoff to code is smoother. My <strong class="nv-tool-name">QA Skill</strong> then reviews the whole experience for visual, spelling, backend and responsive issues and suggests fixes, while <strong class="nv-tool-name">GitHub</strong> tracks every change.</p>
       </article>
 
       <!-- Data & Analytics -->
@@ -1165,7 +1168,7 @@
         <div class="nv-visual" aria-hidden="true">
           <div class="nv-frame"><video class="js-loop-video" muted loop playsinline preload="metadata" poster="images/ai/process/data-poster.webp"><source src="images/ai/process/data.webm" type="video/webm"><source src="images/ai/process/data.mp4" type="video/mp4"></video></div>
         </div>
-        <p class="nv-card-text body">I use AI to make sense of dense data. It quickly parses through test results and metrics to find the underlying user insights, turning raw information into clear validation for where the product should go next.</p>
+        <p class="nv-card-text body">AI helps me make sense of dense data. It quickly parses through test results and metrics to find the underlying user insights, turning raw information into clear validation for where the product should go next.</p>
       </article>
 
     </div>
