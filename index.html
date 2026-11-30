@@ -461,6 +461,8 @@
     .ai-over { color: #FFFFFF; }
     .ai-x { color: var(--accent-night); }
     .ai-h { margin-top: 16px; color: #FFFFFF; }   /* type: .heading */
+    /* desktop-only title break (Deron, 2026-11-29): "Designing with AI / as a Collaborator" */
+    @media (max-width: 959px) { .ai-br { display: none; } }   /* the text column is too narrow for "Designing with AI" on one line below 960px */
     .ai-sub { margin-top: 24px; max-width: 26em; color: var(--night-body); }   /* type: .lead */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: var(--btn-min); height: 56px; margin-top: 32px; padding: 0 24px; border-radius: var(--r); background: #FFFFFF; color: var(--ink); font-family: var(--font-text); font-size: var(--t-ui); font-weight: 600; line-height: 1.5; transition: background-color 0.3s var(--soft), color 0.3s var(--soft); }
     .btn:hover { background: var(--accent); color: #FFFFFF; }   /* hover: brand purple with white text, like the footer and About buttons */
@@ -617,8 +619,8 @@
     <div class="wrap grid ai-in">
       <div class="ai-copy">
         <p class="ai-over label rv-t">AI <span class="ai-x">x</span> Design</p>
-        <h2 class="ai-h heading rv-t" id="ai-title" style="--d: 60ms">AI Is Part of How I Design Now</h2>
-        <p class="ai-sub lead rv-t" style="--d: 140ms">Side projects I built with AI, and the workflow I use from research to prototype.</p>
+        <h2 class="ai-h heading rv-t" id="ai-title" style="--d: 60ms">Designing with AI <br class="ai-br">as a Collaborator</h2>
+        <p class="ai-sub lead rv-t" style="--d: 140ms">A peek at how I use AI in my design process, and the side projects I&rsquo;ve built with it.</p>
         <a class="btn rv-t" style="--d: 220ms" href="ai-design.html">Visit AI x Design <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
       <a class="stage rv-pop" href="ai-design.html" aria-label="Visit AI x Design">
