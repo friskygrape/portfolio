@@ -930,7 +930,7 @@
       min-width: 0; color: var(--nv-body);
       padding: 28px; border: 1px solid transparent; border-radius: var(--r); background: var(--nv-card);   /* no outline, like the process cards (Deron, 2026-11-28, trial) */
     }
-    .e-case--elm { grid-template-columns: minmax(0, 1fr) 500px; }
+    .e-case--flip { grid-template-columns: minmax(0, 1fr) 500px; }
     /* The whole card is the link: it lifts on hover and settles a little when pressed. Uses `translate`,
        not transform, so it never fights the scroll build's inline transform. A soft shadow grows under it
        as it lifts (asked for by Deron, the same shadow as the process cards' hover). */
@@ -952,7 +952,7 @@
     .nv-lb-close:hover { background: rgba(255, 255, 255, 0.1); }
     .nv-lb-close:focus-visible { outline: 2px solid var(--white); outline-offset: 2px; }
     .nv-lb-close svg { width: 16px; height: 16px; }
-    .e-case--elm .e-shot, .e-case--elm .e-film { order: 2; }
+    .e-case--flip .e-shot, .e-case--flip .e-film { order: 2; }
 
     /* Media windows */
     /* Both projects share one window: 16:9, same border and fill */
@@ -997,8 +997,8 @@
 
     @media (max-width: 900px) {
       .e-grid { width: calc(100% - 32px); gap: 20px; }
-      .e-case, .e-case--elm { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 20px; }
-      .e-case--elm .e-shot, .e-case--elm .e-film { order: 0; }
+      .e-case, .e-case--flip { grid-template-columns: minmax(0, 1fr); row-gap: 20px; padding: 20px; }
+      .e-case--flip .e-shot, .e-case--flip .e-film { order: 0; }
     }
     @media (prefers-reduced-motion: reduce) {
       .e-case, .e-film, .e-shot, .e-cap, .e-vid, .e-img { transform: none !important; opacity: 1 !important; clip-path: none !important; will-change: auto; }
@@ -1065,10 +1065,15 @@
         <div class="e-film"><div class="e-vid e-reel" data-reel><video class="is-on" muted playsinline preload="metadata" poster="images/ai/kept-promo-poster.webp" aria-label="A promo for Kept, a fictional finance app: a 3D phone, rendered in Blender by the Brand and Motion Design Agent, focuses on its net worth, cash flow and savings goal tiles"><source src="images/ai/kept-promo-short.webm" type="video/webm"><source src="images/ai/kept-promo-short.mp4" type="video/mp4"></video><video muted playsinline preload="none" poster="images/ai/my-little-assistant-poster.jpg" aria-label="A preview of My Little Assistant, a cozy 3D film about Claude Code helping with my design process"><source src="images/ai/my-little-assistant.webm" type="video/webm"><source src="images/ai/my-little-assistant.mp4" type="video/mp4"></video></div></div>
         <div class="e-cap"><h3 class="e-title subheading">Motion Design <br class="e-br"><span class="e-nw">Subagents and Skills</span></h3><div class="e-copy"><p class="e-text body">I love motion design and the subtle details that bring an interface to life. To bridge the gap, I started developing custom subagents and skills for Claude Code to automate motion work that would otherwise take days or weeks to build manually.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Blender</span><span class="nv-tag label">Remotion</span><span class="nv-tag label">ElevenLabs</span></div></div></div></div>
       </article>
-      <article class="e-case e-case--elm">
+      <article class="e-case e-case--flip">
+        <a class="e-hit" href="eat-me.html" aria-label="Open Eat Me"></a>
+        <div class="e-shot"><img class="e-img" src="images/ai/eat-me-screens.webp" alt="Five screens from Eat Me: My Foods, reading a receipt, Review Receipt, a recipe that uses food close to its date, and a food's details" width="1920" height="1000" loading="lazy" decoding="async"></div>
+        <div class="e-cap"><div class="e-head"><h3 class="e-title subheading">Eat Me</h3><span class="nv-pill label">In progress</span></div><div class="e-copy"><p class="e-text body">Eat Me is an AI kitchen assistant that digitizes your kitchen to monitor food freshness and track the money lost to food waste. Its recipe agent searches reputable sources for recipes built around whatever is expiring first.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Claude API</span><span class="nv-tag label">Expo</span><span class="nv-tag label">React Native</span></div></div></div></div>
+      </article>
+      <article class="e-case e-case--ag">
         <a class="e-hit" href="https://friskygrape.github.io/extra-life-mart/" target="_blank" rel="noopener" aria-label="Play Extra Life Mart in a new tab"></a>
         <div class="e-film"><video class="js-loop-video e-vid" muted loop playsinline preload="none" poster="images/ai/extra-life-mart-poster.webp" aria-label="Extra Life Mart gameplay: open the shop, fill a customer's order, sell from the shelves, count back change, buy a new snack licence and order stock for tomorrow"><source src="images/ai/extra-life-mart.webm" type="video/webm"><source src="images/ai/extra-life-mart.mp4" type="video/mp4"></video></div>
-        <div class="e-cap"><div class="e-head"><h3 class="e-title subheading">Extra Life Mart</h3><span class="nv-pill label">In progress</span></div><div class="e-copy"><p class="e-text body">Frustrated by mobile app stores packed with aggressive ads and monetization loops, I wanted to build something pure: a cozy, free browser game where you play a beachfront shop owner managing inventory, stocking shelves, and serving customers.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Google Gemini</span><span class="nv-tag label">Phaser</span><span class="nv-tag label">TypeScript</span></div></div></div></div>
+        <div class="e-cap"><div class="e-head"><h3 class="e-title subheading">Extra Life Mart</h3></div><div class="e-copy"><p class="e-text body">Frustrated by mobile app stores packed with aggressive ads and monetization loops, I wanted to build something pure: a cozy, free browser game where you play a beachfront shop owner managing inventory, stocking shelves, and serving customers.</p><div class="e-meta"><div class="nv-tags "><span class="nv-tag label">Claude Code</span><span class="nv-tag label">Google Gemini</span><span class="nv-tag label">Phaser</span><span class="nv-tag label">TypeScript</span></div></div></div></div>
       </article>
     </div>
   </section>
