@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Eat Me · Deron Li</title>
+  <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="images/favicon-16x16.png">
+  <link rel="shortcut icon" href="images/favicon.ico">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R2R3N4KR2"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-8R2R3N4KR2');
+  </script>
+  <link rel="preload" href="fonts/radio-canada-big-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/radio-canada-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/geist-mono-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/nav.css">
+  <link rel="stylesheet" href="css/type.css">
+  <link rel="stylesheet" href="css/case-study-v2.css">
+  <link rel="stylesheet" href="css/tool-stickers.css">
+  <style>
+    /* Eat Me runs on the shared case-study template (css/case-study-v2.css + js/case-study-v2.js), like Motion Design.
+       Only what this page has and the others don't is here (2026-12-01). */
+    /* phone screens three across, each a screenshot with a Caption title under it. Below 768px they scroll sideways. */
+    .embed { aspect-ratio: 16 / 9; }
+    .visual > figcaption { margin-top: var(--gap-para); }
+    .embed iframe { display: block; width: 100%; height: 100%; border: 0; }
+    /* the tools row (css/tool-stickers.css + js/tool-stickers.js), as on Motion Design: under the summary */
+    .band--hero .text > .tools { margin-top: var(--gap-meta); }
+    .band--hero { overflow-x: clip; }   /* the sticker canvas bleeds past its row for the fly-in: never let it widen the page */
+    .tool-row { display: grid; grid-template-columns: repeat(6, 104px); justify-content: start; gap: 0 8px; margin: 0 0 0 -4px; }
+    .tool-row .tt-name { color: var(--ink); }
+    @media (max-width: 768px) { .tool-row { grid-template-columns: repeat(3, 104px); gap: 24px 8px; } }
+    /* Phone rows: three across on wider screens. At 768px and below, where the screens no longer fit, each row becomes
+       the case-study carousel (count and arrows above, swipe or tap through), as Deron asked on 2026-12-02. */
+    .phones { margin: 0; }
+    .phones .carousel-bar { display: none; }
+    .phones .carousel-track { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap-tile); }
+    .phones figure { margin: 0; min-width: 0; }
+    .phones .shot { border: 1px solid var(--line); }
+    .phones .shot img { display: block; aspect-ratio: 9 / 20; object-fit: cover; }
+    .phones .caption-title { margin: var(--gap-para) 0 0; }
+    .phones .caption-title + .caption { margin-top: 4px; }   /* as in the carousel captions */
+    .phones--grid .carousel-track { row-gap: var(--gap-visual); }
+    @media (max-width: 768px) {
+      .phones .carousel-bar { display: flex; margin: 0 0 var(--gap-para); }
+      .phones .carousel-track { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 72%; row-gap: 0; gap: var(--gap-slide);
+        overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+      .phones .carousel-track::-webkit-scrollbar { display: none; }
+      .phones .slide { scroll-snap-align: start; }
+      .phones { --peek: 40px; }   /* the next screen fades in at the edge, like the other carousels */
+      .phones.at-end .carousel-track { -webkit-mask-image: none; mask-image: none; }
+    }
+  </style>
+  <script>/* text starts hidden when it will animate in, so a refresh never flashes it; a safety net shows everything if the script fails */
+    if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) { document.documentElement.classList.add('rv-pre'); setTimeout(() => document.documentElement.classList.remove('rv-pre'), 4000); }</script>
+</head>
+<body>
+
+<nav class="nav" aria-label="Main">
+  <div class="wrap nav-in">
+    <a class="nav-logo" href="index.html">Deron Li</a>
+    <div class="nav-links label"><a href="index.html#work">Work</a><a href="ai-design.html" aria-current="page">AI x Design</a><a href="about.html">About</a></div>
+  </div>
+</nav>
+
+<main>
+
+  <aside class="cs-rail" aria-label="On this page">
+    <div class="cs-toc">
+      <a class="toc-back" href="ai-design.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>AI x Design</a>
+      <ul>
+        <li><a class="toc-link" href="#summary"><span class="toc-num">01</span>Summary</a></li>
+        <li><a class="toc-link" href="#concept"><span class="toc-num">02</span>Concept</a></li>
+        <li><a class="toc-link" href="#product"><span class="toc-num">03</span>Product</a></li>
+        <li><a class="toc-link" href="#process"><span class="toc-num">04</span>Process</a></li>
+        <li><a class="toc-link" href="#prototyping"><span class="toc-num">05</span>Prototyping</a></li>
+        <li><a class="toc-link" href="#constraints"><span class="toc-num">06</span>Constraints</a></li>
+        <li><a class="toc-link" href="#whats-next"><span class="toc-num">07</span>What's Next</a></li>
+      </ul>
+    </div>
+  </aside>
+
+  <!-- ═══ 01 Summary ═══ -->
+  <header class="band band--sheet band--hero" id="summary">
+    <div class="wrap">
+      <div class="text">
+        <h1 class="page-title">Eat Me</h1>
+        <p class="body">Eat Me is an AI kitchen assistant that digitizes your kitchen to monitor food freshness and track the money lost to food waste. It scans your grocery receipts, imports your food into the app and logs each item's best-before date. As an item nears expiration, Eat Me sends a reminder to use it before it spoils, while a recipe agent searches reputable sources for recipes built around whatever is expiring first. I designed Eat Me and built it in code.</p>
+        <div class="tools" role="group" aria-label="Tools" data-stickers="images/eat-me/tool-stickers/"><div class="tt-stage"><ul class="tool-row">
+          <li class="tt-item" style="--i:0"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/claude-code.svg" alt="" width="48" height="48" decoding="async" style="left:8.50%;top:8.48%;width:82.91%;height:82.91%"></span><span class="tt-name caption">Claude Code</span></li>
+          <li class="tt-item" style="--i:1"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/claude.svg" alt="" width="48" height="48" decoding="async" style="left:13.57%;top:13.28%;width:73.28%;height:73.28%"></span><span class="tt-name caption">Claude API</span></li>
+          <li class="tt-item" style="--i:2"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/cursor.svg" alt="" width="48" height="48" decoding="async" style="left:14.48%;top:14.65%;width:70.94%;height:70.94%"></span><span class="tt-name caption">Cursor</span></li>
+          <li class="tt-item" style="--i:3"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/react-native.svg" alt="" width="48" height="48" decoding="async" style="left:11.91%;top:11.82%;width:76.37%;height:76.37%"></span><span class="tt-name caption">React Native</span></li>
+          <li class="tt-item" style="--i:4"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/expo.svg" alt="" width="48" height="48" decoding="async" style="left:15.62%;top:15.70%;width:68.95%;height:68.95%"></span><span class="tt-name caption">Expo</span></li>
+          <li class="tt-item" style="--i:5"><span class="tt-slot"><img class="tt-mark" src="images/ai/tools/sticker/marks/android-studio.svg" alt="" width="48" height="48" decoding="async" style="left:10.64%;top:10.58%;width:78.61%;height:78.61%"></span><span class="tt-name caption">Android Studio</span></li>
+        </ul></div></div>
+      </div>
+      <div class="visual phones" data-carousel>
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>03</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Eat Me screens">
+          <figure class="slide"><div class="shot"><img src="images/eat-me/groups-1.webp" alt="My Foods: a segmented filter for All, Pantry, Fridge and Freezer, then Upcoming and Still Good sections listing foods with a food-group icon, days left and where each is stored" width="720" height="1600" /></div><figcaption><p class="caption-title">My Foods</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/review-complete-top.webp" alt="Review Receipt: the store name and address, the receipt total with a check mark, and the foods ready to save with where each is stored and its best-before date" width="720" height="1600" /></div><figcaption><p class="caption-title">Review Receipt</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/recipes-photo.webp" alt="Recipes: a photo of penne with meat sauce, a recipe that uses three of your foods, led by lean ground beef that is best before today" width="720" height="1600" /></div><figcaption><p class="caption-title">Recipes</p></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══ 02 Concept ═══ -->
+  <section class="band band--ground" id="concept">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow label"><span class="num">02</span><span class="name">Concept</span></p>
+        <h2 class="heading">Putting a Price on the Food We Throw Out</h2>
+        <p class="body">Eat Me started as my thesis project in design school in 2016. Bringing it to life was my chance to learn how to build with agents and make them part of both the product and my process.</p>
+        <p class="body">Food goes bad at the back of the fridge and it's easy to forget what you paid for it. Eat Me gives your food a voice, reminding you to eat what you bought and keep the money you spent on it.</p>
+      </div>
+      <figure class="visual"><div class="shot embed"><iframe src="https://player.vimeo.com/video/195260983?dnt=1&autoplay=0&muted=0&loop=0&autopause=1" title="Eat Me thesis pitch from 2016" allow="fullscreen; picture-in-picture" referrerpolicy="strict-origin-when-cross-origin" loading="lazy"></iframe></div>
+        <figcaption><p class="caption-title">My 2016 Thesis Pitch</p></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ═══ 03 Product ═══ -->
+  <section class="band band--sheet" id="product">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow label"><span class="num">03</span><span class="name">Product</span></p>
+        <h2 class="heading">What I Built</h2>
+      </div>
+      <ul class="grid grid--num" role="list">
+        <li class="item"><h3 class="item-title">Scan a Receipt</h3><p class="body">Taking a photo of a grocery receipt brings the food and your expenses into the app. Claude Vision reads it through the Claude API.</p></li>
+        <li class="item"><h3 class="item-title">Organize Your Foods</h3><p class="body">Each food gets a best-before date from Health Canada and USDA guidelines, based on the item and where you store it. You can change any date to match the label.</p></li>
+        <li class="item"><h3 class="item-title">Eat It before It Spoils</h3><p class="body">A recipe agent checks your kitchen, finds web recipes built around what's about to spoil and suggests them to you.</p></li>
+        <li class="item"><h3 class="item-title">Track Your Losses</h3><p class="body">Mark each food as eaten or wasted to see how much food you threw out and the money you lost, by week, month or year.</p></li>
+      </ul>
+      <div class="visual phones" data-carousel>
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>03</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Eat Me flows">
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/eat-me/eat-me-flow-scan.mp4" poster="images/eat-me/eat-me-flow-scan-poster.webp" width="720" height="1600" muted loop playsinline preload="none" aria-label="Starting from an empty kitchen, a receipt is photographed, the assistant reads it, Review Receipt lists 15 foods with a matching total, and saving returns to My Foods with the foods under Upcoming and Still Good"></video></div><figcaption><p class="caption-title">Scanning a Receipt</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/eat-me/eat-me-flow-recipes.mp4" poster="images/eat-me/eat-me-flow-recipes-poster.webp" width="720" height="1600" muted loop playsinline preload="none" aria-label="On Recipes, the assistant checks the kitchen and searches recipe sites, returns two recipes with photos, one is opened and scrolled, and Open the Original leads to the recipe's page on its source site"></video></div><figcaption><p class="caption-title">Finding Recipes</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><video class="lazy-video" data-src="images/eat-me/eat-me-flow-waste.mp4" poster="images/eat-me/eat-me-flow-waste-poster.webp" width="720" height="1600" muted loop playsinline preload="none" aria-label="On My Foods, two foods past their date are swiped left and marked 100% and 25% wasted, two are swiped right as eaten, then Expenses shows the amount wasted this month"></video></div><figcaption><p class="caption-title">Tracking Waste</p></figcaption></figure>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 04 Process ═══ -->
+  <section class="band band--ground" id="process">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow label"><span class="num">04</span><span class="name">Process</span></p>
+        <h2 class="heading">Designing It in Code</h2>
+        <p class="body">I used Claude Code to design and build Eat Me.</p>
+      </div>
+      <ul class="grid grid--num" role="list">
+        <li class="item"><h3 class="item-title">Research</h3><p class="body">A design inspiration skill captured references from real apps for each open question: the brand direction, how to show spending and how to use food colour.</p></li>
+        <li class="item"><h3 class="item-title">Mock in HTML</h3><p class="body">A designer subagent drew each direction as an HTML mock. Ten directions became one over four rounds, before any app code changed.</p></li>
+        <li class="item"><h3 class="item-title">Build in Code</h3><p class="body">The chosen direction went straight into code as a working app I could test. Five builder subagents built the screens in parallel.</p></li>
+        <li class="item"><h3 class="item-title">QA and Review</h3><p class="body">A QA subagent runs an app QA skill on the emulator. A design reviewer checks the same screenshots against the design system.</p></li>
+      </ul>
+      <div class="visual phones phones--grid" data-carousel>
+        <div class="carousel-bar">
+          <p class="carousel-count label" aria-live="polite"><b data-cur>01</b> / <span data-total>03</span></p>
+          <div class="carousel-btns">
+            <button type="button" data-prev aria-label="Previous image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg></button>
+            <button type="button" data-next aria-label="Next image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg></button>
+          </div>
+        </div>
+        <div class="carousel-track" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Screens built in code">
+          <figure class="slide"><div class="shot"><img src="images/eat-me/groups-1.webp" alt="My Foods: foods grouped into Upcoming and Still Good, each with its days left and where it is stored" width="720" height="1600" loading="lazy" decoding="async" /></div><figcaption><p class="caption-title">My Foods</p><p class="caption">Your kitchen, sorted by what to eat first.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/scan-reading.webp" alt="Scan a Receipt: the assistant reading the receipt, with a progress bar on step 1 of 2" width="720" height="1600" loading="lazy" decoding="async" /></div><figcaption><p class="caption-title">Scan a Receipt</p><p class="caption">The assistant reads every line of a grocery receipt.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/review-complete-top.webp" alt="Review Receipt: the store and receipt total with a check mark, and 15 foods ready to save with their prices, where each is stored and its best-before date" width="720" height="1600" loading="lazy" decoding="async" /></div><figcaption><p class="caption-title">Review Receipt</p><p class="caption">The foods from the receipt, ready to save.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/itemdetail-light-1.webp" alt="Item Detail for baby spinach: 2 days left, a Health Canada note on how long leafy greens keep, where it is stored, and Wasted and Eaten buttons" width="720" height="1600" loading="lazy" decoding="async" /></div><figcaption><p class="caption-title">Item Detail</p><p class="caption">How long a food keeps, where it's stored and where its date comes from.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/recipes-photo.webp" alt="Recipes: a photo of penne with meat sauce, a recipe that uses three of your foods, led by lean ground beef that is best before today" width="720" height="1600" loading="lazy" decoding="async" /></div><figcaption><p class="caption-title">Recipes</p><p class="caption">Recipes the agent finds after checking your kitchen.</p></figcaption></figure>
+          <figure class="slide"><div class="shot"><img src="images/eat-me/expenses-losses.webp" alt="Expenses: $25.16 wasted in December, $0.94 less than November, and a bar showing 87% of finished food eaten and 13% wasted" width="720" height="1600" loading="lazy" decoding="async" /></div><figcaption><p class="caption-title">Expenses</p><p class="caption">How much food you threw out and what it cost.</p></figcaption></figure>
+        </div>
+      </div>
+      <div class="subblock">
+        <h3 class="subheading">The Stack</h3>
+        <ul class="list" role="list">
+          <li><p class="item-title">React Native and Expo</p><p class="body">One TypeScript codebase for the app, with Expo Router turning each screen file into a route.</p></li>
+          <li><p class="item-title">SQLite</p><p class="body">Every food, receipt and price stays on the phone.</p></li>
+          <li><p class="item-title">Reanimated</p><p class="body">Screen transitions, the sliding filter and items animating in.</p></li>
+          <li><p class="item-title">Claude API</p><p class="body">Claude Haiku and Claude Sonnet through the Anthropic SDK, for reading receipts and finding recipes.</p></li>
+          <li><p class="item-title">Claude Code</p><p class="body">Skills and subagents for research, mocks, building, QA and design review.</p></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══ 05 Prototyping ═══ -->
+  <section class="band band--sheet" id="prototyping">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow label"><span class="num">05</span><span class="name">Prototyping</span></p>
+        <h2 class="heading">Prototyping on the Emulator and My Phone</h2>
+        <p class="body">While I build, the app runs on an emulator from Android Studio so I can see and test the build. Claude Code can also go through the emulator, evaluate the flows, take screenshots and use a QA subagent to perform tests.</p>
+        <p class="body">I also use Expo Go so I can bring the build to my phone. I can test it in a real environment and use Eat Me in my daily life to see where it's doing well and where it needs improvement.</p>
+      </div>
+      <figure class="visual"><div class="shot"><video class="lazy-video" data-src="images/eat-me/eat-me-build-timelapse.mp4" poster="images/eat-me/eat-me-build-timelapse-poster.webp" width="1920" height="1110" muted loop playsinline preload="none" aria-label="A timelapse of building Eat Me: Claude Code changes the code in Cursor while the app reloads and is tapped through on the Android emulator"></video></div>
+        <figcaption><p class="caption-title">Building on the Emulator</p></figcaption></figure>
+      <figure class="visual"><div class="shot"><video class="lazy-video" data-src="images/eat-me/eat-me-phone-prototype.mp4" poster="images/eat-me/eat-me-phone-prototype-poster.webp" width="1280" height="720" muted loop playsinline preload="none" aria-label="Eat Me running on my phone: a real grocery receipt is photographed, the assistant reads it, the foods are reviewed and saved, and one is marked as wasted in My Foods"></video></div>
+        <figcaption><p class="caption-title">Testing on My Phone</p></figcaption></figure>
+    </div>
+  </section>
+
+  <!-- ═══ 06 Constraints ═══ -->
+  <section class="band band--ground" id="constraints">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow label"><span class="num">06</span><span class="name">Constraints</span></p>
+        <h2 class="heading">Keeping the API Bill Small</h2>
+        <p class="body">Every receipt scan and recipe search calls the Claude API, and every call costs money. So the app uses the smallest model that can do the job and skips any call it doesn't need.</p>
+      </div>
+      <ul class="grid grid--num" role="list">
+        <li class="item"><h3 class="item-title">The Smaller Model First</h3><p class="body">Claude Haiku reads receipts and finds recipes. Claude Sonnet, the larger and more expensive model, reads a receipt a second time only when the totals don't add up.</p></li>
+        <li class="item"><h3 class="item-title">Smaller Photos</h3><p class="body">Receipt photos are resized on the phone before they're sent, so each scan uses fewer tokens.</p></li>
+        <li class="item"><h3 class="item-title">Save and Reuse Recipes</h3><p class="body">The app saves recipe results and reuses them until the food in your kitchen changes or you ask for new ones.</p></li>
+        <li class="item"><h3 class="item-title">Test on Mock Data</h3><p class="body">QA runs on mock kitchens and sample receipts. The rule is zero real receipt scans and at most one real recipe search per session.</p></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══ 07 What's Next ═══ -->
+  <section class="band band--sheet" id="whats-next">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow label"><span class="num">07</span><span class="name">What's Next</span></p>
+        <h2 class="heading">A Work in Progress</h2>
+        <p class="body">Eat Me is still in active development. Each update improves how the app works and feels, and teaches me more about building with AI and having an agent in the product.</p>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script src="js/site-nav.js"></script>
+<script src="js/case-study-v2.js"></script>
+<script type="module" src="js/tool-stickers.js"></script>
+<script src="js/lazy-video.js" defer></script>
+</body>
+</html>

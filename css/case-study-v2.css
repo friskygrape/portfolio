@@ -723,6 +723,8 @@ ul.list > li.body, ul.list > li { margin: 0; }   /* the grid gap is the only spa
 .vfs:focus-visible { outline: 2px solid var(--sheet); outline-offset: 2px; }
 .vfs svg { width: 20px; height: 20px; }
 @media (hover: none) { .vfs { opacity: 1; } }
+.has-vfs.has-controls .vfs { opacity: 0; pointer-events: none; }   /* the browser's controls are up and have their own full screen button */
+.shot video:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
 @media (max-width: 768px) { .vfs { right: 8px; bottom: 8px; } }
 .lb { width: 100vw; height: 100vh; max-width: none; max-height: none; margin: 0; padding: 24px; border: 0; background: color-mix(in srgb, var(--ink) 92%, transparent); cursor: zoom-out; }
 .lb[open] { display: grid; place-items: center; }

@@ -232,7 +232,7 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
 })();
 
 /* Full size: an image opens large in a dialog on click (Escape or a click closes it), a video gets an expand button
-   that takes it full screen with the browser's own controls. Ported from the v1 template (js/case-study.js). */
+   that takes it full screen with the browser's own controls, and shows those controls on hover. Ported from the v1 template (js/case-study.js). */
 (function () {
   const main = document.querySelector('main');
   if (!main) return;
@@ -269,9 +269,20 @@ document.querySelectorAll('[data-carousel]').forEach(c => {
       if (go) { const r = go.call(v); if (r && r.catch) r.catch(() => { v.controls = false; }); }
       else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();   /* iPhone */
     });
-    const back = () => { if (document.fullscreenElement !== v && document.webkitFullscreenElement !== v) v.controls = false; };
-    document.addEventListener('fullscreenchange', back); document.addEventListener('webkitfullscreenchange', back);
-    v.addEventListener('webkitendfullscreen', () => { v.controls = false; });
+    /* Controls on hover (Deron, 2026-12-02): a mouse over the video shows the browser's controls (play, pause, scrub,
+       full screen) and hides them again on the way out. A tap on a touch screen turns them on, and the browser fades
+       them while it plays. Keyboard focus shows them too. The expand button steps aside while the controls are up. */
+    const fs = () => document.fullscreenElement === v || document.webkitFullscreenElement === v;
+    const on = () => { v.controls = true; m.classList.add('has-controls'); };
+    const off = () => { if (fs() || m.matches(':hover') || m.contains(document.activeElement) || m.dataset.touched) return; v.controls = false; m.classList.remove('has-controls'); };
+    v.tabIndex = 0;
+    m.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') on(); });
+    m.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') off(); });
+    m.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse' && !v.controls) { m.dataset.touched = '1'; on(); } });
+    v.addEventListener('focus', on);
+    v.addEventListener('blur', () => setTimeout(off));
+    document.addEventListener('fullscreenchange', off); document.addEventListener('webkitfullscreenchange', off);
+    v.addEventListener('webkitendfullscreen', off);
   });
 })();
 
