@@ -465,7 +465,7 @@
     @media (max-width: 959px) { .ai-br { display: none; } }   /* the text column is too narrow for "Designing with AI" on one line below 960px */
     .ai-sub { margin-top: 24px; max-width: 26em; color: var(--night-body); }   /* type: .lead */
     .btn { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: var(--btn-min); height: 56px; margin-top: 32px; padding: 0 24px; border-radius: var(--r); background: #FFFFFF; color: var(--ink); font-family: var(--font-text); font-size: var(--t-ui); font-weight: 600; line-height: 1.5; transition: background-color 0.3s var(--soft), color 0.3s var(--soft); }
-    .btn:hover { background: var(--accent); color: #FFFFFF; }   /* hover: brand purple with white text, like the footer and About buttons */
+    .btn:hover { background: var(--accent); color: #FFFFFF; }   /* hover: brand purple with white text, like the About buttons */
     .btn .arrow { color: var(--accent); }
     .btn:hover .arrow { color: #FFFFFF; transform: translateX(4px); }
     .stage { grid-column: 6 / 13; position: relative; display: block; aspect-ratio: 16 / 10; border-radius: var(--r); overflow: hidden; background: #E9E9E7; }
@@ -474,43 +474,19 @@
     .js .rv-pop { opacity: 0; transform: translateY(24px) scale(0.97); }
     .js .rv-pop.in { opacity: 1; transform: none; transition: opacity 0.5s var(--soft) var(--d, 0ms), transform 1s var(--out) var(--d, 0ms); }
 
-    /* ════════ CLOSE ════════ */
-    .foot { padding: 136px 0 32px; }
-    .foot-main { align-items: end; }
-    .foot-lead { grid-column: 1 / 8; }
-        .foot-cta { display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-width: var(--btn-min); height: 56px; margin-top: 32px; padding: 0 24px; border-radius: var(--r); background: var(--ink); color: #FFFFFF; font-family: var(--font-text); font-size: var(--t-ui); font-weight: 600; line-height: 1.5; transition: background-color 0.3s var(--soft); }
-    .foot-cta .arrow { color: var(--accent-night, #A27BFF); }   /* the standard 20px arrow, like every button */
-    .foot-cta:hover { background: var(--accent); }
-    .foot-cta:hover .arrow { color: #FFFFFF; transform: translate(4px, -4px); }
-    /* external link icon (opens another site): the box stays put and the arrow nudges out of it on hover */
-    .arrow.ext .out { transition: transform 0.3s var(--out); }
-    a:hover > .arrow.ext { transform: none; } a:hover > .arrow.ext .out { transform: translate(2px, -2px); }
-    .foot-links { grid-column: 9 / 13; }
-    .foot-links a { display: flex; align-items: center; justify-content: space-between; height: 72px; border-top: 1px solid var(--line); color: var(--ink); font-family: var(--font-display); font-size: var(--t-item-title); font-weight: 600; line-height: 1.5; letter-spacing: -0.02em; }   /* component: the close's text links, at the item-title size */
-    .foot-links li:last-child a { border-bottom: 1px solid var(--line); }
-    .foot-links .arrow { color: var(--accent); width: 24px; height: 24px; }
-    .foot-links a:hover .arrow { transform: translateX(8px); }
-    .foot-links a[target]:hover .arrow { transform: translate(4px, -4px); }
-    .foot-base { display: flex; align-items: center; justify-content: flex-end; margin-top: 96px; color: var(--body); font-size: var(--t-ui); font-weight: 500; line-height: 1.5; }
-    .foot-top { display: inline-flex; align-items: center; gap: 8px; padding: 12px 0; color: var(--ink); }
-    .foot-top:hover .arrow { transform: translateY(-4px); }
-
-
     /* ════════ RESPONSIVE ════════ */
     @media (max-width: 1279px) {
     }
     @media (max-width: 1024px) {
       :root { --gutter: 32px; }
       .ai-copy { grid-column: 1 / 6; }
-      .foot-lead { grid-column: 1 / 7; }
-      .foot-links { grid-column: 8 / 13; }
     }
     @media (max-width: 768px) {
       :root { --gutter: 16px; --gap: 16px; --nav-h: 56px; }
       /* the copy sits in the middle of the screen, not the middle of the space under the nav (Deron, 2026-11-23); the ribbon may run behind it */
       .hero-in { display: flex; align-items: center; padding: 24px 0 calc(var(--nav-h) + 24px); }
       .hero-copy { width: 100%; }
-      .btn, .foot-cta { display: flex; justify-content: center; width: 100%; }   /* CTAs full width on phones */
+      .btn { display: flex; justify-content: center; width: 100%; }   /* CTAs full width on phones */
       .role { margin-top: 12px; }
       .f1-sel b { font-size: 13px; }
       .hero-intro { margin-top: 20px; }
@@ -522,10 +498,6 @@
       .ai { padding: 88px 0; }
       .ai-in { display: block; }
       .stage { margin-top: 48px; aspect-ratio: 4 / 3; }
-      .foot { padding: 88px 0 24px; }
-      .foot-main { display: block; }
-      .foot-links { margin-top: 40px; }
-      .foot-base { margin-top: 56px; }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -633,23 +605,6 @@
 
 </main>
 
-<footer class="foot">
-  <div class="wrap">
-    <div class="grid foot-main">
-      <div class="foot-lead rv-t"><h2 class="foot-line heading">Let's Connect!</h2><a class="foot-cta" href="https://www.linkedin.com/in/deronli/" target="_blank" rel="noopener">LinkedIn <svg class="arrow ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 13.5V18a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4.5"/><path class="out" d="M14.5 4H20v5.5M20 4l-9 9"/></svg></a></div>
-      <ul class="foot-links rv-t" style="--d: 120ms">
-        <li><a href="ai-design.html">AI x Design <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-        <li><a href="about.html">About <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></li>
-      </ul>
-    </div>
-    <div class="foot-base">
-      <a class="foot-top" href="#top">Back to top <svg class="arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>
-    </div>
-  </div>
-</footer>
-
-
-
 <script>
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -688,7 +643,7 @@
   };
   const inout = (p) => p < 0.5 ? 4 * p * p * p : 1 - Math.pow(-2 * p + 2, 3) / 2;
 
-  /* ── Hero: the role line turns every 3.2s, letter by letter ── */
+  /* ── Hero: the role line turns letter by letter. In set 6 each role's turn is ROLE_MS plus its own `more` ── */
   (() => {
     const phrases = $$('.role-phrase'), hero = $('.hero');
     const ROLE_MS = 3600;                                  /* round 14: 3.2 s plus 0.4 s for the flourish */
@@ -766,7 +721,7 @@
          lead: ms after the last letter lands that the beat starts. pre: ms before the role's turn ends that its exit starts
          (the next role rolls in over the end of it). more: extra ms in this role's slot. free: false keeps the roll-in running. */
       6: {
-        design: { pre: 300, more: -600,   /* more -600: a 3.0 s turn, as it held still in the middle (Deron, 2026-11-22). 300: --f6-go, so the press is released exactly as the turn ends and the next role rolls in behind the line */
+        design: { pre: 300, more: -1300, lead: 0,   /* more -1300: a 2.3 s turn. The button rests about 0.4 s between its fill and its press, and the fill starts as the last letter lands (Deron, 2026-12-10: less standing still between beats, same animation speeds. Was 3.0 s). 300: --f6-go, so the press is released exactly as the turn ends and the next role rolls in behind the line */
           on: (m) => { const o = 0.1 * m.fs, bx = 0.16 * m.fs, W = m.x1 - m.x0 + bx * 2;   /* 0.16: --f6-btn-x */
             /* when the fill's edge (0.4 s on --inout, after 0.12 s) reaches each letter's middle: solve the curve for time */
             const B = (t, a, b) => 3 * (1 - t) * (1 - t) * t * a + 3 * (1 - t) * t * t * b + t * t * t, when = (p) => { let lo = 0, hi = 1; for (let n = 0; n < 24; n++) { const t = (lo + hi) / 2; if (B(t, 0, 1) < p) lo = t; else hi = t; } return B(lo, 0.65, 0.35); };
@@ -778,7 +733,7 @@
             layer.style.setProperty('--ship', f(ship) + 'px'); m.all.forEach((c) => c.style.setProperty('--ship', f(ship) + 'px'));   /* the whole line leaves as one */
             layer.style.setProperty('--slot-t', f(Math.min($('.role', title).getBoundingClientRect().top - tr.top, m.bl - m.cap - 0.16 * m.fs)) + 'px'); layer.classList.add('is-ship');   /* 0.16: --f6-btn-y */
             cls(m, 'x6-ship'); } },
-        build: { pre: 520, more: 300,
+        build: { pre: 520, more: -250,   /* a 3.35 s turn: the spark sweeps back about 0.3 s after the small star settles (2026-12-10, was 3.9 s) */
           on: (m) => { const sx = Math.min(m.x1 - 0.02 * m.fs, m.lw0 - 0.44 * m.fs), c1 = sx + 0.15 * m.fs, from = m.xa + 0.1 * m.fs;
             m.sx = sx; m.c1 = c1;
             m.all.forEach((c) => { const r = c.getBoundingClientRect(), fr = Math.max(0, Math.min(1, (r.left + r.width / 2 - m.tl - from) / (c1 - from))); c.style.setProperty('--sd', Math.round(95 + fr * 690) + 'ms'); });   /* in step with --f6-sweep (1.1 s) */
@@ -787,7 +742,7 @@
           exit: (m) => { const soft = 0.2 * m.fs;   /* --f6-soft: the erase edge sits under the spark's centre */
             m.p.style.setProperty('--m1', f(Math.max(m.c1 - m.px + soft / 2, m.x1 - m.px + soft)) + 'px'); m.p.style.setProperty('--m0', f(m.xa - m.px - 0.02 * m.fs) + 'px');
             m.p.classList.remove('fx-shim'); cls(m, 'x6-wipe'); } },
-        code: { pre: 470,
+        code: { pre: 470, more: -650,   /* a 2.95 s turn: the caret blinks twice, rests about 0.2 s, then backspaces (2026-12-10, was 3.6 s) */
           on: (m) => { const o = m.tw('<') + 0.08 * m.fs; m.lw.forEach((c) => c.style.setProperty('--open', o + 'px')); m.open = o; cls(m, 'fx-open'); },
           /* set 4's brackets, with the pivots given in px: Safari does not pivot SVG text on its own box */
           html: (m) => { const gx = m.x1 + m.open + 0.16 * m.fs, cx = gx + m.tw('/>') + 0.1 * m.fs;
@@ -801,7 +756,7 @@
             });
             steps.forEach((s, n) => xT.push(setTimeout(() => crt.setAttribute('x', f(s() + gap)), n ? 80 + (n - 1) * 32 : 0)));
             xT.push(setTimeout(() => crt.classList.add('is-done'), 80 + (steps.length - 1) * 32 + 250)); } },
-        motion: { pre: 860, more: 400, lead: -60, free: false,
+        motion: { pre: 860, more: -400, lead: -60, free: false,   /* a 3.2 s turn: the full stop bounces off about 0.35 s after it lands (2026-12-10, was 4.0 s) */
           html: () => '<span class="flo f3-dot"><i></i></span>',
           /* the full stop as a ball: gravity is 22 em/s², so every arc is a true parabola at any type size */
           exit: (m) => { const w = $('.f3-dot', layer), d = w && $('i', w); if (!d) return;
