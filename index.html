@@ -647,7 +647,7 @@
   (() => {
     const phrases = $$('.role-phrase'), hero = $('.hero');
     const ROLE_MS = 3600;                                  /* round 14: 3.2 s plus 0.4 s for the flourish */
-    let cur = 0, timer = 0, visible = true;
+    let cur = 0, timer = 0, visible = true, ready = false;   /* ready: the fonts are in, so the letters can be measured and the turns can start */
     if (!reduce) phrases.forEach((p) => {
       const txt = p.textContent; p.textContent = ''; let i = 0;
       [...txt].forEach((c, k) => {
@@ -856,14 +856,14 @@
     };
     const arm = () => {
       clearTimeout(timer); clearTimeout(exitT);
-      if (reduce || !visible || document.hidden) return;
+      if (reduce || !ready || !visible || document.hidden) return;
       if (phrases[cur]._x6) { set((cur + 1) % phrases.length); return arm(); }   /* came back mid-exit: go straight to the next role */
       const ms = roleMs(cur), s = spec6(cur), i = cur;
       if (s && s.exit) exitT = setTimeout(() => leave(i), ms - s.pre);
       timer = setTimeout(() => { set((cur + 1) % phrases.length); arm(); }, ms);
     };
     new IntersectionObserver(([e]) => { visible = e.isIntersecting; arm(); }, { threshold: 0.3 }).observe(hero);
-    if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { schedule(0, 1000); arm(); });   /* the first role plays once the landing has built, and its turn is counted from here */
+    if (!reduce) (document.fonts ? document.fonts.ready : Promise.resolve()).then(() => { ready = true; schedule(0, 1000); arm(); });   /* the first role plays once the landing has built, and its turn is counted from here */
     document.addEventListener('visibilitychange', arm);
     if (centred) { centreOn(0, true); addEventListener('resize', () => centreOn(cur, true)); if (document.fonts) document.fonts.ready.then(() => centreOn(cur, true)); }
     window.__setRole = (i) => { set(i); arm(); };          /* used by the capture scripts */
